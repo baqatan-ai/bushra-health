@@ -51,6 +51,9 @@ export default function ChildHealthSection() {
   const [alertPhone, setAlertPhone] = useState('');
 
 
+  // Focused single-topic view state to avoid overwhelming vertical scroll
+  const [activeTopic, setActiveTopic] = useState<'pink-card' | 'newborn' | 'milestones' | 'care'>('pink-card');
+
   // National Newborn Screening Program Dashboard Tab state
   const [screeningActiveTab, setScreeningActiveTab] = useState<'overview' | 'blood' | 'hearing' | 'faq'>('overview');
 
@@ -298,10 +301,44 @@ export default function ChildHealthSection() {
             {language === 'en' ? '18m M-CHAT-R Screen' : 'فحص التوحد المبكر (١٨ ش)'}
           </Link>
         </div>
+        {/* Focused Topic Switcher (1 module visible at a time) */}
+        <div
+          role="tablist"
+          aria-label={language === 'en' ? 'Child health topics' : 'أقسام صحة الطفل'}
+          className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none"
+        >
+          {(
+            [
+              { id: 'pink-card', ar: 'البطاقة والتطعيمات', en: 'Pink Card & Vaccines' },
+              { id: 'newborn', ar: 'فحص المواليد', en: 'Newborn Screen' },
+              { id: 'milestones', ar: 'تطور الطفل', en: 'Milestones' },
+              { id: 'care', ar: 'العناية المنزلية', en: 'Home Care' },
+            ] as const
+          ).map((tab) => {
+            const active = activeTopic === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTopic(tab.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#095c5c] text-white shadow-2xs'
+                    : 'bg-white dark:bg-[#162222] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-teal-900 hover:border-[#095c5c]'
+                }`}
+              >
+                {language === 'en' ? tab.en : tab.ar}
+              </button>
+            );
+          })}
+        </div>
       </section>
 
 
       {/* NATIONAL NEWBORN SCREENING PROGRAM (البرنامج الوطني لفحص المواليد) */}
+      {activeTopic === 'newborn' && (
       <section className="bg-gradient-to-b from-teal-50/60 dark:from-teal-950/40 dark:to-[#162222] to-white rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-xs space-y-6" id="newborn-screening-program-registry">
         
         {/* Module Header block */}
@@ -742,8 +779,10 @@ export default function ChildHealthSection() {
 
         </div>
       </section>
+      )}
 
       {/* OMANI CHILD HEALTH RECORD (PINK CARD - البطاقة الصحية الوردية) PORTAL */}
+      {activeTopic === 'pink-card' && (
       <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-xs space-y-6" id="oman-pink-card-portal">
         {/* Portal Header */}
         <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5 ${isRtl ? 'text-end' : 'text-start'}`}>
@@ -1901,51 +1940,10 @@ export default function ChildHealthSection() {
 
         </div>
       </section>
-
-      {/* WHO GROWTH CHARTS LINK CARD (Replaced legacy linear math in Phase 1) */}
-      <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 sm:p-8 border border-teal-200 dark:border-teal-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4" id="growth-tracker-widget">
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
-            <Scale className="w-5 h-5 text-[#095c5c] dark:text-teal-300" />
-            <h3 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100">
-              {language === 'en' ? 'WHO Child Growth Standards (0–60 Months)' : 'منحنيات النمو القياسية لمنظمة الصحة العالمية (WHO)'}
-            </h3>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-            {language === 'en'
-              ? 'Plot weight, length/height, head circumference, and BMI on official WHO LMS curves with automatic preterm corrected age.'
-              : 'تابعي الوزن والطول ومحيط الرأس ومؤشر الكتلة على منحنيات منظمة الصحة العالمية الرسمية مع مراعاة العمر المصحح للخدج.'}
-          </p>
-        </div>
-        <Link
-          to="/tools/growth"
-          className="shrink-0 px-5 py-3 rounded-2xl bg-[#095c5c] hover:bg-[#063f3f] text-white font-bold text-sm text-center transition-colors"
-        >
-          {language === 'en' ? 'Open WHO Growth Tool' : 'فتح أداة منحنى النمو'}
-        </Link>
-      </section>
-
-      {/* SAFE FEVER DOSE CALCULATOR LINK CARD (Replaced legacy fixed-concentration estimator in Phase 1) */}
-      <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 sm:p-8 border border-amber-200 dark:border-teal-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1.5">
-          <h3 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100">
-            {language === 'en' ? 'Safe Pediatric Fever Dose Calculator' : 'حاسبة جرعة خافض الحرارة الآمنة'}
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-            {language === 'en'
-              ? 'Includes age safety checks (< 3m urgent assessment, < 6m no ibuprofen), exact bottle strength verification, syringe guide, and dose logging.'
-              : 'تتحقق من العمر والوزن وتركيز العبوة بالضبط (١٢٠ ملغ، ٢٥٠ ملغ، أو القطرات) مع رسم السرنجة وسجل مواعيد الجرعات.'}
-          </p>
-        </div>
-        <Link
-          to="/tools/fever-dose"
-          className="shrink-0 px-5 py-3 rounded-2xl bg-[#cc843c] hover:bg-[#a86829] text-white font-bold text-sm text-center transition-colors"
-        >
-          {language === 'en' ? 'Open Safe Dose Tool' : 'فتح حاسبة الجرعة الآمنة'}
-        </Link>
-      </section>
+      )}
 
       {/* EMERGENCY INFANT ILLS FAQ */}
+      {activeTopic === 'care' && (
       <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-xs space-y-5">
         <div className="text-start">
           <h3 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100">
@@ -1982,8 +1980,10 @@ export default function ChildHealthSection() {
           ))}
         </div>
       </section>
+      )}
 
       {/* MILESTONES TRACKER */}
+      {activeTopic === 'milestones' && (
       <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-xs space-y-6">
         <div className="text-start">
           <h3 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100">
@@ -2019,6 +2019,7 @@ export default function ChildHealthSection() {
           })}
         </div>
       </section>
+      )}
 
       {/* FULL COVER LIGHTBOX MODAL */}
       {isCoverZoomed && (

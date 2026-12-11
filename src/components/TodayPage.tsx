@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Activity,
+  ArrowLeft,
+  ArrowRight,
   Baby,
   Calendar,
   Clock,
-  Heart,
+  Compass,
   Ruler,
   Settings,
   ShieldCheck,
@@ -226,7 +227,7 @@ export default function TodayPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 pb-8" dir={isRtl ? 'rtl' : 'ltr'} id="today-page">
+    <div className="max-w-3xl mx-auto space-y-8 pb-8" dir={isRtl ? 'rtl' : 'ltr'} id="today-page">
       {/* 3-Tap Onboarding when no profile exists */}
       {profiles.length === 0 && !skippedOnboarding && (
         <section className="rounded-3xl bg-white dark:bg-[#162222] border-2 border-[#095c5c] dark:border-teal-500 p-5 sm:p-7 shadow-sm space-y-4">
@@ -466,42 +467,29 @@ export default function TodayPage() {
         </div>
       </section>
 
-      {/* Journey sections quick links */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display font-extrabold text-base sm:text-lg text-[#1f2a2a] dark:text-slate-100">
-            {language === 'ar' ? 'أقسام صحة المرأة والطفل' : 'Women & Child Health Sections'}
-          </h2>
-          <Link
-            to="/settings"
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#095c5c] dark:text-teal-300"
-          >
-            <Settings className="w-3.5 h-3.5" />
-            <span>{language === 'ar' ? 'الملفات والإعدادات' : 'Profiles & Settings'}</span>
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {[
-            { to: '/premarital', ar: 'فحص قبل الزواج', en: 'Premarital Screening', icon: Heart },
-            { to: '/pregnancy/week/12', ar: 'صحة الحمل والولادة', en: 'Pregnancy Weeks', icon: Clock },
-            { to: '/breastfeeding', ar: 'الرضاعة الطبيعية', en: 'Breastfeeding', icon: Activity },
-            { to: '/weaning', ar: 'الفطام وتغذية الرضيع', en: 'Weaning & Food', icon: Sparkles },
-            { to: '/child/default/vaccines', ar: 'البطاقة الوردية والتطعيمات', en: 'Child Card & Vaccines', icon: Baby },
-            { to: '/womens-health', ar: 'صحة المرأة وسن الأمان', en: "Women's Wellness", icon: Heart },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="rounded-2xl bg-white dark:bg-[#162222] border border-slate-200 dark:border-teal-900 p-4 hover:border-[#095c5c] transition-all flex items-center gap-2.5 text-sm font-bold text-[#1f2a2a] dark:text-slate-100"
-              >
-                <Icon className="w-4 h-4 text-[#095c5c] dark:text-teal-300 shrink-0" />
-                <span>{item[language]}</span>
-              </Link>
-            );
-          })}
-        </div>
+      {/* Calm pointer to My Journey & Profiles (no duplicate 6-button grid) */}
+      <section className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-2xl bg-[#f0f7f7]/70 dark:bg-[#162222] border border-teal-200/70 dark:border-teal-900 p-4">
+        <Link
+          to="/journey"
+          className="inline-flex items-center justify-between sm:justify-start gap-2.5 text-sm font-bold text-[#095c5c] dark:text-teal-300 hover:underline"
+        >
+          <span className="inline-flex items-center gap-2">
+            <Compass className="w-4 h-4 shrink-0" />
+            <span>
+              {language === 'ar'
+                ? 'استعراضي جميع مراحل وأدلة صحة المرأة والطفل في رحلتي'
+                : 'Browse all stages & guides in My Journey'}
+            </span>
+          </span>
+          {isRtl ? <ArrowLeft className="w-4 h-4 shrink-0" /> : <ArrowRight className="w-4 h-4 shrink-0" />}
+        </Link>
+        <Link
+          to="/settings"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#095c5c] dark:hover:text-teal-300 shrink-0"
+        >
+          <Settings className="w-3.5 h-3.5" />
+          <span>{language === 'ar' ? 'الملفات والإعدادات' : 'Profiles & Settings'}</span>
+        </Link>
       </section>
     </div>
   );

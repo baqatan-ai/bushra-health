@@ -49,6 +49,8 @@ export default function PregnancySection() {
     );
     setSelectedWeek(nearest);
   }, [weekParam]);
+  // Focused single-topic view state to avoid stacking all pregnancy modules vertically
+  const [activePregTopic, setActivePregTopic] = useState<'guides' | 'danger' | 'calculator' | 'exercise'>('guides');
   const [activeTrimesterExercise, setActiveTrimesterExercise] = useState<number>(2);
   const [activeEduTab, setActiveEduTab] = useState<'changes' | 'guide' | 'labor' | 'booklets' | 'mental-health'>('booklets');
   const [activeEduTrimester, setActiveEduTrimester] = useState<number>(1);
@@ -714,9 +716,45 @@ export default function PregnancySection() {
             ? 'Access highly detailed medical tracking for the magical 280 days of gestational growth. Learn how your baby evolves and prepares for labor, ensuring your body remains healthy and strong.'
             : 'نرافقكِ يوماً بيوم في رحلة الـ ٢٨٠ يوماً السحرية. تعرفي على تطورات معافاة جنينكِ الدقيقة بالتفصيل، وتجهزي عاطفياً وجسدياً لمرحلة المخاض وتلقي التربية الأولى بوعي تام وصحة مستقرة.'}
         </p>
+
+        {/* Focused Topic Switcher (1 module visible at a time) */}
+        <div
+          role="tablist"
+          aria-label={language === 'en' ? 'Pregnancy topics' : 'أقسام صحة الحمل'}
+          className="flex items-center gap-1.5 overflow-x-auto pt-2 pb-1 scrollbar-none"
+        >
+          {(
+            [
+              { id: 'guides', ar: 'الأدلة والأسابيع', en: 'Guides & Weeks' },
+              { id: 'danger', ar: 'علامات الخطر', en: 'Danger Signs' },
+              { id: 'calculator', ar: 'حاسبة الولادة والأعراض', en: 'Due Date & Symptoms' },
+              { id: 'exercise', ar: 'تمارين الحمل', en: 'Prenatal Exercise' },
+            ] as const
+          ).map((tab) => {
+            const active = activePregTopic === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActivePregTopic(tab.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#095c5c] text-white shadow-2xs'
+                    : 'bg-white dark:bg-[#162222] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-teal-900 hover:border-[#095c5c]'
+                }`}
+              >
+                {language === 'en' ? tab.en : tab.ar}
+              </button>
+            );
+          })}
+        </div>
       </section>
 
       {/* EARLY PREGNANCY REGISTRATION BANNER / SECTION */}
+      {activePregTopic === 'guides' && (
+      <>
       <section className="bg-linear-to-r from-emerald-50 dark:from-teal-950/40 dark:via-[#162222] dark:to-[#0f1717] via-teal-50/20 to-amber-50/20 border border-emerald-100 dark:border-emerald-900/60 rounded-3xl p-5 sm:p-7 shadow-xs">
         <div className={`flex flex-col md:flex-row gap-5 items-start ${isRtl ? 'text-end' : 'text-start'}`}>
           <div className="p-3 bg-emerald-500 dark:bg-emerald-950/40 text-white rounded-2xl flex-none">
@@ -1343,8 +1381,11 @@ export default function PregnancySection() {
         )}
 
       </section>
+      </>
+      )}
 
       {/* DANGER SIGNS DURING PREGNANCY */}
+      {activePregTopic === 'danger' && (
       <section className="bg-gradient-to-br from-rose-50/50 via-amber-50/20 to-white border border-rose-100 dark:border-rose-900/60 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
         <div className={`flex flex-col md:flex-row gap-5 justify-between items-start md:items-center border-b border-rose-100 dark:border-rose-900/60 pb-5 ${isRtl ? 'text-end' : 'text-start'}`}>
           <div className="space-y-2">
@@ -1501,8 +1542,11 @@ export default function PregnancySection() {
           ))}
         </div>
       </section>
+      )}
 
       {/* DYNAMIC DUE DATE & GESTATIONAL AGE CALCULATOR */}
+      {activePregTopic === 'calculator' && (
+      <>
       <PregnancyDueDateCalculator onSelectWeek={setSelectedWeek} />
 
 
@@ -1548,8 +1592,11 @@ export default function PregnancySection() {
           })}
         </div>
       </section>
+      </>
+      )}
 
       {/* GESTATIONAL PRENATAL FITNESS GUIDE */}
+      {activePregTopic === 'exercise' && (
       <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-xs space-y-6">
         <div className="text-start">
           <h3 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100 flex items-center gap-2">
@@ -1622,6 +1669,7 @@ export default function PregnancySection() {
           );
         })}
       </section>
+      )}
 
     </div>
   );

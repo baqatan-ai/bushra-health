@@ -133,11 +133,6 @@ export default function AskBushraPage({ forceIsProd }: AskBushraPageProps) {
         route: '/tools/growth',
       },
       {
-        labelAr: 'فحص ما قبل الزواج والثلاسيميا',
-        labelEn: 'Premarital & thalassemia screening',
-        route: '/premarital',
-      },
-      {
         labelAr: 'فحص طيف التوحد المبكر (M-CHAT-R)',
         labelEn: 'Early autism screen (M-CHAT-R)',
         route: '/tools/autism-screening',
@@ -250,7 +245,47 @@ export default function AskBushraPage({ forceIsProd }: AskBushraPageProps) {
         )}
       </section>
 
-      {/* 2. Stage-Matched Suggestions */}
+      {/* 2. Compact Emergency & MoH Helpline Strip (Always 1 tap away) */}
+      {contactsResolved.available && (
+        <section className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {contactsResolved.items.map((contact) => (
+            <a
+              key={contact.id}
+              href={`tel:${contact.phone}`}
+              className={`rounded-2xl p-3.5 border flex items-center justify-between gap-3 transition-colors ${
+                contact.urgent
+                  ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-100 hover:border-rose-500'
+                  : 'bg-white dark:bg-[#162222] border-teal-200 dark:border-teal-900 text-[#1f2a2a] dark:text-slate-100 hover:border-[#095c5c]'
+              }`}
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <ShieldAlert
+                  className={`w-4 h-4 shrink-0 ${
+                    contact.urgent ? 'text-rose-700 dark:text-rose-300' : 'text-[#095c5c] dark:text-teal-300'
+                  }`}
+                />
+                <div className="min-w-0">
+                  <strong className="text-xs sm:text-sm font-extrabold block truncate">
+                    {contact.title[language]}
+                  </strong>
+                  <span className="text-[11px] opacity-80 block truncate">
+                    {contact.actionLabel[language]}
+                  </span>
+                </div>
+              </div>
+              <span
+                className={`w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 ${
+                  contact.urgent ? 'bg-rose-700' : 'bg-[#095c5c]'
+                }`}
+              >
+                <PhoneCall className="w-3.5 h-3.5" />
+              </span>
+            </a>
+          ))}
+        </section>
+      )}
+
+      {/* 3. Stage-Matched Suggestions */}
       <section className="rounded-3xl bg-white dark:bg-[#162222] border border-slate-200 dark:border-teal-900 p-5 space-y-3 shadow-xs">
         <h2 className="font-display font-bold text-sm sm:text-base text-[#1f2a2a] dark:text-slate-100 flex items-center gap-1.5">
           <Sparkles className="w-4 h-4 text-[#cc843c]" />
@@ -403,47 +438,6 @@ export default function AskBushraPage({ forceIsProd }: AskBushraPageProps) {
           )
         )}
       </section>
-
-      {/* 4. Approved Oman Support & Emergency Contacts */}
-      {contactsResolved.available && (
-        <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {contactsResolved.items.map((contact) => (
-            <div
-              key={contact.id}
-              className={`rounded-2xl p-4 border space-y-2 ${
-                contact.urgent
-                  ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-800'
-                  : 'bg-white dark:bg-[#162222] border-teal-200 dark:border-teal-900'
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <ShieldAlert
-                  className={`w-4 h-4 shrink-0 ${
-                    contact.urgent ? 'text-rose-700 dark:text-rose-300' : 'text-[#095c5c] dark:text-teal-300'
-                  }`}
-                />
-                <strong className="text-sm font-extrabold text-[#1f2a2a] dark:text-slate-100">
-                  {contact.title[language]}
-                </strong>
-              </div>
-              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                {contact.description[language]}
-              </p>
-              <a
-                href={`tel:${contact.phone}`}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white ${
-                  contact.urgent
-                    ? 'bg-rose-700 hover:bg-rose-800'
-                    : 'bg-[#095c5c] hover:bg-[#063f3f]'
-                }`}
-              >
-                <PhoneCall className="w-3.5 h-3.5" />
-                <span>{contact.actionLabel[language]}</span>
-              </a>
-            </div>
-          ))}
-        </section>
-      )}
     </div>
   );
 }

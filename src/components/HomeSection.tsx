@@ -148,19 +148,13 @@ export default function HomeSection({ setActiveSection, searchQuery }: HomeSecti
         </p>
       </section>
 
-      {/* Stage Cards Grid */}
+      {/* Stage Cards — Minimal, Scannable Rows/Grid */}
       <section className="space-y-4" id="main-sections-portal">
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-teal-900 pb-3">
-          <h2 className="font-display font-extrabold text-lg sm:text-xl text-[#1f2a2a] dark:text-slate-100 flex items-center gap-2">
-            <span className="w-1.5 h-6 bg-[#095c5c] dark:bg-teal-400 rounded-full" />
-            <span>{language === 'ar' ? 'الأقسام والمراحل الصحية' : 'Health Stages & Guides'}</span>
-          </h2>
-          <span className="text-xs font-bold text-slate-600 dark:text-slate-300 tabular-nums">
-            {filteredSections.length} {language === 'ar' ? 'أقسام' : 'sections'}
-          </span>
-        </div>
+        <h2 className="font-display font-extrabold text-lg sm:text-xl text-[#1f2a2a] dark:text-slate-100">
+          {language === 'ar' ? 'اختاري مرحلتكِ الصحية' : 'Choose Your Health Stage'}
+        </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {filteredSections.map((section) => {
             const Icon = section.icon;
             return (
@@ -168,44 +162,24 @@ export default function HomeSection({ setActiveSection, searchQuery }: HomeSecti
                 key={section.id}
                 type="button"
                 onClick={() => setActiveSection(section.id)}
-                className="rounded-3xl bg-white dark:bg-[#162222] border border-slate-200 dark:border-teal-900 hover:border-[#095c5c] dark:hover:border-teal-400 p-5 text-start flex flex-col justify-between gap-4 shadow-2xs transition-all cursor-pointer group"
+                className="rounded-2xl bg-white dark:bg-[#162222] border border-slate-200/80 dark:border-teal-900 hover:border-[#095c5c] dark:hover:border-teal-400 p-4 sm:p-5 text-start flex items-center justify-between gap-4 shadow-2xs transition-colors cursor-pointer group"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="w-10 h-10 rounded-2xl bg-[#f0f7f7] dark:bg-teal-950 text-[#095c5c] dark:text-teal-300 flex items-center justify-center">
-                      <Icon className="w-5 h-5" />
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fcf6ef] dark:bg-[#241b12] text-[#8c5319] dark:text-[#e5a463] border border-[#cc843c]/30">
-                      {language === 'ar' ? section.badgeAr : section.badgeEn}
-                    </span>
-                  </div>
-
-                  <div className="space-y-1">
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <span className="w-11 h-11 rounded-2xl bg-[#f0f7f7] dark:bg-teal-950 text-[#095c5c] dark:text-teal-300 flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5" />
+                  </span>
+                  <div className="space-y-1 min-w-0">
                     <h3 className="font-display font-extrabold text-base text-[#1f2a2a] dark:text-slate-100 group-hover:text-[#095c5c] dark:group-hover:text-teal-300 transition-colors">
                       {language === 'ar' ? section.titleAr : section.titleEn}
                     </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
                       {language === 'ar' ? section.subtitleAr : section.subtitleEn}
                     </p>
                   </div>
-
-                  <ul className="space-y-1 pt-1">
-                    {(language === 'ar' ? section.featuresAr : section.featuresEn).map((f, i) => (
-                      <li
-                        key={i}
-                        className="text-xs text-slate-700 dark:text-slate-300 flex items-center gap-1.5"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#cc843c] shrink-0" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
-
-                <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-teal-900/70 text-xs font-extrabold text-[#095c5c] dark:text-teal-300">
-                  <span>{language === 'ar' ? 'استعراض القسم' : 'Open section'}</span>
+                <span className="text-[#095c5c] dark:text-teal-300 shrink-0 opacity-70 group-hover:opacity-100">
                   {isRtl ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
-                </div>
+                </span>
               </button>
             );
           })}
