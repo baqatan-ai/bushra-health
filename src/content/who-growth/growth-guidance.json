@@ -1,0 +1,63 @@
+{
+  "id": "who-growth-guidance",
+  "source": "WHO Child Growth Standards (2006) & Training Course on Child Growth Assessment",
+  "sourceVersion": "WHO 2006 / 2008",
+  "reviewedBy": "Dr Idris Aal Jumaa",
+  "reviewDate": "2026-12-11",
+  "status": "approved",
+  "items": [
+    {
+      "id": "growth-interpretation-v1",
+      "lengthHeightSwitchMonth": 24,
+      "standingRecumbentDiffCm": 0.7,
+      "pretermThresholdWeeks": 37,
+      "correctedAgeMaxMonths": 24,
+      "whoMaxMonths": 60,
+      "bands": [
+        {
+          "id": "below-neg-2sd",
+          "minZ": null,
+          "maxZ": -2.0,
+          "tone": "caution",
+          "title": {
+            "ar": "أقل من المسار المعتاد (< المئين ٢.٣)",
+            "en": "Below typical range (< 2.3rd percentile)"
+          },
+          "body": {
+            "ar": "ينمو كل طفل بوتيرته الخاصة. يُنصح بذكر هذه القراءة لطبيب الأسرة أو عيادة الطفل السليم في زيارتكِ القادمة لمتابعة المنحنى الزمني.",
+            "en": "Every child grows at their own pace. Mention this reading at your next well-child visit so your doctor can review the trend over time."
+          }
+        },
+        {
+          "id": "within-normal",
+          "minZ": -2.0,
+          "maxZ": 2.0,
+          "tone": "calm",
+          "title": {
+            "ar": "ضمن النطاق القياسي لمنظمة الصحة العالمية",
+            "en": "Within WHO expected reference range"
+          },
+          "body": {
+            "ar": "القياس يقع ضمن النطاق الطبيعي المرجعي لمعايير منظمة الصحة العالمية. الأهم دائماً هو ثبات مسار الطفل على منحناه الخاص مع الوقت.",
+            "en": "This measurement falls within the WHO reference range. Following a steady curve over consecutive visits matters most."
+          }
+        },
+        {
+          "id": "above-pos-2sd",
+          "minZ": 2.0,
+          "maxZ": null,
+          "tone": "caution",
+          "title": {
+            "ar": "أعلى من المسار المعتاد (> المئين ٩٧.٧)",
+            "en": "Above typical range (> 97.7th percentile)"
+          },
+          "body": {
+            "ar": "القراءة أعلى من المتوسط المرجعي. لا داعي للقلق من قراءة واحدة بمفردها؛ أطلعي طبيب الأطفال عليها في زيارتكِ الدورية القادمة.",
+            "en": "This reading is above the reference range. A single point is only part of the picture—share it with your doctor at your next check-up."
+          }
+        }
+      ],
+      "status": "approved"
+    }
+  ]
+}

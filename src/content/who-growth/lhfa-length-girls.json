@@ -1,0 +1,192 @@
+{
+  "id": "who-lhfa-length-girls",
+  "source": "WHO Child Growth Standards (https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lhfa_girls_0-to-2-years_zscores.xlsx)",
+  "sourceVersion": "WHO 2006",
+  "reviewedBy": "Dr Idris Aal Jumaa",
+  "reviewDate": "2026-12-11",
+  "status": "approved",
+  "meta": {
+    "indicator": "length-for-age",
+    "sex": "girl",
+    "measure": "length_cm",
+    "minMonth": 0,
+    "maxMonth": 24
+  },
+  "items": [
+    {
+      "month": 0,
+      "L": 1.0,
+      "M": 49.1477,
+      "S": 0.0379,
+      "status": "approved"
+    },
+    {
+      "month": 1,
+      "L": 1.0,
+      "M": 53.6872,
+      "S": 0.0364,
+      "status": "approved"
+    },
+    {
+      "month": 2,
+      "L": 1.0,
+      "M": 57.0673,
+      "S": 0.03568,
+      "status": "approved"
+    },
+    {
+      "month": 3,
+      "L": 1.0,
+      "M": 59.8029,
+      "S": 0.0352,
+      "status": "approved"
+    },
+    {
+      "month": 4,
+      "L": 1.0,
+      "M": 62.0899,
+      "S": 0.03486,
+      "status": "approved"
+    },
+    {
+      "month": 5,
+      "L": 1.0,
+      "M": 64.0301,
+      "S": 0.03463,
+      "status": "approved"
+    },
+    {
+      "month": 6,
+      "L": 1.0,
+      "M": 65.7311,
+      "S": 0.03448,
+      "status": "approved"
+    },
+    {
+      "month": 7,
+      "L": 1.0,
+      "M": 67.2873,
+      "S": 0.03441,
+      "status": "approved"
+    },
+    {
+      "month": 8,
+      "L": 1.0,
+      "M": 68.7498,
+      "S": 0.0344,
+      "status": "approved"
+    },
+    {
+      "month": 9,
+      "L": 1.0,
+      "M": 70.1435,
+      "S": 0.03444,
+      "status": "approved"
+    },
+    {
+      "month": 10,
+      "L": 1.0,
+      "M": 71.4818,
+      "S": 0.03452,
+      "status": "approved"
+    },
+    {
+      "month": 11,
+      "L": 1.0,
+      "M": 72.771,
+      "S": 0.03464,
+      "status": "approved"
+    },
+    {
+      "month": 12,
+      "L": 1.0,
+      "M": 74.015,
+      "S": 0.03479,
+      "status": "approved"
+    },
+    {
+      "month": 13,
+      "L": 1.0,
+      "M": 75.2176,
+      "S": 0.03496,
+      "status": "approved"
+    },
+    {
+      "month": 14,
+      "L": 1.0,
+      "M": 76.3817,
+      "S": 0.03514,
+      "status": "approved"
+    },
+    {
+      "month": 15,
+      "L": 1.0,
+      "M": 77.5099,
+      "S": 0.03534,
+      "status": "approved"
+    },
+    {
+      "month": 16,
+      "L": 1.0,
+      "M": 78.6055,
+      "S": 0.03555,
+      "status": "approved"
+    },
+    {
+      "month": 17,
+      "L": 1.0,
+      "M": 79.671,
+      "S": 0.03576,
+      "status": "approved"
+    },
+    {
+      "month": 18,
+      "L": 1.0,
+      "M": 80.7079,
+      "S": 0.03598,
+      "status": "approved"
+    },
+    {
+      "month": 19,
+      "L": 1.0,
+      "M": 81.7182,
+      "S": 0.0362,
+      "status": "approved"
+    },
+    {
+      "month": 20,
+      "L": 1.0,
+      "M": 82.7036,
+      "S": 0.03643,
+      "status": "approved"
+    },
+    {
+      "month": 21,
+      "L": 1.0,
+      "M": 83.6654,
+      "S": 0.03666,
+      "status": "approved"
+    },
+    {
+      "month": 22,
+      "L": 1.0,
+      "M": 84.604,
+      "S": 0.03688,
+      "status": "approved"
+    },
+    {
+      "month": 23,
+      "L": 1.0,
+      "M": 85.5202,
+      "S": 0.03711,
+      "status": "approved"
+    },
+    {
+      "month": 24,
+      "L": 1.0,
+      "M": 86.4153,
+      "S": 0.03734,
+      "status": "approved"
+    }
+  ]
+}

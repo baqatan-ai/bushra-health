@@ -1,0 +1,276 @@
+{
+  "id": "who-bfa-girls",
+  "source": "WHO Child Growth Standards (https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/body-mass-index-for-age/bmi_girls_2-to-5-years_zscores.xlsx)",
+  "sourceVersion": "WHO 2006",
+  "reviewedBy": "Dr Idris Aal Jumaa",
+  "reviewDate": "2026-12-11",
+  "status": "approved",
+  "meta": {
+    "indicator": "bmi-for-age",
+    "sex": "girl",
+    "measure": "bmi",
+    "minMonth": 24,
+    "maxMonth": 60
+  },
+  "items": [
+    {
+      "month": 24,
+      "L": -0.5684,
+      "M": 15.6881,
+      "S": 0.08454,
+      "status": "approved"
+    },
+    {
+      "month": 25,
+      "L": -0.5684,
+      "M": 15.659,
+      "S": 0.08452,
+      "status": "approved"
+    },
+    {
+      "month": 26,
+      "L": -0.5684,
+      "M": 15.6308,
+      "S": 0.08449,
+      "status": "approved"
+    },
+    {
+      "month": 27,
+      "L": -0.5684,
+      "M": 15.6037,
+      "S": 0.08446,
+      "status": "approved"
+    },
+    {
+      "month": 28,
+      "L": -0.5684,
+      "M": 15.5777,
+      "S": 0.08444,
+      "status": "approved"
+    },
+    {
+      "month": 29,
+      "L": -0.5684,
+      "M": 15.5523,
+      "S": 0.08443,
+      "status": "approved"
+    },
+    {
+      "month": 30,
+      "L": -0.5684,
+      "M": 15.5276,
+      "S": 0.08444,
+      "status": "approved"
+    },
+    {
+      "month": 31,
+      "L": -0.5684,
+      "M": 15.5034,
+      "S": 0.08448,
+      "status": "approved"
+    },
+    {
+      "month": 32,
+      "L": -0.5684,
+      "M": 15.4798,
+      "S": 0.08455,
+      "status": "approved"
+    },
+    {
+      "month": 33,
+      "L": -0.5684,
+      "M": 15.4572,
+      "S": 0.08467,
+      "status": "approved"
+    },
+    {
+      "month": 34,
+      "L": -0.5684,
+      "M": 15.4356,
+      "S": 0.08484,
+      "status": "approved"
+    },
+    {
+      "month": 35,
+      "L": -0.5684,
+      "M": 15.4155,
+      "S": 0.08506,
+      "status": "approved"
+    },
+    {
+      "month": 36,
+      "L": -0.5684,
+      "M": 15.3968,
+      "S": 0.08535,
+      "status": "approved"
+    },
+    {
+      "month": 37,
+      "L": -0.5684,
+      "M": 15.3796,
+      "S": 0.08569,
+      "status": "approved"
+    },
+    {
+      "month": 38,
+      "L": -0.5684,
+      "M": 15.3638,
+      "S": 0.08609,
+      "status": "approved"
+    },
+    {
+      "month": 39,
+      "L": -0.5684,
+      "M": 15.3493,
+      "S": 0.08654,
+      "status": "approved"
+    },
+    {
+      "month": 40,
+      "L": -0.5684,
+      "M": 15.3358,
+      "S": 0.08704,
+      "status": "approved"
+    },
+    {
+      "month": 41,
+      "L": -0.5684,
+      "M": 15.3233,
+      "S": 0.08757,
+      "status": "approved"
+    },
+    {
+      "month": 42,
+      "L": -0.5684,
+      "M": 15.3116,
+      "S": 0.08813,
+      "status": "approved"
+    },
+    {
+      "month": 43,
+      "L": -0.5684,
+      "M": 15.3007,
+      "S": 0.08872,
+      "status": "approved"
+    },
+    {
+      "month": 44,
+      "L": -0.5684,
+      "M": 15.2905,
+      "S": 0.08931,
+      "status": "approved"
+    },
+    {
+      "month": 45,
+      "L": -0.5684,
+      "M": 15.2814,
+      "S": 0.08991,
+      "status": "approved"
+    },
+    {
+      "month": 46,
+      "L": -0.5684,
+      "M": 15.2732,
+      "S": 0.09051,
+      "status": "approved"
+    },
+    {
+      "month": 47,
+      "L": -0.5684,
+      "M": 15.2661,
+      "S": 0.0911,
+      "status": "approved"
+    },
+    {
+      "month": 48,
+      "L": -0.5684,
+      "M": 15.2602,
+      "S": 0.09168,
+      "status": "approved"
+    },
+    {
+      "month": 49,
+      "L": -0.5684,
+      "M": 15.2556,
+      "S": 0.09227,
+      "status": "approved"
+    },
+    {
+      "month": 50,
+      "L": -0.5684,
+      "M": 15.2523,
+      "S": 0.09286,
+      "status": "approved"
+    },
+    {
+      "month": 51,
+      "L": -0.5684,
+      "M": 15.2503,
+      "S": 0.09345,
+      "status": "approved"
+    },
+    {
+      "month": 52,
+      "L": -0.5684,
+      "M": 15.2496,
+      "S": 0.09403,
+      "status": "approved"
+    },
+    {
+      "month": 53,
+      "L": -0.5684,
+      "M": 15.2502,
+      "S": 0.0946,
+      "status": "approved"
+    },
+    {
+      "month": 54,
+      "L": -0.5684,
+      "M": 15.2519,
+      "S": 0.09515,
+      "status": "approved"
+    },
+    {
+      "month": 55,
+      "L": -0.5684,
+      "M": 15.2544,
+      "S": 0.09568,
+      "status": "approved"
+    },
+    {
+      "month": 56,
+      "L": -0.5684,
+      "M": 15.2575,
+      "S": 0.09618,
+      "status": "approved"
+    },
+    {
+      "month": 57,
+      "L": -0.5684,
+      "M": 15.2612,
+      "S": 0.09665,
+      "status": "approved"
+    },
+    {
+      "month": 58,
+      "L": -0.5684,
+      "M": 15.2653,
+      "S": 0.09709,
+      "status": "approved"
+    },
+    {
+      "month": 59,
+      "L": -0.5684,
+      "M": 15.2698,
+      "S": 0.0975,
+      "status": "approved"
+    },
+    {
+      "month": 60,
+      "L": -0.5684,
+      "M": 15.2747,
+      "S": 0.09789,
+      "status": "approved"
+    }
+  ]
+}

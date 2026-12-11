@@ -1,0 +1,17 @@
+{
+  "id": "anc-schedule",
+  "source": "TODO-CLINICAL: Oman MoH Antenatal Care Visit Schedule (awaiting confirmation in Phase 3)",
+  "sourceVersion": "draft-0",
+  "reviewedBy": null,
+  "reviewDate": null,
+  "status": "draft",
+  "items": [
+    {
+      "id": "anc-booking",
+      "week": 8,
+      "title": { "ar": "زيارة فتح السجل والمتابعة الأولى", "en": "Initial Antenatal Booking Visit" },
+      "status": "draft",
+      "notes": "TODO-CLINICAL"
+    }
+  ]
+}

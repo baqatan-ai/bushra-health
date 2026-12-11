@@ -1,0 +1,19 @@
+{
+  "id": "fetal-size",
+  "source": "TODO-CLINICAL: Confirm official fetal biometry reference (e.g. Intergrowth-21st / Hadlock) in Phase 3",
+  "sourceVersion": "draft-0",
+  "reviewedBy": null,
+  "reviewDate": null,
+  "status": "draft",
+  "items": [
+    {
+      "week": 26,
+      "lengthCm": null,
+      "weightG": null,
+      "compare": { "ar": "بابايا", "en": "papaya" },
+      "shapeFamily": "long",
+      "status": "draft",
+      "notes": "TODO-CLINICAL"
+    }
+  ]
+}

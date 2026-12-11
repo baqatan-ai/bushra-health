@@ -1,0 +1,182 @@
+{
+  "id": "fever-dosing",
+  "source": "WHO Pocket Book of Hospital Care for Children, BNF for Children & Oman MoH Primary Care Formulary (Ibuprofen 10 mg/kg Option A confirmed by Dr Idris Aal Jumaa)",
+  "sourceVersion": "2026-Phase1",
+  "reviewedBy": "Dr Idris Aal Jumaa",
+  "reviewDate": "2026-12-11",
+  "status": "approved",
+  "items": [
+    {
+      "id": "pediatric-antipyretic-policy-v1",
+      "minAgeMonthsAnyDose": 3,
+      "minWeightKg": 4.0,
+      "maxWeightKg": 100.0,
+      "under3MonthsAlert": {
+        "title": {
+          "ar": "الطفل أقل من ٣ أشهر — يلزم تقييم طبي عاجل اليوم",
+          "en": "Baby Under 3 Months — Needs Medical Assessment Today"
+        },
+        "body": {
+          "ar": "الحمى لدى الرضيع بعمر أقل من ٣ أشهر تستدعي فحصاً طبياً مباشراً في أقرب مركز صحي أو قسم طوارئ اليوم ولا يُنصح بإعطاء خافض حرارة منزلياً قبل تقييم الطبيب.",
+          "en": "Fever in a baby under 3 months requires same-day face-to-face clinical assessment at your health centre or emergency department. Do not give fever medicine at home before a doctor examines your baby."
+        },
+        "actionLabel": {
+          "ar": "الاتصال بمركز الاتصال الصحي ٢٤٤٤١٩٩٩",
+          "en": "Call MoH Health Contact Center 24441999"
+        },
+        "helplineNumber": "24441999"
+      },
+      "lowWeightAlert": {
+        "title": {
+          "ar": "الوزن أقل من ٤ كغم — استشيري الطبيب لتحديد الجرعة",
+          "en": "Weight Under 4.0 kg — Confirm Dose with a Doctor"
+        },
+        "body": {
+          "ar": "عندما يكون وزن الطفل أقل من ٤ كغم، يجب أن يحدد الطبيب أو الصيدلي الجرعة الدقيقة بالمليلتر وفق الفحص السريري.",
+          "en": "For infants weighing less than 4.0 kg, ask your doctor or pharmacist to confirm the exact dose clinically."
+        }
+      },
+      "ibuprofenUnder6mAlert": {
+        "title": {
+          "ar": "الإيبوبروفين غير مناسب لعمر أقل من ٦ أشهر",
+          "en": "Ibuprofen Is Not Suitable Under 6 Months"
+        },
+        "body": {
+          "ar": "لا يُعطى شراب الإيبوبروفين للرضع دون سن ٦ أشهر. اختاري الباراسيتامول المناسب لعمر ووزن طفلكِ، أو راجعي الطبيب عند استمرار الحمى.",
+          "en": "Ibuprofen should not be given to infants younger than 6 months. Select an age-appropriate paracetamol option or consult your doctor."
+        }
+      },
+      "generalSafetyRules": {
+        "ar": [
+          "تحسب الجرعة دائماً حسب وزن الطفل الحقيقي بالكيلوغرام، ولا تُقدر بالعمر أبداً.",
+          "استخدمي السرنجة الفموية المدرجة المرفقة مع العبوة ولا تستخدمي ملاعق الطعام.",
+          "يمنع إعطاء الأسبرين لمن هم دون ١٨ عاماً.",
+          "تُقرّب الجرعة المحسوبة دائماً إلى أقرب رقم أصغر قابل للقياس بأمان."
+        ],
+        "en": [
+          "Always calculate doses using current measured weight in kg, never by age.",
+          "Measure using the calibrated oral syringe supplied with the bottle, never household spoons.",
+          "Never give aspirin to anyone under 18 years.",
+          "Calculated volumes are always rounded down to a safe measurable syringe mark."
+        ]
+      },
+      "drugs": [
+        {
+          "id": "paracetamol",
+          "name": {
+            "ar": "باراسيتامول (Paracetamol)",
+            "en": "Paracetamol"
+          },
+          "mgPerKg": 15,
+          "minIntervalHours": 4,
+          "recommendedIntervalText": {
+            "ar": "كل ٤ إلى ٦ ساعات عند اللزوم",
+            "en": "Every 4 to 6 hours when needed"
+          },
+          "maxDosesPer24h": 4,
+          "maxDailyMgPerKg": 60,
+          "maxSingleDoseMg": 1000,
+          "minAgeMonths": 3,
+          "status": "approved"
+        },
+        {
+          "id": "ibuprofen",
+          "name": {
+            "ar": "إيبوبروفين (Ibuprofen)",
+            "en": "Ibuprofen"
+          },
+          "mgPerKg": 10,
+          "minIntervalHours": 6,
+          "recommendedIntervalText": {
+            "ar": "كل ٦ إلى ٨ ساعات بعد رضعة أو طعام",
+            "en": "Every 6 to 8 hours with milk or food"
+          },
+          "maxDosesPer24h": 3,
+          "maxDailyMgPerKg": 30,
+          "maxSingleDoseMg": 400,
+          "minAgeMonths": 6,
+          "cautions": {
+            "ar": "تجنبي الإيبوبروفين في حالات الجفاف أو القيء المستمر، أو الاشتباه بالجدري المائي (العنقز)، أو إذا كان لدى الطفل ربو يتحسس من مسكنات NSAIDs.",
+            "en": "Avoid ibuprofen if the child is dehydrated or vomiting persistently, may have chickenpox, or has NSAID-sensitive asthma."
+          },
+          "status": "approved"
+        }
+      ],
+      "products": [
+        {
+          "id": "paracetamol-120-5",
+          "drugId": "paracetamol",
+          "form": "syrup",
+          "name": {
+            "ar": "شراب باراسيتامول ١٢٠ ملغ / ٥ مل",
+            "en": "Paracetamol Syrup 120 mg / 5 ml"
+          },
+          "strengthLabel": "120 mg / 5 ml",
+          "mgPerMl": 24,
+          "roundingStepMl": 0.5,
+          "syringeMaxMl": 10,
+          "bottleCheckPrompt": {
+            "ar": "تأكدي من ملصق العبوة بيدكِ: هل مكتوب عليها \u2066120 mg / 5 ml\u2069؟",
+            "en": "Check your bottle label: does it state 120 mg / 5 ml?"
+          },
+          "status": "approved"
+        },
+        {
+          "id": "paracetamol-250-5",
+          "drugId": "paracetamol",
+          "form": "syrup",
+          "name": {
+            "ar": "شراب باراسيتامول مركز ٢٥٠ ملغ / ٥ مل",
+            "en": "Paracetamol Forte Syrup 250 mg / 5 ml"
+          },
+          "strengthLabel": "250 mg / 5 ml",
+          "mgPerMl": 50,
+          "roundingStepMl": 0.5,
+          "syringeMaxMl": 10,
+          "bottleCheckPrompt": {
+            "ar": "انتبهي! هذه عبوة مضاعفة التركيز. هل مكتوب على العبوة \u2066250 mg / 5 ml\u2069؟",
+            "en": "Double-strength check: does your bottle label state 250 mg / 5 ml?"
+          },
+          "status": "approved"
+        },
+        {
+          "id": "paracetamol-100-1",
+          "drugId": "paracetamol",
+          "form": "drops",
+          "name": {
+            "ar": "قطرات باراسيتامول مركزة ١٠٠ ملغ / ١ مل",
+            "en": "Paracetamol Infant Drops 100 mg / 1 ml"
+          },
+          "strengthLabel": "100 mg / 1 ml",
+          "mgPerMl": 100,
+          "roundingStepMl": 0.1,
+          "syringeMaxMl": 3,
+          "bottleCheckPrompt": {
+            "ar": "تأكدي من القطارة: هل مكتوب على العبوة \u2066100 mg / ml\u2069 (قطرات للرضع)؟",
+            "en": "Dropper strength check: does your bottle state 100 mg / ml drops?"
+          },
+          "status": "approved"
+        },
+        {
+          "id": "ibuprofen-100-5",
+          "drugId": "ibuprofen",
+          "form": "syrup",
+          "name": {
+            "ar": "معلق إيبوبروفين ١٠٠ ملغ / ٥ مل",
+            "en": "Ibuprofen Suspension 100 mg / 5 ml"
+          },
+          "strengthLabel": "100 mg / 5 ml",
+          "mgPerMl": 20,
+          "roundingStepMl": 0.5,
+          "syringeMaxMl": 10,
+          "bottleCheckPrompt": {
+            "ar": "تأكدي من ملصق العبوة: هل مكتوب عليها \u2066Ibuprofen 100 mg / 5 ml\u2069؟",
+            "en": "Check your bottle label: does it state Ibuprofen 100 mg / 5 ml?"
+          },
+          "status": "approved"
+        }
+      ],
+      "status": "approved"
+    }
+  ]
+}

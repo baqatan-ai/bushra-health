@@ -1,0 +1,17 @@
+{
+  "id": "oman-epi-schedule",
+  "source": "TODO-CLINICAL: Official Oman Ministry of Health EPI Schedule (awaiting confirmation from Dr Idris in Phase 3)",
+  "sourceVersion": "draft-0",
+  "reviewedBy": null,
+  "reviewDate": null,
+  "status": "draft",
+  "items": [
+    {
+      "id": "epi-placeholder",
+      "ageMonths": 0,
+      "name": { "ar": "تحصينات الولادة (قيد المراجعة)", "en": "Birth Immunizations (Draft)" },
+      "status": "draft",
+      "notes": "TODO-CLINICAL"
+    }
+  ]
+}
