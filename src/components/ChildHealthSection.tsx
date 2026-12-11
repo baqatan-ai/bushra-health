@@ -262,35 +262,58 @@ export default function ChildHealthSection() {
   return (
     <div className="space-y-10 py-6" id="child-health-section-container" dir={isRtl ? 'rtl' : 'ltr'}>
       
-      {/* Title */}
-      <section className={`${isRtl ? 'text-right' : 'text-left'} space-y-2`}>
-        <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 flex items-center gap-2">
-          <span className="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
-            <Baby className="w-6 h-6" />
-          </span>
-          {language === 'en' ? 'Child Health Monitor' : 'صحة ومتابعة الطفل'}
-        </h2>
-        <p className="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
-          {language === 'en'
-            ? 'Track your newborn\'s growth, log mandatory immunization dates, estimate pediatric health metrics, and calculate safe paracetamol/ibuprofen dosages by body weight.'
-            : 'نحيط نمو طفلكِ بعيون الرعاية المستديمة. تتبعي جدول لقاحاته الوطنية الإلزامية، احسبي منحنى نموه وبنيته القياسية لمنظمة الصحة العالمية، واحصلي على الحساب السهل والآمن لجرعات الدواء.'}
-        </p>
+      {/* Title + Child Card Quick-Nav Bar */}
+      <section className="space-y-4 text-start">
+        <div className="space-y-2">
+          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 dark:text-slate-100 flex items-center gap-2">
+            <span className="p-2 bg-[#f0f7f7] dark:bg-teal-950 text-[#095c5c] dark:text-teal-300 rounded-xl">
+              <Baby className="w-6 h-6" />
+            </span>
+            {language === 'en' ? 'Child Health Card & Trackers' : 'بطاقة صحة الطفل ومتابعة النمو والتطعيمات'}
+          </h2>
+          <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+            {language === 'en'
+              ? 'Access the Child Health Record (Pink/Blue Card), official WHO growth curves, weight-based fever dosing, and early developmental screening.'
+              : 'سجل صحة الطفل (البطاقة الوردية والزرقاء)، جدول اللقاحات، منحنيات النمو القياسية (WHO)، وحاسبة جرعة الحرارة الآمنة.'}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/tools/growth"
+            className="px-4 py-2 rounded-xl bg-[#095c5c] hover:bg-[#063f3f] text-white text-xs sm:text-sm font-bold transition-colors"
+          >
+            {language === 'en' ? 'WHO Growth Chart' : 'منحنى النمو WHO'}
+          </Link>
+          <Link
+            to="/tools/fever-dose"
+            className="px-4 py-2 rounded-xl bg-[#cc843c] hover:bg-[#a86829] text-white text-xs sm:text-sm font-bold transition-colors"
+          >
+            {language === 'en' ? 'Safe Fever Dose' : 'حاسبة جرعة الحرارة'}
+          </Link>
+          <Link
+            to="/tools/autism-screening"
+            className="px-4 py-2 rounded-xl bg-white dark:bg-[#162222] border border-teal-200 dark:border-teal-800 text-[#095c5c] dark:text-teal-300 text-xs sm:text-sm font-bold hover:border-[#095c5c]"
+          >
+            {language === 'en' ? '18m M-CHAT-R Screen' : 'فحص التوحد المبكر (١٨ ش)'}
+          </Link>
+        </div>
       </section>
 
 
       {/* NATIONAL NEWBORN SCREENING PROGRAM (البرنامج الوطني لفحص المواليد) */}
-      <section className="bg-gradient-to-b from-teal-50/60 to-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs space-y-6" id="newborn-screening-program-registry">
+      <section className="bg-gradient-to-b from-teal-50/60 dark:from-teal-950/40 dark:to-[#162222] to-white rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-xs space-y-6" id="newborn-screening-program-registry">
         
         {/* Module Header block */}
-        <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-teal-100/60 pb-5 ${isRtl ? 'text-right' : 'text-left'}`}>
+        <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-teal-100/60 dark:border-teal-900 pb-5 ${isRtl ? 'text-end' : 'text-start'}`}>
           <div className="space-y-1">
-            <h3 className="font-display font-black text-xl sm:text-2xl text-slate-900 flex items-center gap-2">
-              <span className="p-1 text-teal-600">
+            <h3 className="font-display font-black text-xl sm:text-2xl text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <span className="p-1 text-teal-600 dark:text-teal-300">
                 <Shield className="w-6 h-6 animate-pulse" />
               </span>
               {language === 'en' ? 'The National Newborn Screening Program' : 'البرنامج الوطني الشامل لفحص المواليد الجدد'}
             </h3>
-            <p className="text-xs text-slate-500 max-w-2xl leading-relaxed">
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
               {language === 'en' 
                 ? 'Early preventive detection of metabolic, endocrine gland disorders, and sensorineural hearing loss in infants.'
                 : 'دليل الكشف الوقائي المبكر عن الأمراض الأيضية واعتلال الغدد الصماء ونقص السمع الحسي العصبي لحديثي الولادة بسلطنة عُمان.'}
@@ -298,25 +321,25 @@ export default function ChildHealthSection() {
           </div>
 
           <div className="flex gap-2 shrink-0">
-            <div className="bg-white border border-teal-200 rounded-2xl p-3 text-center min-w-24 shadow-2xs">
-              <span className="text-2xl font-black text-teal-700 font-mono block">٢٦</span>
-              <span className="text-[9px] text-slate-500 font-bold block">{language === 'en' ? 'Disorders Detected' : 'مرضاً يتم كشفه'}</span>
+            <div className="bg-white dark:bg-[#162222] border border-teal-200 dark:border-teal-900 rounded-2xl p-3 text-center min-w-24 shadow-2xs">
+              <span className="text-2xl font-black text-teal-700 dark:text-teal-300 font-mono block">٢٦</span>
+              <span className="text-[9px] text-slate-500 dark:text-slate-400 font-bold block">{language === 'en' ? 'Disorders Detected' : 'مرضاً يتم كشفه'}</span>
             </div>
-            <div className="bg-white border border-teal-200 rounded-2xl p-3 text-center min-w-24 shadow-2xs">
-              <span className="text-2xl font-black text-teal-700 font-mono block">٢٢</span>
-              <span className="text-[9px] text-slate-500 font-bold block">{language === 'en' ? 'Biochemical Markers' : 'مؤشراً كيميائياً'}</span>
+            <div className="bg-white dark:bg-[#162222] border border-teal-200 dark:border-teal-900 rounded-2xl p-3 text-center min-w-24 shadow-2xs">
+              <span className="text-2xl font-black text-teal-700 dark:text-teal-300 font-mono block">٢٢</span>
+              <span className="text-[9px] text-slate-500 dark:text-slate-400 font-bold block">{language === 'en' ? 'Biochemical Markers' : 'مؤشراً كيميائياً'}</span>
             </div>
           </div>
         </div>
 
         {/* Screening Tab Navigation */}
-        <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200/60 overflow-x-auto select-none gap-1 scrollbar-none">
+        <div className="flex bg-slate-100 dark:bg-slate-800/70 p-1 rounded-2xl border border-slate-200/60 dark:border-slate-800 overflow-x-auto select-none gap-1 scrollbar-none">
           <button
             onClick={() => setScreeningActiveTab('overview')}
             className={`flex-1 py-3 px-4 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-center whitespace-nowrap ${
               screeningActiveTab === 'overview' 
-                ? 'bg-white text-teal-800 shadow-xs' 
-                : 'text-slate-700 hover:text-slate-900 hover:bg-white/40'
+                ? 'bg-white dark:bg-[#162222] text-teal-800 dark:text-teal-300 shadow-xs' 
+                : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 hover:bg-white/40'
             }`}
           >
             {language === 'en' ? 'Overview & Goals' : 'نظرة عامة وأهداف البرنامج'}
@@ -326,8 +349,8 @@ export default function ChildHealthSection() {
             onClick={() => setScreeningActiveTab('blood')}
             className={`flex-1 py-3 px-4 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-center whitespace-nowrap ${
               screeningActiveTab === 'blood' 
-                ? 'bg-white text-teal-800 shadow-xs' 
-                : 'text-slate-700 hover:text-slate-900 hover:bg-white/40'
+                ? 'bg-white dark:bg-[#162222] text-teal-800 dark:text-teal-300 shadow-xs' 
+                : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 hover:bg-white/40'
             }`}
           >
             {language === 'en' ? 'Blood Test (26 Disorders)' : 'فحص الدم (الـ ٢٦ مرضاً الأيضي)'}
@@ -337,8 +360,8 @@ export default function ChildHealthSection() {
             onClick={() => setScreeningActiveTab('hearing')}
             className={`flex-1 py-3 px-4 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-center whitespace-nowrap ${
               screeningActiveTab === 'hearing' 
-                ? 'bg-white text-teal-800 shadow-xs' 
-                : 'text-slate-700 hover:text-slate-900 hover:bg-white/40'
+                ? 'bg-white dark:bg-[#162222] text-teal-800 dark:text-teal-300 shadow-xs' 
+                : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 hover:bg-white/40'
             }`}
           >
             {language === 'en' ? 'Hearing Screening & Signs' : 'فحص السمع الوطني والمؤشرات'}
@@ -348,8 +371,8 @@ export default function ChildHealthSection() {
             onClick={() => setScreeningActiveTab('faq')}
             className={`flex-1 py-3 px-4 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-center whitespace-nowrap ${
               screeningActiveTab === 'faq' 
-                ? 'bg-white text-teal-800 shadow-xs' 
-                : 'text-slate-700 hover:text-slate-900 hover:bg-white/40'
+                ? 'bg-white dark:bg-[#162222] text-teal-800 dark:text-teal-300 shadow-xs' 
+                : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 hover:bg-white/40'
             }`}
           >
             {language === 'en' ? 'Parent Guide & Omani Law' : 'دليل الوالدين وقانون الطفل'}
@@ -369,27 +392,27 @@ export default function ChildHealthSection() {
               className="space-y-6"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                <div className={`space-y-4 ${isRtl ? 'text-right' : 'text-left'}`}>
-                  <h4 className="font-display font-black text-base text-slate-800 flex items-center gap-2">
-                    <span className="p-1 rounded-lg bg-teal-50 text-teal-600 block">
+                <div className={`space-y-4 ${isRtl ? 'text-end' : 'text-start'}`}>
+                  <h4 className="font-display font-black text-base text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                    <span className="p-1 rounded-lg bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-300 block">
                       <Sparkles className="w-5 h-5" />
                     </span>
                     {language === 'en' ? 'Preventive Vision of Newborn Screening' : 'الرؤية الوقائية لتكامل برنامج رعاية المواليد'}
                   </h4>
-                  <p className="text-xs text-slate-600 leading-relaxed font-light">
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-light">
                     {language === 'en'
                       ? 'The Newborn Screening initiative is Oman\'s national defensive line protecting infants from hidden metabolic and genetic anomalies. Tested immediately post-natal, this screening identifies silent threats before clinical phenotypes surface, giving children standard healthy development coordinates.'
                       : 'يمثل البرنامج الوطني العُماني خط الدفاع الأول لحماية فلذات الكبد من الأمراض الجينية والتمثيلية النادرة. يُجرى الفحص بعد الولادة بهدف تحري المشكلات الصحية الخفية قبل غزوها لخلايا الرضيع، مما يعطي كادر الرعاية فرصة ذهبية لرسم وتطبيق العلاج والمحافظة على حياته.'}
                   </p>
-                  <p className="text-xs text-slate-600 leading-relaxed font-light">
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-light">
                     {language === 'en'
                       ? 'Many of these clinical conditions are genetic and show absolutely zero outward symptoms initially. Prompt diagnosis permits life-saving dietary adjustments and targeted medical workflows.'
                       : 'تكمن تخصصية الفحوصات في الكشف عن أمراض وراثية مستترة تماماً لا تُظهر أي عوارض سريعة عند الولادة؛ حيث قد تبدو بنية طفلك معتدلة تماماً وخالية من الأمراض، بينما يصاب بأعطال أيضية خطرة لاحقاً إذا لم يتم التدخل في الوقت المناسب.'}
                   </p>
                 </div>
 
-                <div className="bg-white border border-slate-100 rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
-                  <span className="text-[10px] bg-amber-50 text-amber-800 font-extrabold px-2.5 py-1 rounded-lg block w-max uppercase tracking-wider">
+                <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+                  <span className="text-[10px] bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-extrabold px-2.5 py-1 rounded-lg block w-max uppercase tracking-wider">
                     {language === 'en' ? 'Core Strategic Goals' : 'الأهداف الاستراتيجية الكبرى للفحص'}
                   </span>
                   
@@ -420,15 +443,15 @@ export default function ChildHealthSection() {
                         descEn: "Fit hearing aids or cochlear implants prior to 6 months to secure natural speech development."
                       }
                     ].map((g, idx) => (
-                      <div key={idx} className={`flex gap-3 items-start ${isRtl ? 'text-right' : 'text-left'}`}>
-                        <span className="w-5 h-5 rounded-full bg-teal-100/90 text-[10px] font-black font-mono text-teal-700 flex items-center justify-center flex-none mt-0.5">
+                      <div key={idx} className={`flex gap-3 items-start ${isRtl ? 'text-end' : 'text-start'}`}>
+                        <span className="w-5 h-5 rounded-full bg-teal-100/90 dark:bg-teal-950/70 text-[10px] font-black font-mono text-teal-700 dark:text-teal-300 flex items-center justify-center flex-none mt-0.5">
                           {idx + 1}
                         </span>
                         <div className="space-y-0.5">
-                          <strong className="text-xs font-bold text-slate-800 block">
+                          <strong className="text-xs font-bold text-slate-800 dark:text-slate-100 block">
                             {language === 'en' ? g.titleEn : g.titleAr}
                           </strong>
-                          <p className="text-[11px] text-slate-500 font-light leading-snug">
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 font-light leading-snug">
                             {language === 'en' ? g.descEn : g.descAr}
                           </p>
                         </div>
@@ -450,28 +473,28 @@ export default function ChildHealthSection() {
               className="space-y-6"
             >
               {/* Heel Prick description */}
-              <div className="bg-teal-50/40 border border-teal-100 rounded-3xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-5 items-center">
-                <div className={`md:col-span-2 space-y-2 ${isRtl ? 'text-right' : 'text-left'}`}>
-                  <span className="text-[10px] bg-teal-100 text-teal-800 font-extrabold px-2.5 py-1 rounded-full uppercase inline-block">
+              <div className="bg-teal-50/40 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900 rounded-3xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-5 items-center">
+                <div className={`md:col-span-2 space-y-2 ${isRtl ? 'text-end' : 'text-start'}`}>
+                  <span className="text-[10px] bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 font-extrabold px-2.5 py-1 rounded-full uppercase inline-block">
                     {language === 'en' ? 'The Heel Prick Sample Method' : 'آلية الفحص: عينة كعب القدم'}
                   </span>
-                  <h4 className="font-display font-black text-sm sm:text-base text-slate-800">
+                  <h4 className="font-display font-black text-sm sm:text-base text-slate-800 dark:text-slate-100">
                     {language === 'en' ? 'Why drops are collected from the baby\'s heel?' : 'لماذا يؤخذ فحص دم المواليد من كعب القدم؟'}
                   </h4>
-                  <p className="text-xs text-slate-700 leading-relaxed font-light">
+                  <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-light">
                     {language === 'en'
                       ? 'Within 24 to 48 hours after birth and before discharging from the hospital, a trained medical nurse collects a few drops of blood onto a special filter card by gently pricking the baby\'s heel. This local site is highly ideal and safe, accommodating rich microcirculation channels with minimum trauma to the infant.'
                       : 'خلال ٢٤ إلى ٤٨ ساعة بعد الولادة مباشرة وقبل خروج المولود من المستشفى، تقوم القابلة أو الممرضة بجمع قطرات دم قليلة على كرت فلتر معقم عن طريق وخزة بسيطة للغاية بكعب قدم الطفل. هذه المنطقة هي المكان المثالي والآمن طبياً؛ لوفرة الشعيرات الدموية الغنية وسهولة سحب العينة بأدنى أثر عصبي أو وجع للرضيع مقارنة بغيرها.'}
                   </p>
                 </div>
-                <div className="bg-white border border-slate-100 p-4 rounded-2xl text-center space-y-1 shadow-2xs">
-                  <span className="text-xs text-teal-600 font-extrabold uppercase tracking-wider block">
+                <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 p-4 rounded-2xl text-center space-y-1 shadow-2xs">
+                  <span className="text-xs text-teal-600 dark:text-teal-300 font-extrabold uppercase tracking-wider block">
                     {language === 'en' ? 'Optimal Timing' : 'التوقيت النموذجي'}
                   </span>
-                  <strong className="text-base sm:text-lg font-black text-slate-800 font-mono block">
+                  <strong className="text-base sm:text-lg font-black text-slate-800 dark:text-slate-100 font-mono block">
                     ٤٨ - ٢٤ {language === 'en' ? 'Hours' : 'ساعة بعد الولادة'}
                   </strong>
-                  <p className="text-[10px] text-slate-400 font-light leading-relaxed">
+                  <p className="text-[10px] text-slate-400 dark:text-slate-400 font-light leading-relaxed">
                     {language === 'en' ? 'Crucial sample timeframe to ensure accurate metabolite levels.' : 'فترة حرجة لدقة تراكيز المواد الأيضية بالجسم.'}
                   </p>
                 </div>
@@ -481,16 +504,16 @@ export default function ChildHealthSection() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 
                 {/* Family A: Metabolic */}
-                <div className="bg-white border border-slate-100 rounded-3xl p-6 hover:border-teal-200 transition-colors space-y-4">
+                <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-6 hover:border-teal-200 transition-colors space-y-4">
                   <div className="flex items-center gap-2">
                     <span className="p-1.5 rounded-xl bg-orange-50 text-orange-600 block">
                       <Activity className="w-5 h-5" />
                     </span>
-                    <h4 className="font-display font-black text-sm sm:text-base text-slate-900">
+                    <h4 className="font-display font-black text-sm sm:text-base text-slate-900 dark:text-slate-100">
                       {language === 'en' ? 'Inborn Metabolic Disorders' : 'أمراض التمثيل الغذائي والاضطرابات الأيضية'}
                     </h4>
                   </div>
-                  <p className="text-xs text-slate-500 leading-relaxed font-light">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-light">
                     {language === 'en'
                       ? 'Inherited genetic mutations causing severe inefficiency of one or more basic metabolic reactions. Leads to toxic accumulation of intermediates or critical depletion of vital products.'
                       : 'أمراض وراثية وخلل جيني يؤدي لضعف أو عجز كفاءة واحدة أو أكثر من التفاعلات الكيميائية بجسم المولود. ينتج عنها تراكم معطل للسموم الأيضية أو نقص المغذيات الأساسية والمواد الحيوية.'}
@@ -500,7 +523,7 @@ export default function ChildHealthSection() {
                     <span className="text-[10px] text-orange-600 font-bold block bg-orange-50/50 px-2.5 py-1 rounded-lg w-fit">
                       {language === 'en' ? 'Clinical Examples Included:' : 'أمثلة تغطيها الفحوصات الطبية الوطنية المعتمدة:'}
                     </span>
-                    <div className="text-xs text-slate-700 space-y-1 leading-relaxed font-medium">
+                    <div className="text-xs text-slate-700 dark:text-slate-200 space-y-1 leading-relaxed font-medium">
                       <p>• {language === 'en' ? 'Phenylketonuria (PKU) - Severe amino acid buildup' : 'مرض الفينيل كيتونيوريا (التراكم السام للأحماض الأمينية)'}</p>
                       <p>• {language === 'en' ? 'Urea Cycle Disorders - Dangerous ammonia accumulation' : 'اضطرابات دورة اليوريا (تراكم الأمونيا السامة في الدم والقمة العصبية)'}</p>
                       <p>• {language === 'en' ? 'Organic Acidemias & Fatty Acid Oxidation defects' : 'أحماض الدم العضوية واعتلالات أكسدة الأحماض الدهنية'}</p>
@@ -509,26 +532,26 @@ export default function ChildHealthSection() {
                 </div>
 
                 {/* Family B: Endocrine */}
-                <div className="bg-white border border-slate-100 rounded-3xl p-6 hover:border-teal-200 transition-colors space-y-4">
+                <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-6 hover:border-teal-200 transition-colors space-y-4">
                   <div className="flex items-center gap-2">
-                    <span className="p-1.5 rounded-xl bg-indigo-50 text-indigo-600 block">
+                    <span className="p-1.5 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-300 block">
                       <Shield className="w-5 h-5" />
                     </span>
-                    <h4 className="font-display font-black text-sm sm:text-base text-slate-900">
+                    <h4 className="font-display font-black text-sm sm:text-base text-slate-900 dark:text-slate-100">
                       {language === 'en' ? 'Endocrine Function Disorders' : 'أمراض واعتلالات الغدد الصماء والهرمونات'}
                     </h4>
                   </div>
-                  <p className="text-xs text-slate-500 leading-relaxed font-light">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-light">
                     {language === 'en'
                       ? 'Inborn or Congenital abnormalities affecting levels of hormones absolutely necessary for the body\'s natural growth, metabolism, and organic functions.'
                       : 'اعتلالات أو عيوب خلقية وتصنيعية تعيق إفراز أو تحفيز الهرمونات الضرورية لنمو الطفل، تنظيم طاقته وتحريك العمليات الوظيفية لأجزاء البنيان.'}
                   </p>
                   
                   <div className="border-t border-slate-50 pt-3 space-y-2">
-                    <span className="text-[10px] text-indigo-600 font-bold block bg-indigo-50/50 px-2.5 py-1 rounded-lg w-fit">
+                    <span className="text-[10px] text-teal-600 dark:text-teal-300 font-bold block bg-teal-50/50 dark:bg-teal-950/50 px-2.5 py-1 rounded-lg w-fit">
                       {language === 'en' ? 'Clinical Examples Included:' : 'أمثلة تغطى بالكامل بالبرنامج الوطني:'}
                     </span>
-                    <div className="text-xs text-slate-700 space-y-1 leading-relaxed font-medium">
+                    <div className="text-xs text-slate-700 dark:text-slate-200 space-y-1 leading-relaxed font-medium">
                       <p>• {language === 'en' ? 'Congenital Hypothyroidism - Inhibits infant neurological growth' : 'قصور الغدة الدرقية الخلقي (معوق أساسي للذكاء والنمو الدماغي)'}</p>
                       <p>• {language === 'en' ? 'Congenital Adrenal Hyperplasia (CAH) - Gland hormone defects' : 'اعتلال الغدة الكظرية الخلقي (اختلال السوائل والأملاح والنمو الغددي)'}</p>
                     </div>
@@ -549,22 +572,22 @@ export default function ChildHealthSection() {
               className="space-y-6"
             >
               {/* OAE Hearing description */}
-              <div className="bg-gradient-to-br from-blue-50/50 to-teal-50/30 border border-slate-100 rounded-3xl p-6 space-y-4">
+              <div className="bg-gradient-to-br from-teal-50/50 dark:from-teal-950/40 dark:to-[#162222] to-teal-50/30 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 space-y-4">
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-700 flex-none">
+                  <span className="w-10 h-10 rounded-2xl bg-teal-100 dark:bg-teal-950/70 flex items-center justify-center text-teal-700 dark:text-teal-300 flex-none">
                     <Ear className="w-5 h-5" />
                   </span>
                   <div>
-                    <h4 className="font-display font-black text-sm sm:text-base text-slate-800">
+                    <h4 className="font-display font-black text-sm sm:text-base text-slate-800 dark:text-slate-100">
                       {language === 'en' ? 'Oman National Infant Hearing Screening Protocol' : 'البرنامج الوطني المتطور لفحص السمع لديهم'}
                     </h4>
-                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">
+                    <span className="text-[10px] text-slate-400 dark:text-slate-400 font-bold uppercase tracking-wider block">
                       {language === 'en' ? 'Otoacoustic Emissions (OAE) Technology' : 'تقنية قياس الانبعاث الصوتي من القوقعة'}
                     </span>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-700 leading-relaxed font-light">
+                <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-light">
                   {language === 'en'
                     ? 'In parallel with chemical blood markers, a simple non-invasive hearing check is performed for all newborns in the maternity unit. A delicate soft probe is placed inside each ear singly. By playing quiet clicking tones, the device automatically triggers and records the sound echoing back from the baby\'s healthy inner ear (cochlea). It is quick, pain-free, and highly precise.'
                     : 'بالتوازي مع الفحوصات الكيميائية للدم، يُجرى فحص سمع مجاني لجميع الأطفال حديثي الولادة وهم في جناح الولادة قبل خروجهم. يتم الفحص عبر وضع مجس طبي صغير وناعم في أذن الطفل بالتناوب، وإطلاق ذبذبات خفيفة ليقوم الجهاز فورياً برصد ارتداد «الانبعاث الصوتي من القوقعة». فحص لطيف، ذكي، سريع وبلا أي ألم.'}
@@ -572,22 +595,22 @@ export default function ChildHealthSection() {
 
                 {/* Hearing outcomes roadmap */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                  <div className="bg-white border border-slate-100 p-4 rounded-2xl space-y-2">
-                    <span className="text-[10px] bg-emerald-50 text-emerald-800 font-extrabold px-2.5 py-0.5 rounded-md inline-block">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 p-4 rounded-2xl space-y-2">
+                    <span className="text-[10px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-extrabold px-2.5 py-0.5 rounded-md inline-block">
                       {language === 'en' ? 'Positive Result (Pass)' : 'النتيجة الإيجابية (اجتياز طبيعي)'}
                     </span>
-                    <p className="text-xs text-slate-600 leading-relaxed font-light">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-light">
                       {language === 'en'
                         ? 'Indicates normal clinical hearing. However, mothers must continuously watch the infant’s speech, as hearing loss can be acquired later due to meningitis or dynamic ear infections.'
                         : 'تشير إلى سلامة السمع الطبيعي للطفل حالياً ويرخص بالخروج. لكن يجب على الأم متابعة تطور مهاراته اللغوية بوعي؛ لوجود نقص سمع قد يكتسب لاحقاً بسبب وعكات صحية أو التهابات الأذن.'}
                     </p>
                   </div>
 
-                  <div className="bg-white border border-slate-100 p-4 rounded-2xl space-y-2">
-                    <span className="text-[10px] bg-rose-50 text-rose-800 font-extrabold px-2.5 py-0.5 rounded-md inline-block">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 p-4 rounded-2xl space-y-2">
+                    <span className="text-[10px] bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 font-extrabold px-2.5 py-0.5 rounded-md inline-block">
                       {language === 'en' ? 'Negative Result (Refer / Fail)' : 'النتيجة السلبية (إعادة فحص / استدعاء)'}
                     </span>
-                    <p className="text-xs text-slate-600 leading-relaxed font-light">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-light">
                       {language === 'en'
                         ? 'A "fail" on OAE does NOT mean the child is deaf; vernix fluid can block the ear. It mandates a routine re-screening at 6 weeks. If negative again, a direct referral to diagnostic audiologists is made.'
                         : 'عدم وجود انبعاث صادر لا يعني أبداً الصمم؛ فقد تكون بضع سوائل الولادة العالقة تسد مجرى الأذن. يستدعي ذلك إعادة الفحص دورياً عند عمر ٦ أسابيع. وإذا استمرت السلبية يتم التحويل العاجل لأمراض السمع.'}
@@ -600,16 +623,16 @@ export default function ChildHealthSection() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 
                 {/* Red Flags Card */}
-                <div className="bg-white border border-slate-100 rounded-3xl p-5 sm:p-6 space-y-4">
-                  <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 flex items-center gap-1.5 text-rose-700">
+                <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+                  <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100 flex items-center gap-1.5 text-rose-700">
                     <AlertTriangle className="w-4.5 h-4.5" />
                     {language === 'en' ? 'Warning Signs of Hearing Loss' : 'المؤشرات التحذيرية لضعف السمع (علامات حمراء للأم)'}
                   </h5>
-                  <p className="text-[11px] text-slate-400 font-light leading-relaxed">
+                  <p className="text-[11px] text-slate-400 dark:text-slate-400 font-light leading-relaxed">
                     {language === 'en' ? 'Mothers should consult their pediatrician instantly if they observe any of the following indices.' : 'يجب عليك استشارة الطبيب فوراً ومراجعة عيادة السمعيات إذا لاحظتِ أياً من العوارض الآتية:'}
                   </p>
 
-                  <div className="text-xs text-slate-700 space-y-2 leading-relaxed font-medium">
+                  <div className="text-xs text-slate-700 dark:text-slate-200 space-y-2 leading-relaxed font-medium">
                     <p>• {language === 'en' ? 'The infant does not startle or respond to their name when called.' : 'عدم التفاف أو استجابة الطفل أو جفله عند مناداته باسمه أو حدوث أصوات مفاجئة.'}</p>
                     <p>• {language === 'en' ? 'Delayed or absent speech milestone - no words like "mama/baba" by age 1.' : 'التأخر التام في النطق واللسان (عدم التلفظ بكلمات بسيطة واضحة مثل بابا/ماما بانتهاء عامه الأول).'}</p>
                     <p>• {language === 'en' ? 'Speaking in an abnormally loud voice or constantly raising the TV/mobile volume.' : 'الميل المستمر للتحدث بصراخ وصوت مرتفع جداً، أو رفع تراكيز أصوات آلات التلفاز والمذياع.'}</p>
@@ -618,20 +641,20 @@ export default function ChildHealthSection() {
                 </div>
 
                 {/* Common Causes Card */}
-                <div className="bg-white border border-slate-100 rounded-3xl p-5 sm:p-6 space-y-4">
-                  <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 flex items-center gap-1.5 text-teal-700">
+                <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+                  <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100 flex items-center gap-1.5 text-teal-700">
                     <Info className="w-4.5 h-4.5" />
                     {language === 'en' ? 'Common Causes of Pediatric Hearing Deficits' : 'الأسباب الرئيسية لضعف السمع لدى الرضّع'}
                   </h5>
-                  <p className="text-[11px] text-slate-400 font-light leading-relaxed">
+                  <p className="text-[11px] text-slate-400 dark:text-slate-400 font-light leading-relaxed">
                     {language === 'en' ? 'Early tracking helps address these clinical vulnerabilities successfully.' : 'معاهدة الأسباب بالتشخيص المبكر يحمي طفلك؛ ومن مسببات ضعف السمع الشائعة:'}
                   </p>
 
-                  <div className="text-xs text-slate-700 space-y-2 leading-relaxed font-normal">
-                    <p>• <strong className="font-bold text-slate-800">{language === 'en' ? 'Infections during Pregnancy:' : 'الأمراض المعدية للحامل:'}</strong> {language === 'en' ? 'Rubella (German measles) or cytomegalovirus in mothers.' : 'إصابة الأم بنوع من الفيروسات أو الحصبة الألمانية أثناء أشهر الحمل الأولى.'}</p>
-                    <p>• <strong className="font-bold text-slate-800">{language === 'en' ? 'Natal Vulnerabilities:' : 'صعوبات ما بعد الولادة:'}</strong> {language === 'en' ? 'Premature delivery, extremely low birth weight, or neonatal hypoxia (lack of oxygen).' : 'الولادة المبتسرة (الخدج)، التدني العالي للوزن، أو حدوث هبوط بنسب الأكسجين أثناء تعسر مخاض الولادة.'}</p>
-                    <p>• <strong className="font-bold text-slate-800">{language === 'en' ? 'Acquired Illnesses:' : 'عدوى فسيولوجية لاحقة:'}</strong> {language === 'en' ? 'Developing infantile Meningitis or severe recurrent middle-ear infections.' : 'إصابة المولود بالتهاب السحايا الحاد أو صديد وجفاف الأذن الوسطى.'}</p>
-                    <p>• <strong className="font-bold text-slate-800">{language === 'en' ? 'Genetic Coordinates:' : 'عوامل جينية عائلية:'}</strong> {language === 'en' ? 'Heritable genetic hearing faults passed down family configurations.' : 'طفرات جينية متوارثة عبر تزاوج الأقارب أو الحالات الوراثية بالعائلة.'}</p>
+                  <div className="text-xs text-slate-700 dark:text-slate-200 space-y-2 leading-relaxed font-normal">
+                    <p>• <strong className="font-bold text-slate-800 dark:text-slate-100">{language === 'en' ? 'Infections during Pregnancy:' : 'الأمراض المعدية للحامل:'}</strong> {language === 'en' ? 'Rubella (German measles) or cytomegalovirus in mothers.' : 'إصابة الأم بنوع من الفيروسات أو الحصبة الألمانية أثناء أشهر الحمل الأولى.'}</p>
+                    <p>• <strong className="font-bold text-slate-800 dark:text-slate-100">{language === 'en' ? 'Natal Vulnerabilities:' : 'صعوبات ما بعد الولادة:'}</strong> {language === 'en' ? 'Premature delivery, extremely low birth weight, or neonatal hypoxia (lack of oxygen).' : 'الولادة المبتسرة (الخدج)، التدني العالي للوزن، أو حدوث هبوط بنسب الأكسجين أثناء تعسر مخاض الولادة.'}</p>
+                    <p>• <strong className="font-bold text-slate-800 dark:text-slate-100">{language === 'en' ? 'Acquired Illnesses:' : 'عدوى فسيولوجية لاحقة:'}</strong> {language === 'en' ? 'Developing infantile Meningitis or severe recurrent middle-ear infections.' : 'إصابة المولود بالتهاب السحايا الحاد أو صديد وجفاف الأذن الوسطى.'}</p>
+                    <p>• <strong className="font-bold text-slate-800 dark:text-slate-100">{language === 'en' ? 'Genetic Coordinates:' : 'عوامل جينية عائلية:'}</strong> {language === 'en' ? 'Heritable genetic hearing faults passed down family configurations.' : 'طفرات جينية متوارثة عبر تزاوج الأقارب أو الحالات الوراثية بالعائلة.'}</p>
                   </div>
                 </div>
 
@@ -668,14 +691,14 @@ export default function ChildHealthSection() {
                       : 'الكشف الوقائي المبكر ليس اختياراً عشوائياً، بل هو حق أصيل منحه المجتمع لطفلك المولد. إذ تؤكد المادة (٢١) من قانون الطفل العُماني على التزام أولياء الأمور والأوصياء بإجراء كافة الفحوصات والتحصينات الطبية الإلزامية المقررة وطنياً. وفي حال رفض إجراء الفحص، ستقوم الجهات الطبية باتخاذ التدابير والإجراءات القانونية اللازمة حمايةً للطفل.'}
                   </p>
 
-                  <div className="border shadow-xs border-rose-500/20 bg-rose-500/5 p-3.5 rounded-2xl text-[11px] text-rose-300/90 leading-relaxed font-medium border-dashed">
+                  <div className="border shadow-xs border-rose-500/20 bg-rose-500/5 dark:bg-rose-950/40 p-3.5 rounded-2xl text-[11px] text-rose-300/90 leading-relaxed font-medium border-dashed">
                     ⚠️ {language === 'en' ? 'Health is an inalienable right of the child. Early detection is a legal duty guarding their cognitive and physical structures.' : 'الصحة والنمو السليم حق أساسي ومصان للطفل ولا يجوز لولي الأمر حرمان ابنه منه بامتناع عاطفي أو غير معلن.'}
                   </div>
                 </div>
 
                 {/* FAQ details - Right */}
-                <div className="md:col-span-7 bg-white border border-slate-100 rounded-3xl p-6 space-y-6">
-                  <h4 className="font-display font-black text-sm sm:text-base text-slate-900">
+                <div className="md:col-span-7 bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-6 space-y-6">
+                  <h4 className="font-display font-black text-sm sm:text-base text-slate-900 dark:text-slate-100">
                     {language === 'en' ? 'Parental FAQs & Test Result Delivery Protocols' : 'تفاصيل تسليم النتائج والأسئلة الشائعة للأسر'}
                   </h4>
 
@@ -700,12 +723,12 @@ export default function ChildHealthSection() {
                         aEn: "The program screens for 26 of the most vital disorders that manifest early. Milder forms or other clinical conditions outside the scope of the 22 biochemical markers set may not be detected. Always prioritize routine pediatric follow-ups throughout childhood."
                       }
                     ].map((item, idx) => (
-                      <div key={idx} className={`space-y-1.5 ${isRtl ? 'text-right' : 'text-left'}`}>
-                        <strong className="text-xs font-black text-slate-800 block flex gap-2 items-center">
-                          <HelpCircle className="w-4 h-4 text-teal-600 shrink-0" />
+                      <div key={idx} className={`space-y-1.5 ${isRtl ? 'text-end' : 'text-start'}`}>
+                        <strong className="text-xs font-black text-slate-800 dark:text-slate-100 block flex gap-2 items-center">
+                          <HelpCircle className="w-4 h-4 text-teal-600 dark:text-teal-300 shrink-0" />
                           <span>{language === 'en' ? item.qEn : item.qAr}</span>
                         </strong>
-                        <p className="text-xs text-slate-600 leading-relaxed font-light whitespace-pre-line pl-6">
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-light whitespace-pre-line ps-6">
                           {language === 'en' ? item.aEn : item.aAr}
                         </p>
                       </div>
@@ -721,18 +744,18 @@ export default function ChildHealthSection() {
       </section>
 
       {/* OMANI CHILD HEALTH RECORD (PINK CARD - البطاقة الصحية الوردية) PORTAL */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs space-y-6" id="oman-pink-card-portal">
+      <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-xs space-y-6" id="oman-pink-card-portal">
         {/* Portal Header */}
-        <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5 ${isRtl ? 'text-right' : 'text-left'}`}>
+        <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5 ${isRtl ? 'text-end' : 'text-start'}`}>
           <div className="space-y-1.5">
-            <span className="text-[10px] bg-rose-500/10 text-rose-800 font-black px-3 py-1 rounded-full uppercase tracking-wider inline-block">
+            <span className="text-[10px] bg-rose-500/10 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 font-black px-3 py-1 rounded-full uppercase tracking-wider inline-block">
               {language === 'en' ? 'Integrated Pink Card Portal' : 'بوابة سجل صحة الطفل الوطني (البطاقة الوردية)'}
             </span>
-            <h3 className="font-display font-bold text-lg sm:text-2xl text-slate-900 flex items-center gap-1.5">
+            <h3 className="font-display font-bold text-lg sm:text-2xl text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
               <FileText className="w-5.5 h-5.5 text-rose-500" />
               {language === 'en' ? 'Oman Child Health Book & Schedule Guide' : 'دليل سجل صحة الطفل والتحصينات'}
             </h3>
-            <p className="text-xs text-slate-500 max-w-2xl font-light">
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-2xl font-light">
               {language === 'en' 
                 ? 'Check vaccination statuses, follow essential nutrition tables, and monitor head circumference or BMI classifications from the card.'
                 : 'راجعي التحصينات المعتمدة، تتبعي كميات وجدول الغذاء والنمو البدني، ومعدلات تطور الرضيع مباشرة طبقاً للدليل الصحي المعتمد لرعاية الطفل.'}
@@ -740,17 +763,17 @@ export default function ChildHealthSection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 self-start md:self-center">
-            <span className="text-[11px] text-slate-500 font-bold">
+            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold">
               {language === 'en' ? 'National Schedule' : 'الجدول الوطني للتحصينات'}:
             </span>
-            <span className="text-[10px] bg-emerald-500/10 text-emerald-800 font-extrabold px-3 py-1.5 rounded-full inline-flex items-center gap-1 border border-emerald-200/50">
+            <span className="text-[10px] bg-emerald-500/10 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-extrabold px-3 py-1.5 rounded-full inline-flex items-center gap-1 border border-emerald-200/50 dark:border-emerald-900/60">
               🛡️ {language === 'en' ? 'Updated 2026 National Schedule' : 'تحديث الجدول الوطني المعتمد ٢٠٢٦'}
             </span>
           </div>
         </div>
 
         {/* Portal navigation tabs */}
-        <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200/50 overflow-x-auto select-none gap-1 scrollbar-none font-bold">
+        <div className="flex bg-slate-100 dark:bg-slate-800/70 p-1 rounded-2xl border border-slate-200/50 overflow-x-auto select-none gap-1 scrollbar-none font-bold">
           {[
             { key: 'card_info', titleAr: 'سجل صحة الطفل وأهميته', titleEn: 'Record & Importance', icon: FileText },
             { key: 'vaccines', titleAr: 'جدول التطعيمات المعتمد', titleEn: 'Official Immunizations', icon: Calendar },
@@ -765,11 +788,11 @@ export default function ChildHealthSection() {
                 onClick={() => setPinkCardActiveTab(tab.key as any)}
                 className={`flex-1 flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap min-w-[130px] ${
                   isActive
-                    ? 'bg-white text-rose-950 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/40'
+                    ? 'bg-white dark:bg-[#162222] text-rose-950 dark:text-rose-200 shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-white/40'
                 }`}
               >
-                <TabIcon className={`w-4 h-4 ${isActive ? 'text-rose-500' : 'text-slate-400'}`} />
+                <TabIcon className={`w-4 h-4 ${isActive ? 'text-rose-500' : 'text-slate-400 dark:text-slate-400'}`} />
                 <span>{language === 'en' ? tab.titleEn : tab.titleAr}</span>
               </button>
             );
@@ -789,8 +812,8 @@ export default function ChildHealthSection() {
               {/* Cover Card Graphics - LEFT 5 cols */}
               <div className="lg:col-span-5 space-y-4">
                 {/* Official Child Health Record Card Display */}
-                <div className="relative group rounded-3xl overflow-hidden border border-rose-200/80 shadow-md bg-white">
-                  <div className="w-full overflow-hidden bg-rose-50/40 p-2 sm:p-3 relative">
+                <div className="relative group rounded-3xl overflow-hidden border border-rose-200/80 dark:border-rose-900/60 shadow-md bg-white dark:bg-[#162222]">
+                  <div className="w-full overflow-hidden bg-rose-50/40 dark:bg-rose-950/40 p-2 sm:p-3 relative">
                     <img
                       src="/assets/images/pink_card_cover.jpeg"
                       alt={
@@ -799,12 +822,12 @@ export default function ChildHealthSection() {
                           : 'البطاقة الرسمية لسجل صحة الطفل (البطاقة الوردية) - سلطنة عمان'
                       }
                       referrerPolicy="no-referrer"
-                      className="w-full h-auto object-contain rounded-2xl shadow-xs border border-rose-200/70 group-hover:scale-102 transition-transform duration-300 cursor-pointer"
+                      className="w-full h-auto object-contain rounded-2xl shadow-xs border border-rose-200/70 dark:border-rose-900/60 group-hover:scale-102 transition-transform duration-300 cursor-pointer"
                       onClick={() => setIsCoverZoomed(true)}
                     />
 
                     {/* Badge Overlay */}
-                    <div className={`absolute top-4 ${isRtl ? 'right-4' : 'left-4'} z-10 flex items-center gap-2`}>
+                    <div className={`absolute top-4 ${isRtl ? 'end-4' : 'start-4'} z-10 flex items-center gap-2`}>
                       <span className="text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wide backdrop-blur-md shadow-sm bg-rose-600/90 text-white">
                         {language === 'en' ? 'Official Pink Card' : 'البطاقة الوردية الرسمية'}
                       </span>
@@ -814,7 +837,7 @@ export default function ChildHealthSection() {
                     <button
                       type="button"
                       onClick={() => setIsCoverZoomed(true)}
-                      className={`absolute bottom-4 ${isRtl ? 'left-4' : 'right-4'} z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold backdrop-blur-md bg-black/70 hover:bg-black/90 text-white transition-all shadow-md cursor-pointer`}
+                      className={`absolute bottom-4 ${isRtl ? 'start-4' : 'end-4'} z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold backdrop-blur-md bg-black/70 hover:bg-black/90 text-white transition-all shadow-md cursor-pointer`}
                       title={language === 'en' ? 'Click to inspect high-resolution official card' : 'انقر لمعاينة وتكبير البطاقة بدقة عالية'}
                     >
                       <Maximize2 className="w-3.5 h-3.5" />
@@ -823,12 +846,12 @@ export default function ChildHealthSection() {
                   </div>
 
                   {/* Summary Footer Below Cover */}
-                  <div className="p-4 bg-gradient-to-b from-white to-rose-50/30 border-t border-rose-100/60">
+                  <div className="p-4 bg-gradient-to-b from-white to-rose-50/30 border-t border-rose-100/60 dark:border-rose-900/60">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-500 font-medium">
+                      <span className="text-slate-500 dark:text-slate-400 font-medium">
                         {language === 'en' ? 'Document Type:' : 'نوع الوثيقة:'}
                       </span>
-                      <strong className="text-rose-900 font-bold">
+                      <strong className="text-rose-900 dark:text-rose-200 font-bold">
                         {language === 'en' ? 'Child Health Record (Pink Card)' : 'سجل صحة الطفل (البطاقة الوردية)'}
                       </strong>
                     </div>
@@ -837,18 +860,18 @@ export default function ChildHealthSection() {
               </div>
 
               {/* Informative side panel - RIGHT 7 cols */}
-              <div className={`lg:col-span-7 space-y-6 ${isRtl ? 'text-right' : 'text-left'}`}>
+              <div className={`lg:col-span-7 space-y-6 ${isRtl ? 'text-end' : 'text-start'}`}>
                 {/* Introduction & Details */}
                 <div className="space-y-2.5">
-                  <h4 className="font-display font-extrabold text-slate-800 text-sm sm:text-base border-b border-rose-50 pb-2">
+                  <h4 className="font-display font-extrabold text-slate-800 dark:text-slate-100 text-sm sm:text-base border-b border-rose-50 pb-2">
                     🛡️ {language === 'en' ? 'Child Health Record Issuance & Tracking Scope' : 'تفاصيل إصدار سجل صحة الطفل والمتابعة'}
                   </h4>
-                  <p className="text-xs text-slate-700 leading-relaxed font-light">
+                  <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-light">
                     {language === 'en'
                       ? 'The standard Child Health Record (officially known as the "Pink/Blue Card") is a vital lifetime medical folder issued in Oman for every child at birth from the hospital where delivery occurs. Before maternal discharge, this physical folder is secured by parents, and a white duplication copy is dispatched directly to the primary health center located in the absolute physical residency area of the toddler.'
                       : 'سجل صحة الطفل هو وثيقة صحية وسيادية وطنية تصدر لكل طفل عند الولادة مباشرة من المستشفى التي تضع فيها الأم مولودها، وتعطى للأم كدليل تاريخي لعمر طفلها قبل خروجها من المستشفى. كما تُرسل نسخة مباشرة من هذه البطاقة (النسخة البيضاء) إلى المؤسسة الصحية الأولية الموجودة في مكان إقامة الطفل الفعلية.'}
                   </p>
-                  <p className="text-[11px] bg-rose-50/40 text-rose-950 p-3 rounded-xl border border-rose-100 font-medium">
+                  <p className="text-[11px] bg-rose-50/40 dark:bg-rose-950/40 text-rose-950 dark:text-rose-200 p-3 rounded-xl border border-rose-100 dark:border-rose-900/60 font-medium">
                     📍 {language === 'en'
                       ? 'Follow-up Period: Post completing 2 completed years of age, the infant is required to visit primary clinics at least once every 6 months to secure meticulous tracking of general health, diet, and psychosocial updates.'
                       : 'دورية التقييم: بعد إكمال السنتين الأولى من عمر الطفل، يتم تقييم صحته ونموه على الأقل مرة كل ستة أشهر لمتابعة منحنيات الصحة البدنية والنفسية والاجتماعية.'}
@@ -857,7 +880,7 @@ export default function ChildHealthSection() {
 
                 {/* Four Main Pillars of Importance */}
                 <div className="space-y-3">
-                  <h4 className="font-display font-extrabold text-slate-800 text-sm sm:text-base border-b border-rose-50 pb-2">
+                  <h4 className="font-display font-extrabold text-slate-800 dark:text-slate-100 text-sm sm:text-base border-b border-rose-50 pb-2">
                     📌 {language === 'en' ? 'Core Importance & Strict Compliance Guidelines' : 'أهمية سجل صحة الطفل والمتابعة والمحافظة عليه'}
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -887,12 +910,12 @@ export default function ChildHealthSection() {
                         pEn: 'The Pink/Blue Booklet is strictly mandatory to complete primary school registration in Oman.'
                       }
                     ].map((item, idx) => (
-                      <div key={idx} className="bg-slate-50 border border-slate-200/50 p-3 rounded-2xl space-y-1 sm:space-y-1.5 hover:bg-slate-100/55 transition-colors">
-                        <strong className="text-xs font-black text-slate-900 block flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 bg-rose-500 rounded-full shrink-0" />
+                      <div key={idx} className="bg-slate-50 dark:bg-[#0f1717] border border-slate-200/50 p-3 rounded-2xl space-y-1 sm:space-y-1.5 hover:bg-slate-100/55 transition-colors">
+                        <strong className="text-xs font-black text-slate-900 dark:text-slate-100 block flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 bg-rose-500 dark:bg-rose-950/40 rounded-full shrink-0" />
                           <span>{language === 'en' ? item.titleEn : item.titleAr}</span>
                         </strong>
-                        <p className="text-[11px] text-slate-500 leading-normal font-light">
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal font-light">
                           {language === 'en' ? item.pEn : item.pAr}
                         </p>
                       </div>
@@ -903,12 +926,12 @@ export default function ChildHealthSection() {
                 {/* Important Caution Page 34 */}
                 <div className="bg-gradient-to-br from-amber-50 to-amber-100/30 border border-amber-300/45 p-4 rounded-3xl space-y-2">
                   <div className="flex items-center gap-1.5">
-                    <AlertTriangle className="w-4.5 h-4.5 text-amber-600 animate-pulse shrink-0" />
-                    <h5 className="text-xs sm:text-sm font-black text-amber-950 uppercase">
+                    <AlertTriangle className="w-4.5 h-4.5 text-amber-600 dark:text-amber-300 animate-pulse shrink-0" />
+                    <h5 className="text-xs sm:text-sm font-black text-amber-950 dark:text-amber-300 uppercase">
                       {language === 'en' ? 'Important Warning for Parents' : 'تنبيه وإضافة هامة جداً لجميع الأمهات والآباء'}
                     </h5>
                   </div>
-                  <ul className="text-xs text-amber-900 leading-relaxed font-medium list-disc list-inside space-y-1 pl-2">
+                  <ul className="text-xs text-amber-900 dark:text-amber-300 leading-relaxed font-medium list-disc list-inside space-y-1 ps-2">
                     <li>
                       {language === 'en' 
                         ? 'Always bring this booklet on EVERY single medical visit to any clinic, institution, or hospital, even if the appointment is unrelated to vaccination courses.'
@@ -929,12 +952,12 @@ export default function ChildHealthSection() {
             <div className="space-y-6">
               {/* Counter status banner */}
               <div className="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-md">
-                <div className={`space-y-1.5 ${isRtl ? 'text-right' : 'text-left'}`}>
+                <div className={`space-y-1.5 ${isRtl ? 'text-end' : 'text-start'}`}>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[10px] bg-rose-500/20 text-rose-300 font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-rose-400/30">
+                    <span className="text-[10px] bg-rose-500/20 dark:bg-rose-950/40 text-rose-300 font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-rose-400/30">
                       {language === 'en' ? 'Official 2026 National Circular' : 'التعميم الطبي الوطني المعتمد لعام ٢٠٢٦'}
                     </span>
-                    <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2.5 py-1 rounded-full border border-emerald-400/30">
+                    <span className="text-[10px] bg-emerald-500/20 dark:bg-emerald-950/40 text-emerald-300 font-bold px-2.5 py-1 rounded-full border border-emerald-400/30">
                       {language === 'en' ? '12 Milestones • 28 Items' : '١٢ مرحلة عمرية • ٢٨ جرعة وفحص'}
                     </span>
                   </div>
@@ -950,7 +973,7 @@ export default function ChildHealthSection() {
                   </p>
                 </div>
 
-                <div className="text-xs bg-white/15 text-white font-black px-4 py-3 rounded-2xl whitespace-nowrap self-start sm:self-center border border-white/20 shadow-inner flex items-center gap-2">
+                <div className="text-xs bg-white/15 dark:bg-[#162222]/90 text-white font-black px-4 py-3 rounded-2xl whitespace-nowrap self-start sm:self-center border border-white/20 shadow-inner flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>
                     {language === 'en' ? 'Completed: ' : 'تم استلام: '}
@@ -960,13 +983,13 @@ export default function ChildHealthSection() {
               </div>
 
               {/* 2026 Circular Key Innovations Callout Banner */}
-              <div className="bg-gradient-to-br from-amber-50 via-rose-50/40 to-emerald-50/40 border border-amber-200/80 rounded-3xl p-5 sm:p-6 shadow-xs">
-                <div className={`space-y-3 ${isRtl ? 'text-right' : 'text-left'}`}>
+              <div className="bg-gradient-to-br from-amber-50 via-rose-50/40 to-emerald-50/40 border border-amber-200/80 dark:border-amber-900/60 rounded-3xl p-5 sm:p-6 shadow-xs">
+                <div className={`space-y-3 ${isRtl ? 'text-end' : 'text-start'}`}>
                   <div className="flex items-center gap-2">
-                    <span className="p-1.5 rounded-xl bg-amber-500 text-white shrink-0 shadow-xs">
+                    <span className="p-1.5 rounded-xl bg-amber-500 dark:bg-amber-950/40 text-white shrink-0 shadow-xs">
                       <Sparkles className="w-4 h-4" />
                     </span>
-                    <h5 className="font-display font-black text-sm sm:text-base text-slate-900">
+                    <h5 className="font-display font-black text-sm sm:text-base text-slate-900 dark:text-slate-100">
                       {language === 'en' 
                         ? 'Key Additions & Changes in the Official 2026 Circular' 
                         : 'أبرز الإضافات والتحديثات في التعميم الطبي الوطني الجديد ٢٠٢٦'}
@@ -974,48 +997,48 @@ export default function ChildHealthSection() {
                   </div>
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-                    <div className="bg-white/90 border border-amber-200/70 rounded-2xl p-3.5 space-y-1 shadow-2xs">
-                      <div className="flex items-center gap-1.5 text-amber-700 font-bold text-xs">
-                        <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <div className="bg-white/90 dark:bg-[#162222]/90 border border-amber-200/70 dark:border-amber-900/60 rounded-2xl p-3.5 space-y-1 shadow-2xs">
+                      <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300 font-bold text-xs">
+                        <span className="w-2 h-2 rounded-full bg-amber-500 dark:bg-amber-950/40"></span>
                         {language === 'en' ? 'Meningococcal' : 'الحمى الشوكية السحائية'}
                       </div>
-                      <p className="text-[11px] text-slate-700 leading-relaxed font-normal">
+                      <p className="text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed font-normal">
                         {language === 'en' 
                           ? 'New core vaccine added at 12 months protecting against invasive Neisseria meningitis.' 
                           : 'إدراج لقاح الحمى الشوكية عند عمر 12 شهراً لحماية الجهاز العصبي والدماغ من التهاب السحايا النيسري.'}
                       </p>
                     </div>
 
-                    <div className="bg-white/90 border border-purple-200/70 rounded-2xl p-3.5 space-y-1 shadow-2xs">
-                      <div className="flex items-center gap-1.5 text-purple-700 font-bold text-xs">
-                        <span className="w-2 h-2 rounded-full bg-purple-500"></span>
+                    <div className="bg-white/90 dark:bg-[#162222]/90 border border-amber-200/70 dark:border-amber-900/60 rounded-2xl p-3.5 space-y-1 shadow-2xs">
+                      <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300 font-bold text-xs">
+                        <span className="w-2 h-2 rounded-full bg-amber-700"></span>
                         {language === 'en' ? 'Varicella (2 Doses)' : 'الجدري المائي (جرعتان)'}
                       </div>
-                      <p className="text-[11px] text-slate-700 leading-relaxed font-normal">
+                      <p className="text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed font-normal">
                         {language === 'en' 
                           ? 'Dose 1 introduced at 13 months, and Dose 2 at 4 years ensuring complete pre-school immunity.' 
                           : 'إدراج الجرعة الأولى عند 13 شهراً والجرعة الثانية عند 4 سنوات لحماية مستدامة قبل سن الدخول المدرسي.'}
                       </p>
                     </div>
 
-                    <div className="bg-white/90 border border-rose-200/70 rounded-2xl p-3.5 space-y-1 shadow-2xs">
-                      <div className="flex items-center gap-1.5 text-rose-700 font-bold text-xs">
-                        <span className="w-2 h-2 rounded-full bg-rose-500"></span>
+                    <div className="bg-white/90 dark:bg-[#162222]/90 border border-rose-200/70 dark:border-rose-900/60 rounded-2xl p-3.5 space-y-1 shadow-2xs">
+                      <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-200 font-bold text-xs">
+                        <span className="w-2 h-2 rounded-full bg-rose-500 dark:bg-rose-950/40"></span>
                         {language === 'en' ? 'Seasonal Influenza' : 'الإنفلونزا الموسمية'}
                       </div>
-                      <p className="text-[11px] text-slate-700 leading-relaxed font-normal">
+                      <p className="text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed font-normal">
                         {language === 'en' 
                           ? 'Annual flu vaccine introduced across 4 milestones: 9m, 24m (2y), 3 years, and 4 years.' 
                           : 'إدراج لقاح الإنفلونزا الموسمية السنوي في ٤ محطات: 9 أشهر، سنتان (24 شهراً)، 3 سنوات، و4 سنوات.'}
                       </p>
                     </div>
 
-                    <div className="bg-white/90 border border-blue-200/70 rounded-2xl p-3.5 space-y-1 shadow-2xs">
-                      <div className="flex items-center gap-1.5 text-blue-700 font-bold text-xs">
-                        <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+                    <div className="bg-white/90 dark:bg-[#162222]/90 border border-teal-200/70 dark:border-teal-900 rounded-2xl p-3.5 space-y-1 shadow-2xs">
+                      <div className="flex items-center gap-1.5 text-teal-700 dark:text-teal-300 font-bold text-xs">
+                        <span className="w-2 h-2 rounded-full bg-teal-700"></span>
                         {language === 'en' ? 'Restructured Milestones' : 'إعادة ضبط المحطات'}
                       </div>
-                      <p className="text-[11px] text-slate-700 leading-relaxed font-normal">
+                      <p className="text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed font-normal">
                         {language === 'en' 
                           ? 'PCV Booster + Hep A 1st Dose at 15 months; Hep A 2nd Dose consolidated at 24 months.' 
                           : 'تثبيت منشط المكورات والجرعة الأولى للكبد أ عند 15 شهراً، والجرعة الثانية للكبد أ عند عمر 24 شهراً.'}
@@ -1379,43 +1402,43 @@ export default function ChildHealthSection() {
                       key={group.ageEn}
                       className={`relative border rounded-3xl p-5 sm:p-6 hover:shadow-xs transition-all flex flex-col space-y-4 ${
                         allTaken 
-                          ? 'border-emerald-300 bg-emerald-50/20 shadow-2xs' 
-                          : 'border-slate-200 bg-white hover:border-slate-300 shadow-2xs'
+                          ? 'border-emerald-300 bg-emerald-50/20 dark:bg-emerald-950/40 shadow-2xs' 
+                          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#162222] hover:border-slate-300 shadow-2xs'
                       }`}
                     >
                       {/* Age Label Header */}
-                      <div className="flex justify-between items-center bg-slate-50 border border-slate-100 p-3 rounded-2xl">
+                      <div className="flex justify-between items-center bg-slate-50 dark:bg-[#0f1717] border border-slate-100 dark:border-slate-800 p-3 rounded-2xl">
                         <div className="flex items-center gap-2.5">
                           <span className={`w-3 h-3 rounded-full shrink-0 ${
-                            group.color === 'rose' ? 'bg-rose-500' :
-                            group.color === 'teal' ? 'bg-teal-500' :
-                            group.color === 'sky' ? 'bg-sky-500' :
-                            group.color === 'indigo' ? 'bg-indigo-500' :
-                            group.color === 'amber' ? 'bg-amber-500' :
-                            group.color === 'purple' ? 'bg-purple-500' :
+                            group.color === 'rose' ? 'bg-rose-500 dark:bg-rose-950/40' :
+                            group.color === 'teal' ? 'bg-teal-500 dark:bg-teal-950/50' :
+                            group.color === 'sky' ? 'bg-teal-700' :
+                            group.color === 'indigo' ? 'bg-teal-700' :
+                            group.color === 'amber' ? 'bg-amber-500 dark:bg-amber-950/40' :
+                            group.color === 'purple' ? 'bg-amber-700' :
                             group.color === 'orange' ? 'bg-orange-500' :
-                            group.color === 'blue' ? 'bg-blue-500' :
-                            group.color === 'fuchsia' ? 'bg-fuchsia-500' :
-                            group.color === 'emerald' ? 'bg-emerald-500' :
-                            'bg-violet-500'
+                            group.color === 'blue' ? 'bg-teal-700' :
+                            group.color === 'fuchsia' ? 'bg-amber-700' :
+                            group.color === 'emerald' ? 'bg-emerald-500 dark:bg-emerald-950/40' :
+                            'bg-teal-700'
                           }`} />
-                          <h4 className="font-display font-black text-sm sm:text-base text-slate-900">
+                          <h4 className="font-display font-black text-sm sm:text-base text-slate-900 dark:text-slate-100">
                             {language === 'en' ? group.ageEn : group.ageAr}
                           </h4>
                         </div>
                         
                         <div>
                           {allTaken ? (
-                            <span className="text-[10px] sm:text-xs px-3 py-1 rounded-full font-black bg-emerald-100 text-emerald-800 flex items-center gap-1 shadow-2xs">
+                            <span className="text-[10px] sm:text-xs px-3 py-1 rounded-full font-black bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 flex items-center gap-1 shadow-2xs">
                               <Check className="w-3.5 h-3.5 stroke-[3.5]" />
                               {language === 'en' ? 'Completed' : 'مكتمل بالكامل 🌟'}
                             </span>
                           ) : someTaken ? (
-                            <span className="text-[10px] sm:text-xs px-3 py-1 rounded-full font-black bg-amber-100 text-amber-900 border border-amber-200">
+                            <span className="text-[10px] sm:text-xs px-3 py-1 rounded-full font-black bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60">
                               {language === 'en' ? 'In Progress' : 'مستلم جزئياً ⏳'}
                             </span>
                           ) : (
-                            <span className="text-[10px] sm:text-xs px-3 py-1 rounded-full font-bold bg-slate-100 text-slate-600">
+                            <span className="text-[10px] sm:text-xs px-3 py-1 rounded-full font-bold bg-slate-100 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300">
                               {language === 'en' ? 'Pending' : 'قيد الانتظار'}
                             </span>
                           )}
@@ -1433,39 +1456,39 @@ export default function ChildHealthSection() {
                               onClick={() => toggleOmaniVaccine(v.id)}
                               className={`flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer select-none ${
                                 isTaken 
-                                  ? 'bg-emerald-50/30 border-emerald-300 text-slate-500' 
+                                  ? 'bg-emerald-50/30 dark:bg-emerald-950/40 border-emerald-300 text-slate-500 dark:text-slate-400' 
                                   : hasNew2026Badge
                                     ? 'bg-gradient-to-r from-amber-50/40 via-white to-white border-amber-300/80 hover:border-amber-400 hover:shadow-2xs'
-                                    : 'bg-white border-slate-200 hover:bg-slate-50/60 hover:border-slate-300 hover:shadow-2xs'
+                                    : 'bg-white dark:bg-[#162222] border-slate-200 dark:border-slate-800 hover:bg-slate-50/60 hover:border-slate-300 hover:shadow-2xs'
                               }`}
                             >
                               <div className="flex-none mt-1">
                                 {isTaken ? (
-                                  <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 fill-emerald-100 text-emerald-600 shrink-0" />
+                                  <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 fill-emerald-100 text-emerald-600 dark:text-emerald-300 shrink-0" />
                                 ) : (
-                                  <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg border-2 border-slate-300 block bg-white hover:border-emerald-500 transition-colors shrink-0"></span>
+                                  <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg border-2 border-slate-300 dark:border-slate-800 block bg-white dark:bg-[#162222] hover:border-emerald-500 transition-colors shrink-0"></span>
                                 )}
                               </div>
 
                               <div className="space-y-1.5 flex-1 min-w-0">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <h5 className={`text-xs sm:text-sm font-black leading-snug ${isTaken ? 'line-through text-slate-400' : 'text-slate-900'}`}>
+                                  <h5 className={`text-xs sm:text-sm font-black leading-snug ${isTaken ? 'line-through text-slate-400 dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>
                                     {language === 'en' ? v.nameEn : v.nameAr}
                                   </h5>
                                   {hasNew2026Badge && (
-                                    <span className="text-[9px] sm:text-[10px] bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md shadow-2xs inline-flex items-center gap-1">
+                                    <span className="text-[9px] sm:text-[10px] bg-amber-500 dark:bg-amber-950/40 text-white font-extrabold px-2 py-0.5 rounded-md shadow-2xs inline-flex items-center gap-1">
                                       <span>🌟</span>
                                       <span>{language === 'en' ? '2026 National Update' : 'تحديث جديد ٢٠٢٦'}</span>
                                     </span>
                                   )}
                                 </div>
                                 
-                                <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed font-normal">
-                                  <strong className="text-slate-800 font-bold">{language === 'en' ? 'Target Pathogens: ' : 'الأمراض الواقية: '}</strong> 
+                                <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                                  <strong className="text-slate-800 dark:text-slate-100 font-bold">{language === 'en' ? 'Target Pathogens: ' : 'الأمراض الواقية: '}</strong> 
                                   {language === 'en' ? v.diseasesEn : v.diseasesAr}
                                 </p>
-                                <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed font-light">
-                                  <strong className="text-slate-700 font-medium">{language === 'en' ? 'Method: ' : 'طريقة الإعطاء: '}</strong> 
+                                <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-light">
+                                  <strong className="text-slate-700 dark:text-slate-200 font-medium">{language === 'en' ? 'Method: ' : 'طريقة الإعطاء: '}</strong> 
                                   {language === 'en' ? v.detailsEn : v.detailsAr}
                                 </p>
                               </div>
@@ -1522,18 +1545,18 @@ export default function ChildHealthSection() {
                     pEn: 'Exceeding standards. Requires scheduled pediatric diet plans to prevent early pediatric diabetes.'
                   }
                 ].map((zone, idx) => (
-                  <div key={idx} className={`border border-slate-100 p-4.5 rounded-3xl space-y-2.5 shadow-2xs ${
-                    zone.color === 'emerald' ? 'bg-emerald-50/20 border-emerald-200 text-emerald-900' :
-                    zone.color === 'amber' ? 'bg-amber-50/20 border-amber-200 text-amber-900' :
-                    zone.color === 'rose' ? 'bg-rose-50/20 border-rose-200 text-rose-900' :
-                    'bg-pink-50/15 border-pink-200 text-pink-900'
+                  <div key={idx} className={`border border-slate-100 dark:border-slate-800 p-4.5 rounded-3xl space-y-2.5 shadow-2xs ${
+                    zone.color === 'emerald' ? 'bg-emerald-50/20 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/60 text-emerald-900 dark:text-emerald-300' :
+                    zone.color === 'amber' ? 'bg-amber-50/20 dark:bg-amber-950/40 border-amber-200 dark:border-amber-900/60 text-amber-900 dark:text-amber-300' :
+                    zone.color === 'rose' ? 'bg-rose-50/20 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/60 text-rose-900 dark:text-rose-200' :
+                    'bg-amber-50/15 dark:bg-amber-950/40 border-amber-200 dark:border-amber-900/60 text-amber-900 dark:text-amber-300'
                   }`}>
                     <div className="flex items-center justify-between">
                       <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full ${
-                        zone.color === 'emerald' ? 'bg-emerald-100 text-emerald-800' :
-                        zone.color === 'amber' ? 'bg-amber-100 text-amber-800' :
-                        zone.color === 'rose' ? 'bg-rose-100 text-rose-800' :
-                        'bg-pink-100 text-pink-900'
+                        zone.color === 'emerald' ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300' :
+                        zone.color === 'amber' ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300' :
+                        zone.color === 'rose' ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200' :
+                        'bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300'
                       }`}>
                         {language === 'en' ? zone.zoneEn : zone.zoneAr}
                       </span>
@@ -1548,10 +1571,10 @@ export default function ChildHealthSection() {
               </div>
 
               {/* Physical examinations info (Eyes, Heart, Hips, Head) */}
-              <div className="bg-slate-50 border border-slate-100 rounded-3xl p-5 sm:p-6 space-y-4">
+              <div className="bg-slate-50 dark:bg-[#0f1717] border border-slate-100 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
                 <div className="flex items-center gap-1.5 border-b border-slate-200/50 pb-3">
-                  <Stethoscope className="w-5 h-5 text-slate-700 shrink-0" />
-                  <h4 className="font-display font-extrabold text-[12px] sm:text-sm text-slate-800 uppercase">
+                  <Stethoscope className="w-5 h-5 text-slate-700 dark:text-slate-200 shrink-0" />
+                  <h4 className="font-display font-extrabold text-[12px] sm:text-sm text-slate-800 dark:text-slate-100 uppercase">
                     {language === 'en' ? 'Critical Routine Clinical Checkups' : 'تفاصيل الفحص الطبي الدوري المطلوب بالكتيب'}
                   </h4>
                 </div>
@@ -1594,13 +1617,13 @@ export default function ChildHealthSection() {
                       descEn: 'Early diagnosis checks ensuring normal structural growth velocity and eliminating stunting risks.'
                     }
                   ].map((exam, idx) => (
-                    <div key={idx} className="bg-white border border-slate-200 p-4 rounded-2xl flex items-start gap-3 shadow-2xs">
-                      <div className="p-2 bg-rose-50 text-rose-500 rounded-xl shrink-0">
+                    <div key={idx} className="bg-white dark:bg-[#162222] border border-slate-200 dark:border-slate-800 p-4 rounded-2xl flex items-start gap-3 shadow-2xs">
+                      <div className="p-2 bg-rose-50 dark:bg-rose-950/40 text-rose-500 rounded-xl shrink-0">
                         <span className="text-[10px] sm:text-xs font-black font-sans">0{idx+1}</span>
                       </div>
                       <div className="space-y-0.5 pointer-events-none">
-                        <h5 className="text-xs sm:text-sm font-black text-slate-800">{language === 'en' ? exam.titleEn : exam.titleAr}</h5>
-                        <p className="text-[11px] text-slate-500 leading-normal font-light">{language === 'en' ? exam.descEn : exam.descAr}</p>
+                        <h5 className="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100">{language === 'en' ? exam.titleEn : exam.titleAr}</h5>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal font-light">{language === 'en' ? exam.descEn : exam.descAr}</p>
                       </div>
                     </div>
                   ))}
@@ -1619,24 +1642,24 @@ export default function ChildHealthSection() {
 
 
         {/* INTERACTIVE OMAN MOH CLINICAL IMMUNIZATION BROCHURE WIDGET (أطفالنا أمانة - دليل تساؤلات وحقائق التطعيم) */}
-        <div className="border-t border-slate-100 pt-6 space-y-6">
+        <div className="border-t border-slate-100 dark:border-slate-800 pt-6 space-y-6">
           
-          <div className="bg-gradient-to-br from-teal-50/60 to-emerald-50/30 rounded-3xl p-5 sm:p-6 border border-teal-100/50">
-            <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${isRtl ? 'text-right' : 'text-left'}`}>
+          <div className="bg-gradient-to-br from-teal-50/60 dark:from-teal-950/40 dark:to-[#162222] to-emerald-50/30 rounded-3xl p-5 sm:p-6 border border-teal-100/50 dark:border-teal-900">
+            <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${isRtl ? 'text-end' : 'text-start'}`}>
               <div className="space-y-1">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="text-[10px] bg-emerald-600 text-white font-extrabold px-3 py-1 rounded-md uppercase tracking-wide">
                     {language === 'en' ? 'National Health Educational Brochure' : 'النشرة التثقيفية الصحية الوطنية المعتمدة'}
                   </span>
-                  <span className="text-[10px] text-emerald-800 bg-emerald-100 font-bold px-2 py-1 rounded-md">
+                  <span className="text-[10px] text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 font-bold px-2 py-1 rounded-md">
                     #أطفالنا_أمانة
                   </span>
                 </div>
-                <h4 className="font-display font-black text-sm sm:text-base text-slate-800 flex items-center gap-1.5 mt-1">
-                  <Sparkles className="w-5 h-5 text-emerald-600 shrink-0" />
+                <h4 className="font-display font-black text-sm sm:text-base text-slate-800 dark:text-slate-100 flex items-center gap-1.5 mt-1">
+                  <Sparkles className="w-5 h-5 text-emerald-600 dark:text-emerald-300 shrink-0" />
                   {language === 'en' ? 'Immunizations: Questions & Facts Guide' : 'تحصين الأطفال: دليل تساؤلات وحقائق اللقاحات'}
                 </h4>
-                <p className="text-xs text-slate-500 leading-relaxed max-w-2xl font-light">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-2xl font-light">
                   {language === 'en' 
                     ? 'Explore certified clinical information on vaccine safety, temporary delay factors, absolute contraindications, and normal physical symptoms.'
                     : 'استكشفي المضمون الطبي المعتمد في الأدلة الإرشادية الوطنية حول أمان اللقاحات، مواضع التأجيل المؤقت، موانع استلام التطعيم الجينية والسريرية، وتفسير الأعراض المصاحبة.'}
@@ -1644,19 +1667,19 @@ export default function ChildHealthSection() {
               </div>
 
               {/* High impact stat from page 2 */}
-              <div className="bg-white border border-emerald-100 p-3 rounded-2xl flex items-center gap-3 shadow-2xs hover:shadow-2xs transition-shadow shrink-0">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold font-mono text-sm">
+              <div className="bg-white dark:bg-[#162222] border border-emerald-100 dark:border-emerald-900/60 p-3 rounded-2xl flex items-center gap-3 shadow-2xs hover:shadow-2xs transition-shadow shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center font-bold font-mono text-sm">
                   3M
                 </div>
                 <div className="text-[10px] space-y-0.5 leading-tight">
-                  <strong className="text-slate-800 font-bold block">{language === 'en' ? 'Saved Lives Annually' : 'إنقاذ أرواح الأطفال'}</strong>
-                  <span className="text-slate-400 block font-light">{language === 'en' ? 'Vaccines preserve 2 to 3M lives' : 'التحصين ينقذ ٢ - ٣ ملايين طفل سنوياً'}</span>
+                  <strong className="text-slate-800 dark:text-slate-100 font-bold block">{language === 'en' ? 'Saved Lives Annually' : 'إنقاذ أرواح الأطفال'}</strong>
+                  <span className="text-slate-400 dark:text-slate-400 block font-light">{language === 'en' ? 'Vaccines preserve 2 to 3M lives' : 'التحصين ينقذ ٢ - ٣ ملايين طفل سنوياً'}</span>
                 </div>
               </div>
             </div>
 
             {/* Newsletter navigation tabs */}
-            <div className="flex bg-slate-100/80 p-1 rounded-2xl border border-slate-200/40 overflow-x-auto select-none gap-1 scrollbar-none mt-5">
+            <div className="flex bg-slate-100/80 dark:bg-slate-800/70 p-1 rounded-2xl border border-slate-200/40 overflow-x-auto select-none gap-1 scrollbar-none mt-5">
               {[
                 { key: 'safety', titleAr: 'تعريف وأمان اللقاح', titleEn: 'Safety & Definition' },
                 { key: 'postponement', titleAr: 'حالات تأجيل اللقاح', titleEn: 'Postponement Factors' },
@@ -1668,8 +1691,8 @@ export default function ChildHealthSection() {
                   onClick={() => setVaccineActiveInfoTab(subTab.key as any)}
                   className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-black transition-all cursor-pointer text-center whitespace-nowrap ${
                     vaccineActiveInfoTab === subTab.key
-                      ? 'bg-white text-emerald-800 shadow-2xs'
-                      : 'text-slate-700 hover:text-slate-900 hover:bg-white/40'
+                      ? 'bg-white dark:bg-[#162222] text-emerald-800 dark:text-emerald-300 shadow-2xs'
+                      : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 hover:bg-white/40'
                   }`}
                 >
                   {language === 'en' ? subTab.titleEn : subTab.titleAr}
@@ -1678,7 +1701,7 @@ export default function ChildHealthSection() {
             </div>
 
             {/* Interactive Tab Content Display */}
-            <div className="mt-5 bg-white border border-slate-100 rounded-2xl p-4 sm:p-5 shadow-2xs">
+            <div className="mt-5 bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-2xs">
               
               {/* SUBTAB 1: Safety & Definition */}
               {vaccineActiveInfoTab === 'safety' && (
@@ -1686,14 +1709,14 @@ export default function ChildHealthSection() {
                   key="brochure-safety"
                   initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="space-y-4 text-xs font-light text-slate-600 leading-relaxed text-slate-600"
+                  className="space-y-4 text-xs font-light text-slate-600 dark:text-slate-300 leading-relaxed"
                 >
                   <div className="flex items-start gap-3">
-                    <span className="p-2 rounded-xl bg-emerald-50 text-emerald-700 shrink-0 mt-0.5">
+                    <span className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 shrink-0 mt-0.5">
                       <Shield className="w-5 h-5" />
                     </span>
-                    <div className={`space-y-1.5 ${isRtl ? 'text-right' : 'text-left'}`}>
-                      <h5 className="font-bold text-slate-800 text-sm">
+                    <div className={`space-y-1.5 ${isRtl ? 'text-end' : 'text-start'}`}>
+                      <h5 className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                         {language === 'en' ? 'What are Vaccines & are they completely safe?' : 'ما هي اللقاحات؟ وهل هي آمنة لفلذات أكبادنا؟'}
                       </h5>
                       <p>
@@ -1701,7 +1724,7 @@ export default function ChildHealthSection() {
                           ? 'Vaccines are biological doses crafted according to the highest global safety metrics. They contain products that stimulate the body\'s natural defenses (immune system) to prepare and train them to fight severe infections efficiently.'
                           : 'اللقاحات هي جرعات من منتجات طبية آمنة ومطورة بكفاءة وفقاً لأقصى معايير السلامة العالمية، تعطى للأطفال لحمايتهم بنسب كاملة من الأمراض الخطيرة الفتاكة. وتعمل فسيولوجياً على تحفيز وتدريب الدفاعات الطبيعية (الجهاز المناعي) في أجسامهم؛ لتهيئها لمكافحة الأمراض والعدوى بفاعلية قصوى.'}
                       </p>
-                      <p className="bg-emerald-50/40 p-3 rounded-xl border border-emerald-100/50 text-emerald-900 font-normal">
+                      <p className="bg-emerald-50/40 dark:bg-emerald-950/40 p-3 rounded-xl border border-emerald-100/50 dark:border-emerald-900/60 text-emerald-900 dark:text-emerald-300 font-normal">
                         🛡️ {language === 'en' ? 'Under Omani Child Law Article 19: Immunization is an absolute legal right of Omani children.' : 'المادة (١٩) من قانون الطفل العُماني: يُعد التطعيم والتحصين حقاً أصيلاً ومقدساً من حقوق طفلك بالدولة لتعزيز خط عافيته ووقايته من الأوبئة، ويتعيّن على أولياء الأمور الالتزام بالمواعيد الرسمية.'}
                       </p>
                     </div>
@@ -1717,14 +1740,14 @@ export default function ChildHealthSection() {
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-4"
                 >
-                  <div className={`space-y-1.5 ${isRtl ? 'text-right' : 'text-left'}`}>
-                    <span className="text-[10px] bg-amber-50 text-amber-800 font-extrabold px-2.5 py-0.5 rounded-md inline-block">
+                  <div className={`space-y-1.5 ${isRtl ? 'text-end' : 'text-start'}`}>
+                    <span className="text-[10px] bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-extrabold px-2.5 py-0.5 rounded-md inline-block">
                       {language === 'en' ? 'Temporary Delays Only' : 'تأجيل مؤقت وليس منعاً'}
                     </span>
-                    <h5 className="font-bold text-slate-800 text-sm">
+                    <h5 className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                       {language === 'en' ? 'When should you temporarily postpone child vaccination?' : 'متى يستدعي الأمر الطبي تأجيل استلام التحصين؟'}
                     </h5>
-                    <p className="text-xs text-slate-500 font-light">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-light">
                       {language === 'en'
                         ? 'Under certain metabolic or inflammatory stresses, your pediatrician will recommend postponing the vaccine appointment until recovery:'
                         : 'في بعض الحالات الطارئة، ينصح الأطباء بتأجيل موعد التطعيم مؤقتاً لفسح المجال لتعافي الجسم، ثم تلتزم الأسرة بجدولة الزيارة للمركز الصحي فوراً بعد زوال الأعراض:'}
@@ -1752,11 +1775,11 @@ export default function ChildHealthSection() {
                         descEn: "When the child is clinically undergoing active chemotherapy or radiotherapy cycles."
                       }
                     ].map((item, idx) => (
-                      <div key={idx} className="bg-amber-50/20 border border-amber-100 p-3.5 rounded-xl space-y-1 text-center">
-                        <span className="text-[11px] font-black text-amber-800 block">
+                      <div key={idx} className="bg-amber-50/20 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/60 p-3.5 rounded-xl space-y-1 text-center">
+                        <span className="text-[11px] font-black text-amber-800 dark:text-amber-300 block">
                           {language === 'en' ? item.titleEn : item.titleAr}
                         </span>
-                        <p className="text-[10px] text-slate-500 leading-normal font-light">
+                        <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-normal font-light">
                           {language === 'en' ? item.descEn : item.descAr}
                         </p>
                       </div>
@@ -1773,14 +1796,14 @@ export default function ChildHealthSection() {
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-4"
                 >
-                  <div className={`space-y-1.5 ${isRtl ? 'text-right' : 'text-left'}`}>
-                    <span className="text-[10px] bg-rose-50 text-rose-800 font-extrabold px-2.5 py-0.5 rounded-md inline-block">
+                  <div className={`space-y-1.5 ${isRtl ? 'text-end' : 'text-start'}`}>
+                    <span className="text-[10px] bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 font-extrabold px-2.5 py-0.5 rounded-md inline-block">
                       {language === 'en' ? 'Clinical Absolute Contraindications' : 'موانع حقيقية تمنع أخذ اللقاح وتستدعي استشارة الطبيب فورا'}
                     </span>
-                    <h5 className="font-bold text-slate-800 text-sm">
+                    <h5 className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                       {language === 'en' ? 'When is vaccine administration prohibited?' : 'ما هي الموانع الحقيقية التي تمنع قطعيّاً إعطاء اللقاح للطفل في الحال؟'}
                     </h5>
-                    <p className="text-xs text-slate-500 font-light">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-light">
                       {language === 'en'
                         ? 'These are strict clinical conditions where specific standard vaccines should not be given due to potential risks, requiring custom-tailored medical actions:'
                         : 'هذه الحالات تُعد موانع طبية حقيقية وصارمة تمنع أخذ اللقاح وتتطلب من الكادر الطبي الكف الفوري ودراسة البدائل الحيوية المصممة خصيصاً لحماية الطفل:'}
@@ -1814,15 +1837,15 @@ export default function ChildHealthSection() {
                          descEn: "Children exhibiting dynamic unstable neurological patterns or uncontrolled pediatric epilepsy/seizures."
                       }
                     ].map((item, idx) => (
-                      <div key={idx} className={`flex gap-3 items-start bg-rose-50/20 border border-rose-100 p-3.5 rounded-xl ${isRtl ? 'text-right' : 'text-left'}`}>
-                        <span className="p-1 px-2.5 rounded bg-rose-100 text-rose-700 font-mono text-xs font-black shrink-0 mt-0.5">
+                      <div key={idx} className={`flex gap-3 items-start bg-rose-50/20 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 p-3.5 rounded-xl ${isRtl ? 'text-end' : 'text-start'}`}>
+                        <span className="p-1 px-2.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-200 font-mono text-xs font-black shrink-0 mt-0.5">
                           !
                         </span>
                         <div className="space-y-0.5">
-                          <strong className="text-xs font-bold text-slate-800 block">
+                          <strong className="text-xs font-bold text-slate-800 dark:text-slate-100 block">
                             {language === 'en' ? item.titleEn : item.titleAr}
                           </strong>
-                          <p className="text-[10px] text-slate-500 font-light leading-snug">
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400 font-light leading-snug">
                             {language === 'en' ? item.descEn : item.descAr}
                           </p>
                         </div>
@@ -1840,14 +1863,14 @@ export default function ChildHealthSection() {
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-4"
                 >
-                  <div className={`space-y-1.5 ${isRtl ? 'text-right' : 'text-left'}`}>
-                    <span className="text-[10px] bg-blue-50 text-blue-800 font-extrabold px-2.5 py-0.5 rounded-md inline-block">
+                  <div className={`space-y-1.5 ${isRtl ? 'text-end' : 'text-start'}`}>
+                    <span className="text-[10px] bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300 font-extrabold px-2.5 py-0.5 rounded-md inline-block">
                       {language === 'en' ? 'Normal Physical Reactions' : 'تفاعل طبيعي آمن للجسد'}
                     </span>
-                    <h5 className="font-bold text-slate-800 text-sm">
+                    <h5 className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                       {language === 'en' ? 'Does showing mild side effects mean vaccines are unsafe?' : 'هل ظهور أعراض بعد التطعيم يعني أن التطعيم غير آمن للطفل؟'}
                     </h5>
-                    <p className="text-xs text-slate-600 font-light">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 font-light">
                       {language === 'en'
                         ? 'Absolutely not! Post-vaccine reactions signify that your child\'s defense system is actively building protective shields and antibodies. Standard mild side effects include:'
                         : 'بالتأكيد لا! هذه الأعراض البسيطة والمؤقتة هي دليل صحي رائد يدل على أن جهاز طفلك المناعي يستثار بنجاح ويبني الدروع والأجسام المضادة الواقية لتأمين سلامته وطول عمره. وتزول بلا أثر:'}
@@ -1862,9 +1885,9 @@ export default function ChildHealthSection() {
                       { ar: "ألم واحمرار موضع الإبرة", en: "Injection Site Redness" },
                       { ar: "طفح جلدي عابر", en: "Transient Skin Rash" }
                     ].map((eff, index) => (
-                      <div key={index} className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center space-y-1">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
-                        <strong className="text-[10px] sm:text-[11px] font-black text-slate-800 block leading-tight">
+                      <div key={index} className="bg-slate-50 dark:bg-[#0f1717] border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center space-y-1">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-950/40 inline-block" />
+                        <strong className="text-[10px] sm:text-[11px] font-black text-slate-800 dark:text-slate-100 block leading-tight">
                           {language === 'en' ? eff.en : eff.ar}
                         </strong>
                       </div>
@@ -1923,12 +1946,12 @@ export default function ChildHealthSection() {
       </section>
 
       {/* EMERGENCY INFANT ILLS FAQ */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs space-y-5">
-        <div className={isRtl ? 'text-right' : 'text-left'}>
-          <h3 className="font-display font-bold text-lg text-slate-800">
+      <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-xs space-y-5">
+        <div className="text-start">
+          <h3 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100">
             {language === 'en' ? 'Clinical Gestational Common Illnesses & Symptoms' : 'دليل الحالات الصحية الشائعة ومخارج الطوارئ للرضيع'}
           </h3>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-400 dark:text-slate-400 mt-1">
             {language === 'en' ? 'At-home guidelines teaching mothers how to manage infant colic, reflux, or teething soreness safely.' : 'تفريغ طبي ميسر لحماية الأمهات الجدد من الارتباك وملاحظة أعراض التسنين، والارتجاع والتهابات البطن'}
           </p>
         </div>
@@ -1937,20 +1960,20 @@ export default function ChildHealthSection() {
           {babyEmergencyConditions.map((cond, idx) => (
             <div 
               key={idx} 
-              className={`bg-slate-50/50 hover:bg-white border border-slate-100 rounded-3xl p-5 hover:border-emerald-200 transition-all duration-350 flex flex-col justify-between ${isRtl ? 'text-right' : 'text-left'}`}
+              className={`bg-slate-50/50 dark:bg-[#0f1717] hover:bg-white border border-slate-100 dark:border-slate-800 rounded-3xl p-5 hover:border-emerald-200 transition-all duration-350 flex flex-col justify-between ${isRtl ? 'text-end' : 'text-start'}`}
             >
               <div className="space-y-3">
-                <span className="text-[10px] bg-emerald-50 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full inline-block">
+                <span className="text-[10px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-bold px-2.5 py-0.5 rounded-full inline-block">
                   {language === 'en' ? 'Home Companion Care' : 'دليل توعير الأم'}
                 </span>
-                <h4 className="font-display font-extrabold text-xs sm:text-sm text-slate-800 block">{cond.title}</h4>
-                <p className="text-xs text-slate-500 leading-relaxed font-normal">{cond.desc}</p>
+                <h4 className="font-display font-extrabold text-xs sm:text-sm text-slate-800 dark:text-slate-100 block">{cond.title}</h4>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-normal">{cond.desc}</p>
               </div>
 
-              <div className="border-t border-slate-100 pt-3 mt-4 space-y-1.5 text-left">
-                <span className="text-[10px] text-emerald-600 font-bold block">{language === 'en' ? 'At-Home Prevention Guidelines:' : 'إجراء الوقاية المنزلي الصحي:'}</span>
+              <div className="border-t border-slate-100 dark:border-slate-800 pt-3 mt-4 space-y-1.5 text-start">
+                <span className="text-[10px] text-emerald-600 dark:text-emerald-300 font-bold block">{language === 'en' ? 'At-Home Prevention Guidelines:' : 'إجراء الوقاية المنزلي الصحي:'}</span>
                 {cond.tips.map((tip, tIdx) => (
-                  <p key={tIdx} className="text-[11px] text-slate-600 leading-normal font-normal">
+                  <p key={tIdx} className="text-[11px] text-slate-600 dark:text-slate-300 leading-normal font-normal">
                     • {tip}
                   </p>
                 ))}
@@ -1961,12 +1984,12 @@ export default function ChildHealthSection() {
       </section>
 
       {/* MILESTONES TRACKER */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs space-y-6">
-        <div className={isRtl ? 'text-right' : 'text-left'}>
-          <h3 className="font-display font-bold text-lg text-slate-800">
+      <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-xs space-y-6">
+        <div className="text-start">
+          <h3 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100">
             {language === 'en' ? 'Child Developmental Milestones Tracking Index' : 'تطور مهارات الطفل الحركية واللغوية والاجتماعية بمحطاتها'}
           </h3>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-400 dark:text-slate-400 mt-1">
             {language === 'en' ? 'Standard clinical trackers ensuring healthy motor, linguistic and social progress during the first year.' : 'علامات الاستحقاق لتأكيد سلامة المفاصل البنائية والسمع والتمييز طيلة أول عام بالصورة الكاملة'}
           </p>
         </div>
@@ -1975,20 +1998,20 @@ export default function ChildHealthSection() {
           {DEVELOPMENTAL_MILESTONES.map((mile, idx) => {
             const translatedMl = getMilestoneText(idx, mile);
             return (
-              <div key={idx} className={`bg-slate-50/50 p-5 rounded-3xl border border-slate-100 space-y-3.5 ${isRtl ? 'text-right' : 'text-left'}`}>
+              <div key={idx} className={`bg-slate-50/50 dark:bg-[#0f1717] p-5 rounded-3xl border border-slate-100 dark:border-slate-800 space-y-3.5 ${isRtl ? 'text-end' : 'text-start'}`}>
                 <span className="text-xs bg-slate-900 text-white font-bold px-3 py-1 rounded-full inline-block">
                   {translatedMl.ageRange}
                 </span>
 
                 <div className="space-y-2">
-                  <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                    <strong className="text-emerald-700 font-bold">{language === 'en' ? 'Motor Skills (Physical): ' : 'المهارات الحركية (Motor): '}</strong> {translatedMl.motor}
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                    <strong className="text-emerald-700 dark:text-emerald-300 font-bold">{language === 'en' ? 'Motor Skills (Physical): ' : 'المهارات الحركية (Motor): '}</strong> {translatedMl.motor}
                   </p>
-                  <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                    <strong className="text-blue-700 font-bold">{language === 'en' ? 'Linguistic & Cognitive: ' : 'اللغوية وقدرة الفهم (Linguistic): '}</strong> {translatedMl.language}
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                    <strong className="text-teal-700 dark:text-teal-300 font-bold">{language === 'en' ? 'Linguistic & Cognitive: ' : 'اللغوية وقدرة الفهم (Linguistic): '}</strong> {translatedMl.language}
                   </p>
-                  <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                    <strong className="text-purple-700 font-bold">{language === 'en' ? 'Social & Emotional: ' : 'التفاعل الاجتماعي (Social): '}</strong> {translatedMl.social}
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                    <strong className="text-amber-700 dark:text-amber-300 font-bold">{language === 'en' ? 'Social & Emotional: ' : 'التفاعل الاجتماعي (Social): '}</strong> {translatedMl.social}
                   </p>
                 </div>
               </div>
@@ -2004,35 +2027,35 @@ export default function ChildHealthSection() {
           onClick={() => setIsCoverZoomed(false)}
         >
           <div 
-            className="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-white/20 transition-opacity"
+            className="relative max-w-4xl w-full bg-white dark:bg-[#162222] rounded-3xl overflow-hidden shadow-2xl border border-white/20 transition-opacity"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between p-4 border-b border-slate-100 bg-slate-50">
+            <div className="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-[#0f1717]">
               <div className="flex items-center gap-2">
                 <FileText className="w-5 h-5 text-rose-500" />
-                <h4 className="font-bold text-sm sm:text-base text-slate-800">
+                <h4 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
                   {language === 'en' ? 'Child Health Record - Official Card (Pink Card)' : 'سجل صحة الطفل - البطاقة الوردية الرسمية المعتمدة'}
                 </h4>
               </div>
               <button
                 type="button"
                 onClick={() => setIsCoverZoomed(false)}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-all cursor-pointer"
+                className="p-2 rounded-xl text-slate-400 dark:text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-all cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
             
-            <div className="p-4 sm:p-6 flex items-center justify-center bg-slate-100/50">
+            <div className="p-4 sm:p-6 flex items-center justify-center bg-slate-100/50 dark:bg-slate-800/70">
               <img
                 src="/assets/images/pink_card_cover.jpeg"
                 alt="Child Health Record Official Card"
                 referrerPolicy="no-referrer"
-                className="max-h-[75vh] w-full object-contain rounded-2xl shadow-lg border border-slate-200"
+                className="max-h-[75vh] w-full object-contain rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800"
               />
             </div>
 
-            <div className="p-3.5 bg-white border-t border-slate-100 text-center text-xs text-slate-500 font-medium">
+            <div className="p-3.5 bg-white dark:bg-[#162222] border-t border-slate-100 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400 font-medium">
               {language === 'en'
                 ? 'High-resolution official Child Health Record (Pink Card) - Sultanate of Oman'
                 : 'الصورة الرسمية المعتمدة لسجل صحة الطفل (البطاقة الوردية) - سلطنة عمان'}

@@ -15,11 +15,11 @@ export default function Logo({ className = '', iconOnly = false }: LogoProps) {
   const { language } = useLanguage();
   
   return (
-    <div className={`flex items-center gap-3 select-none ${className}`}>
+    <div className={`flex items-center gap-[6px] sm:gap-3 select-none ${className}`}>
       {/* Brand Icon SVG */}
       <svg 
         viewBox="0 0 100 132" 
-        className="w-10 h-13 flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
+        className="w-[30px] h-[38px] sm:w-10 sm:h-13 shrink-0 transition-transform duration-300 group-hover:scale-105"
         fill="none" 
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -61,17 +61,17 @@ export default function Logo({ className = '', iconOnly = false }: LogoProps) {
       </svg>
 
       {!iconOnly && (
-        <div className={`flex flex-col ${language === 'ar' ? 'text-right' : 'text-left'} leading-[1.1]`} id="logo-brand-text">
+        <div className="flex flex-col text-start leading-[1.1]" id="logo-brand-text">
           {/* بشرى */}
-          <span className="font-display font-extrabold text-xl text-[#095c5c] dark:text-teal-300 tracking-tight block">
+          <span className="font-display font-extrabold text-[17px] sm:text-xl text-[#095c5c] dark:text-teal-300 tracking-tight block leading-none">
             بُشرى
           </span>
           {/* BUSHRA */}
-          <span className="font-sans font-black text-[11px] text-[#095c5c] dark:text-teal-300 tracking-[0.1em] block mt-0.5">
+          <span className="font-sans font-black text-[9px] sm:text-[11px] text-[#095c5c] dark:text-teal-300 tracking-[0.1em] block mt-0.5 leading-none">
             BUSHRA
           </span>
           {/* منصة صحة الأسرة */}
-          <span className="font-display font-medium text-[9px] text-[#095c5c] dark:text-teal-200 opacity-90 block mt-1">
+          <span className="font-display font-medium text-[9px] text-[#095c5c] dark:text-teal-200 opacity-90 hidden sm:block mt-1">
             {language === 'ar' ? 'منصة صحة الأسرة' : 'Family Health Platform'}
           </span>
         </div>

@@ -4,12 +4,16 @@ import growthGuidance from '../content/who-growth/growth-guidance.json';
 import fetalSizeStub from '../content/fetal-size.json';
 import omanEpiStub from '../content/oman-epi-schedule.json';
 import ancStub from '../content/anc-schedule.json';
+import supportContacts from '../content/support-contacts.json';
+import askFlowsStub from '../content/ask-flows.json';
 import type { ClinicalEnvelope } from '../content/types';
 
 export default function DevClinicalReviewPage() {
   const datasets: Array<ClinicalEnvelope<unknown>> = [
     feverDosing as ClinicalEnvelope<unknown>,
     growthGuidance as ClinicalEnvelope<unknown>,
+    supportContacts as ClinicalEnvelope<unknown>,
+    askFlowsStub as ClinicalEnvelope<unknown>,
     fetalSizeStub as ClinicalEnvelope<unknown>,
     omanEpiStub as ClinicalEnvelope<unknown>,
     ancStub as ClinicalEnvelope<unknown>,

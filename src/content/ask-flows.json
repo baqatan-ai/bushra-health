@@ -1,0 +1,410 @@
+{
+  "id": "ask-flows",
+  "source": "TODO-CLINICAL: Draft guided triage flows awaiting Dr Idris Aal Jumaa review (WHO IMCI, Oman MoH Maternity & Pediatric Red Flags)",
+  "sourceVersion": "draft-phase2",
+  "reviewedBy": null,
+  "reviewDate": null,
+  "status": "draft",
+  "items": [
+    {
+      "id": "flow-child-fever",
+      "stageTag": "child",
+      "title": {
+        "ar": "ارتفاع حرارة الطفل (الحمى)",
+        "en": "Child Fever Assessment"
+      },
+      "subtitle": {
+        "ar": "أسئلة قصيرة لتحديد متى تلزم الطوارئ ومتى تستخدمين حاسبة الجرعة",
+        "en": "Short tap-through check for urgent signs and safe dosing"
+      },
+      "startNodeId": "age",
+      "nodes": [
+        {
+          "id": "age",
+          "question": {
+            "ar": "كم عمر الطفل الآن؟",
+            "en": "How old is your child?"
+          },
+          "options": [
+            {
+              "id": "under-3m",
+              "label": {
+                "ar": "أقل من ٣ أشهر",
+                "en": "Under 3 months"
+              },
+              "endpoint": {
+                "kind": "emergency",
+                "title": {
+                  "ar": "يلزم فحص طبي اليوم فوراً",
+                  "en": "Same-Day Emergency Assessment Needed"
+                },
+                "body": {
+                  "ar": "أي ارتفاع في الحرارة لرضيع عمره أقل من ٣ أشهر يتطلب فحصاً طبياً مباشراً في أقرب مركز صحي أو قسم طوارئ اليوم قبل إعطاء أي دواء منزلي.",
+                  "en": "Fever in a baby under 3 months requires immediate medical examination at a health centre or emergency department today before giving home fever medicine."
+                },
+                "phone": "9999",
+                "actionLabel": {
+                  "ar": "اتصلي بالطوارئ 9999 أو توجهي للطوارئ",
+                  "en": "Call 9999 / Go to Nearest Emergency"
+                }
+              }
+            },
+            {
+              "id": "3m-plus",
+              "label": {
+                "ar": "٣ أشهر فأكثر",
+                "en": "3 months or older"
+              },
+              "nextNodeId": "red-flags"
+            }
+          ]
+        },
+        {
+          "id": "red-flags",
+          "question": {
+            "ar": "هل توجد أي من هذه العلامات: صعوبة تنفس، خمول شديد، طفح جلدي لا يزول بالضغط، تشنج، أو جفاف واضح؟",
+            "en": "Are any warning signs present: breathing difficulty, extreme lethargy, non-blanching rash, seizure, or marked dehydration?"
+          },
+          "options": [
+            {
+              "id": "flags-yes",
+              "label": {
+                "ar": "نعم، توجد إحدى العلامات",
+                "en": "Yes, a warning sign is present"
+              },
+              "endpoint": {
+                "kind": "emergency",
+                "title": {
+                  "ar": "توجهي لأقرب قسم طوارئ فوراً",
+                  "en": "Go to the Nearest Emergency Department Now"
+                },
+                "body": {
+                  "ar": "هذه العلامات تستوجب تقييماً طبياً عاجلاً في قسم الطوارئ.",
+                  "en": "These warning signs require urgent emergency medical evaluation."
+                },
+                "phone": "9999",
+                "actionLabel": {
+                  "ar": "اتصلي بالطوارئ 9999",
+                  "en": "Call 9999"
+                }
+              }
+            },
+            {
+              "id": "flags-no",
+              "label": {
+                "ar": "لا، الطفل متيقظ ويشرب السوائل",
+                "en": "No, child is alert and taking fluids"
+              },
+              "endpoint": {
+                "kind": "tool_link",
+                "title": {
+                  "ar": "العناية المنزلية وحساب الجرعة الآمنة",
+                  "en": "Home Comfort & Weight-Based Dose"
+                },
+                "body": {
+                  "ar": "حافظي على السوائل وملابس قطنية خفيفة. عند الحاجة لخافض حرارة احسبي الجرعة بالوزن الفعلي وتحققي من تركيز العبوة. راجعي الطبيب إذا استمرت الحرارة أكثر من ٣ أيام.",
+                  "en": "Keep fluids offered and dress lightly. If fever medicine is needed for discomfort, calculate strictly by weight and confirm bottle strength. See a doctor if fever lasts > 3 days."
+                },
+                "route": "/tools/fever-dose",
+                "routeLabel": {
+                  "ar": "فتح حاسبة جرعة الحرارة",
+                  "en": "Open Fever Dose Calculator"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "status": "draft",
+      "notes": "TODO-CLINICAL: Confirm age/duration thresholds with Dr Idris"
+    },
+    {
+      "id": "flow-pregnancy-signs",
+      "stageTag": "pregnancy",
+      "title": {
+        "ar": "أعراض الحمل وحركة الجنين",
+        "en": "Pregnancy Symptoms & Fetal Movement"
+      },
+      "subtitle": {
+        "ar": "تمييز العلامات التي تستدعي طوارئ الولادة عن التغيرات المعتادة",
+        "en": "Distinguish urgent maternity warning signs from typical changes"
+      },
+      "startNodeId": "symptom",
+      "nodes": [
+        {
+          "id": "symptom",
+          "question": {
+            "ar": "ما العرض الرئيسي الذي تشعرين به؟",
+            "en": "Which symptom are you experiencing?"
+          },
+          "options": [
+            {
+              "id": "bleeding-or-fluid",
+              "label": {
+                "ar": "نزيف مهبلي، نزول ماء، صداع شديد مفاجئ، أو قلة حركة الجنين (< ١٠ حركات)",
+                "en": "Vaginal bleeding, fluid gush, severe headache/vision blur, or reduced fetal movements"
+              },
+              "endpoint": {
+                "kind": "emergency",
+                "title": {
+                  "ar": "توجهي لطوارئ النساء والولادة فوراً",
+                  "en": "Go to Maternity Emergency Immediately"
+                },
+                "body": {
+                  "ar": "هذه العلامات تتطلب فحصاً فورياً في قسم طوارئ الولادة للاطمئنان عليكِ وعلى الجنين.",
+                  "en": "These symptoms require immediate evaluation at the maternity emergency unit."
+                },
+                "phone": "9999",
+                "actionLabel": {
+                  "ar": "اتصلي بالطوارئ 9999",
+                  "en": "Call 9999"
+                }
+              }
+            },
+            {
+              "id": "mild-cramps",
+              "label": {
+                "ar": "شد خفيف متباعد يهدأ بالراحة أو حرقة معدة",
+                "en": "Mild irregular tightening that eases with rest, or heartburn"
+              },
+              "endpoint": {
+                "kind": "tool_link",
+                "title": {
+                  "ar": "متابعة إرشادات الأسبوع وطمأنة",
+                  "en": "Review Weekly Pregnancy Guidance"
+                },
+                "body": {
+                  "ar": "غالباً ما تهدأ تقلصات التهيؤ الخفيفة بالراحة وشرب الماء. تابعي أعراض أسبوعكِ وراجعي طبيبتكِ إذا أصبحت الانقباضات منتظمة ومؤلمة.",
+                  "en": "Mild irregular tightening often settles with rest and hydration. Seek care if contractions become regular or increasingly painful."
+                },
+                "route": "/pregnancy/week/24",
+                "routeLabel": {
+                  "ar": "الانتقال لمتابعة الحمل",
+                  "en": "Open Pregnancy Guide"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "status": "draft",
+      "notes": "TODO-CLINICAL: Confirm maternity ER wording with Dr Idris"
+    },
+    {
+      "id": "flow-breastfeeding",
+      "stageTag": "child",
+      "title": {
+        "ar": "تحديات الرضاعة الطبيعية",
+        "en": "Breastfeeding Support"
+      },
+      "subtitle": {
+        "ar": "ألم الالتقام، احتقان الثدي، أو القلق من كفاية الحليب",
+        "en": "Latch soreness, engorgement, or milk supply questions"
+      },
+      "startNodeId": "issue",
+      "nodes": [
+        {
+          "id": "issue",
+          "question": {
+            "ar": "ما الذي يواجهكِ حالياً في الرضاعة؟",
+            "en": "What breastfeeding challenge are you facing?"
+          },
+          "options": [
+            {
+              "id": "pain-latch",
+              "label": {
+                "ar": "ألم أو تشقق الحلمة عند الالتقام",
+                "en": "Nipple pain or cracking during latch"
+              },
+              "endpoint": {
+                "kind": "tool_link",
+                "title": {
+                  "ar": "تصحيح وضعية الالتقام العميق",
+                  "en": "Improve Deep Latch Positioning"
+                },
+                "body": {
+                  "ar": "تأكدي من إدخال معظم الهالة السفلية في فم الرضيع وليس الحلمة وحدها، وادهني قطرة من حليبكِ بعد الرضعة. جربي وضعية المهد المعكوس أو الاستلقاء.",
+                  "en": "Ensure baby takes a wide mouthful of the areola, not just the nipple tip, and try Cross-Cradle or Laid-Back holds."
+                },
+                "route": "/breastfeeding",
+                "routeLabel": {
+                  "ar": "مشاهدة الوضعيات المصورة",
+                  "en": "View Breastfeeding Positions"
+                }
+              }
+            },
+            {
+              "id": "fever-redness",
+              "label": {
+                "ar": "احمرار وسخونة بالثدي مع حمى وقشعريرة",
+                "en": "Red, hot breast area with fever or chills"
+              },
+              "endpoint": {
+                "kind": "advice",
+                "title": {
+                  "ar": "استمري في تفريغ الثدي وراجعي المركز الصحي اليوم",
+                  "en": "Keep Emptying Breast & See Doctor Today"
+                },
+                "body": {
+                  "ar": "قد تشير الحمى مع احمرار الثدي إلى التهاب الثدي (Mastitis). واصلي الرضاعة أو الشفط بلطف وراجعي الطبيب في المركز الصحي لتقييم الحاجة لعلاج.",
+                  "en": "Fever with a hot, red breast patch may indicate mastitis. Continue gentle nursing/expressing and see your health centre doctor today."
+                },
+                "route": "/breastfeeding",
+                "routeLabel": {
+                  "ar": "دليل احتقان الثدي",
+                  "en": "View Engorgement Guide"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "status": "draft",
+      "notes": "TODO-CLINICAL: Confirm breastfeeding advice copy"
+    },
+    {
+      "id": "flow-weaning-allergy",
+      "stageTag": "child",
+      "title": {
+        "ar": "تغذية الرضيع وردود الفعل الغذائية",
+        "en": "Weaning & Food Reactions"
+      },
+      "subtitle": {
+        "ar": "بدء الطعام الصلب والتعامل مع أي حساسية محتملة",
+        "en": "Starting solids and checking food reactions"
+      },
+      "startNodeId": "reaction",
+      "nodes": [
+        {
+          "id": "reaction",
+          "question": {
+            "ar": "هل ظهر رد فعل بعد تجربة طعام جديد؟",
+            "en": "Did your baby react after a new food?"
+          },
+          "options": [
+            {
+              "id": "anaphylaxis",
+              "label": {
+                "ar": "تورم الشفتين أو اللسان، صفير بالتنفس، أو قيء متكرر",
+                "en": "Lip/tongue swelling, wheezing, or repeated vomiting"
+              },
+              "endpoint": {
+                "kind": "emergency",
+                "title": {
+                  "ar": "طوارئ فورية — قد يكون تحسساً شديداً",
+                  "en": "Emergency — Possible Severe Allergy"
+                },
+                "body": {
+                  "ar": "تورم الوجه أو صعوبة التنفس بعد الطعام حالة طارئة تستلزم التوجه لأقرب طوارئ فوراً.",
+                  "en": "Facial swelling or breathing changes after food require immediate emergency care."
+                },
+                "phone": "9999",
+                "actionLabel": {
+                  "ar": "اتصلي بالطوارئ 9999",
+                  "en": "Call 9999"
+                }
+              }
+            },
+            {
+              "id": "mild-rash",
+              "label": {
+                "ar": "احمرار خفيف حول الفم أو استفسار عن جدول الفطام",
+                "en": "Mild redness around mouth or starting solids guide"
+              },
+              "endpoint": {
+                "kind": "tool_link",
+                "title": {
+                  "ar": "تطبيق قاعدة الأيام الثلاثة وتسجيل الصنف",
+                  "en": "Use the 3-Day Rule & Allergy Diary"
+                },
+                "body": {
+                  "ar": "أوقفي الصنف الجديد مؤقتاً وسجليه في مفكرة الفطام، واستشيري الطبيب قبل إعادة تجربته. تذكري منع العسل وحليب الأبقار قبل عمر السنة.",
+                  "en": "Pause the new food, log it in the Weaning diary, and discuss with your doctor. Remember: no honey or cow's milk as a drink before 12 months."
+                },
+                "route": "/weaning",
+                "routeLabel": {
+                  "ar": "فتح مفكرة الفطام",
+                  "en": "Open Weaning Diary"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "status": "draft",
+      "notes": "TODO-CLINICAL: Confirm weaning allergy red flags"
+    },
+    {
+      "id": "flow-postpartum-mood",
+      "stageTag": "all",
+      "title": {
+        "ar": "الصحة النفسية والمزاج بعد الولادة",
+        "en": "Postpartum Mood & Support"
+      },
+      "subtitle": {
+        "ar": "الكآبة النفاسية العابرة مقابل اكتئاب ما بعد الولادة",
+        "en": "Baby blues vs postpartum depression support"
+      },
+      "startNodeId": "mood",
+      "nodes": [
+        {
+          "id": "mood",
+          "question": {
+            "ar": "كيف تصفين مشاعركِ خلال الأيام الماضية؟",
+            "en": "How would you describe how you have been feeling?"
+          },
+          "options": [
+            {
+              "id": "crisis",
+              "label": {
+                "ar": "أفكار بإيذاء النفس أو الطفل، أو ارتباك وهلاوس شديدة",
+                "en": "Thoughts of harming self/baby, severe confusion, or hallucinations"
+              },
+              "endpoint": {
+                "kind": "emergency",
+                "title": {
+                  "ar": "اطلبي المساعدة الطبية الفورية الآن",
+                  "en": "Seek Immediate Emergency Support Now"
+                },
+                "body": {
+                  "ar": "لستِ وحدكِ، وهذه الأعراض حالة طبية طارئة قابلة للعلاج. تحدثي مع فرد موثوق من العائلة وتوجهي لأقرب طوارئ فوراً.",
+                  "en": "You are not alone, and these symptoms are a treatable medical emergency. Reach a trusted family member and go to the nearest emergency department immediately."
+                },
+                "phone": "9999",
+                "actionLabel": {
+                  "ar": "اتصلي بالطوارئ 9999",
+                  "en": "Call 9999"
+                }
+              }
+            },
+            {
+              "id": "persistent-2w",
+              "label": {
+                "ar": "حزن مستمر أو قلق وفقدان الشغف لأكثر من أسبوعين",
+                "en": "Persistent sadness, anxiety, or exhaustion lasting > 2 weeks"
+              },
+              "endpoint": {
+                "kind": "tool_link",
+                "title": {
+                  "ar": "استشارة طبيب الأسرة وتقييم الصحة النفسية",
+                  "en": "Speak with Your Family Doctor"
+                },
+                "body": {
+                  "ar": "اكتئاب ما بعد الولادة شائع وليس ضعفاً، وتتوفر له خيارات دعم وعلاج آمنة حتى مع الرضاعة الطبيعية. احجزي موعداً مع طبيبة الأسرة.",
+                  "en": "Postpartum depression is common, treatable, and safe options exist alongside breastfeeding. Book a visit with your family doctor."
+                },
+                "route": "/pregnancy",
+                "routeLabel": {
+                  "ar": "دليل الصحة النفسية للأم",
+                  "en": "Open Maternal Wellness"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "status": "draft",
+      "notes": "TODO-CLINICAL: Confirm Arabic postpartum support text"
+    }
+  ]
+}

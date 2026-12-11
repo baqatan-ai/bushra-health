@@ -3,10 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
-import { PhoneCall, ShieldAlert } from 'lucide-react';
 import Navigation from './components/Navigation';
+import BottomNav from './components/BottomNav';
+import SettingsSheet from './components/SettingsSheet';
+import GlobalSearchModal from './components/GlobalSearchModal';
 import Logo from './components/Logo';
 import TodayPage from './components/TodayPage';
 import HomeSection from './components/HomeSection';
@@ -20,6 +22,7 @@ import WomensHealthSection from './components/WomensHealthSection';
 import AutismScreeningSection from './components/AutismScreeningSection';
 import FeverDoseCalculatorPage from './components/tools/FeverDoseCalculatorPage';
 import GrowthChartPage from './components/tools/GrowthChartPage';
+import AskBushraPage from './components/AskBushraPage';
 import SettingsPage from './components/SettingsPage';
 import DevClinicalReviewPage from './components/DevClinicalReviewPage';
 import DevTimeMachineBar from './components/DevTimeMachineBar';
@@ -44,46 +47,6 @@ function JourneyPortalWrapper() {
     navigate(SECTION_ROUTE_MAP[sec] ?? '/today');
   };
   return <HomeSection setActiveSection={handleSelectSection} searchQuery="" />;
-}
-
-function AskPlaceholderPage() {
-  const { language } = useLanguage();
-  return (
-    <div className="max-w-2xl mx-auto rounded-3xl bg-white dark:bg-[#162222] border border-teal-200 dark:border-teal-800 p-6 space-y-4">
-      <div className="flex items-center gap-2.5 text-[#095c5c] dark:text-teal-300">
-        <ShieldAlert className="w-6 h-6" />
-        <h1 className="font-display font-extrabold text-xl">
-          {language === 'ar' ? 'اسألي بُشرى (بدون إنترنت)' : 'Ask Bushra (100% Offline)'}
-        </h1>
-      </div>
-      <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-        {language === 'ar'
-          ? 'تعمل بُشرى بالكامل بدون خادم ذكاء اصطناعي لحماية خصوصيتكِ. تتوفر الأدلة التوجيهية السريعة هنا في المرحلة الثانية، ويمكنكِ استخدام الأدوات المعتمدة مباشرة الآن:'
-          : 'Bushra runs 100% offline with zero server AI calls to protect your privacy. Guided triage flows arrive in Phase 2; jump directly to safety tools below:'}
-      </p>
-      <div className="flex flex-wrap gap-2">
-        <Link
-          to="/tools/fever-dose"
-          className="px-4 py-2.5 rounded-xl bg-[#095c5c] text-white text-sm font-bold"
-        >
-          {language === 'ar' ? 'حاسبة جرعة الحرارة' : 'Fever Dose Calculator'}
-        </Link>
-        <Link
-          to="/tools/growth"
-          className="px-4 py-2.5 rounded-xl bg-[#cc843c] text-white text-sm font-bold"
-        >
-          {language === 'ar' ? 'منحنى النمو WHO' : 'WHO Growth Chart'}
-        </Link>
-        <a
-          href="tel:24441999"
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-rose-300 text-rose-700 dark:text-rose-300 text-sm font-bold"
-        >
-          <PhoneCall className="w-4 h-4" />
-          <span>24441999</span>
-        </a>
-      </div>
-    </div>
-  );
 }
 
 function BookPlaceholderPage() {
@@ -117,7 +80,20 @@ function AppShell() {
     t,
   } = useLanguage();
 
-  const [splashDismissedThisSession, setSplashDismissedThisSession] = React.useState(false);
+  const [splashDismissedThisSession, setSplashDismissedThisSession] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isSettingsSheetOpen, setIsSettingsSheetOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const shouldShowSplash =
     isReady &&
@@ -148,9 +124,15 @@ function AppShell() {
       dir={language === 'ar' ? 'rtl' : 'ltr'}
       id="app-root-frame"
     >
-      <Navigation />
+      <Navigation
+        onOpenSearch={() => setIsSearchOpen(true)}
+        onOpenSettings={() => setIsSettingsSheetOpen(true)}
+      />
 
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8" id="main-content-flow">
+      <main
+        className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8 pb-24 lg:pb-10"
+        id="main-content-flow"
+      >
         <Routes>
           <Route path="/" element={<Navigate to="/today" replace />} />
           <Route path="/today" element={<TodayPage />} />
@@ -171,7 +153,7 @@ function AppShell() {
           <Route path="/breastfeeding" element={<BreastfeedingSection />} />
           <Route path="/weaning" element={<WeaningSection />} />
           <Route path="/womens-health" element={<WomensHealthSection />} />
-          <Route path="/ask" element={<AskPlaceholderPage />} />
+          <Route path="/ask" element={<AskBushraPage />} />
           <Route path="/book/:id" element={<BookPlaceholderPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           {import.meta.env.DEV && (
@@ -181,7 +163,10 @@ function AppShell() {
         </Routes>
       </main>
 
-      <footer className="bg-white dark:bg-[#162222] border-t border-teal-100 dark:border-teal-900 mt-12" id="platform-footer">
+      <footer
+        className="bg-white dark:bg-[#162222] border-t border-teal-100 dark:border-teal-900 mt-8 pb-20 lg:pb-8"
+        id="platform-footer"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-2">
             <Logo />
@@ -196,6 +181,9 @@ function AppShell() {
             <Link to="/tools/growth" className="hover:underline">
               {t('growthTool')}
             </Link>
+            <Link to="/ask" className="hover:underline">
+              {language === 'ar' ? 'اسألي بشرى' : 'Ask Bushra'}
+            </Link>
             <Link to="/settings" className="hover:underline">
               {t('settings')}
             </Link>
@@ -208,6 +196,9 @@ function AppShell() {
         </div>
       </footer>
 
+      <BottomNav />
+      <GlobalSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      <SettingsSheet isOpen={isSettingsSheetOpen} onClose={() => setIsSettingsSheetOpen(false)} />
       {shouldShowSplash && <AppSplashScreen onComplete={handleSplashDone} />}
       <OfflineIndicator />
       <DevTimeMachineBar />

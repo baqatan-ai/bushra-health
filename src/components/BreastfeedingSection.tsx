@@ -234,8 +234,8 @@ export default function BreastfeedingSection() {
       
       {/* Upper Hero Cover Banner */}
       <div className="relative bg-gradient-to-br from-teal-600 to-brand-600 rounded-3xl p-6 sm:p-10 text-white overflow-hidden shadow-md">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-20 translate-x-20 blur-2xl"></div>
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-teal-400/10 rounded-full translate-y-10 -translate-x-10 blur-xl"></div>
+        <div className="absolute top-0 end-0 w-64 h-64 bg-white/5 rounded-full -translate-y-20 translate-x-20 blur-2xl"></div>
+        <div className="absolute bottom-0 start-0 w-48 h-48 bg-teal-400/10 rounded-full translate-y-10 -translate-x-10 blur-xl"></div>
         
         <div className="relative max-w-2xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-bold border border-white/10 uppercase tracking-wide">
@@ -254,11 +254,11 @@ export default function BreastfeedingSection() {
           </p>
 
           <div className="flex flex-wrap gap-2.5 pt-2">
-            <span className="text-xs bg-teal-500/30 px-3 py-1.5 rounded-lg border border-teal-300/20 flex items-center gap-1.5 font-medium">
+            <span className="text-xs bg-teal-500/30 dark:bg-teal-950/50 px-3 py-1.5 rounded-lg border border-teal-300/20 flex items-center gap-1.5 font-medium">
               <CheckCircle2 className="w-3.5 h-3.5 text-teal-200" />
               {language === 'ar' ? 'معتمد وفق المعايير الوطنية' : 'Nationally Certified'}
             </span>
-            <span className="text-xs bg-teal-500/30 px-3 py-1.5 rounded-lg border border-teal-300/20 flex items-center gap-1.5 font-medium">
+            <span className="text-xs bg-teal-500/30 dark:bg-teal-950/50 px-3 py-1.5 rounded-lg border border-teal-300/20 flex items-center gap-1.5 font-medium">
               <Baby className="w-3.5 h-3.5 text-teal-200" />
               {language === 'ar' ? 'خيار الرعاية الذهبي للرضيع' : 'Gold Standard Care'}
             </span>
@@ -267,13 +267,13 @@ export default function BreastfeedingSection() {
       </div>
 
       {/* Main Internal Module Navigation Tabs */}
-      <div className="flex flex-col lg:flex-row gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200/60 shadow-xs max-w-5xl mx-auto">
+      <div className="flex flex-col lg:flex-row gap-2 bg-slate-100 dark:bg-slate-800/70 p-1.5 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-xs max-w-5xl mx-auto">
         <button
           onClick={() => setActiveSubTab('importance')}
           className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeSubTab === 'importance' 
-              ? 'bg-white text-teal-700 shadow-xs' 
-              : 'text-slate-600 hover:text-slate-900 hover:bg-white/40'
+              ? 'bg-white dark:bg-[#162222] text-teal-700 dark:text-teal-300 shadow-xs' 
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-white/40'
           }`}
         >
           <Heart className="w-4 h-4" />
@@ -284,8 +284,8 @@ export default function BreastfeedingSection() {
           onClick={() => setActiveSubTab('positions')}
           className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeSubTab === 'positions' 
-              ? 'bg-white text-teal-700 shadow-xs' 
-              : 'text-slate-600 hover:text-slate-900 hover:bg-white/40'
+              ? 'bg-white dark:bg-[#162222] text-teal-700 dark:text-teal-300 shadow-xs' 
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-white/40'
           }`}
         >
           <Baby className="w-4 h-4" />
@@ -296,8 +296,8 @@ export default function BreastfeedingSection() {
           onClick={() => setActiveSubTab('refusal')}
           className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeSubTab === 'refusal' 
-              ? 'bg-white text-teal-700 shadow-xs' 
-              : 'text-slate-600 hover:text-slate-900 hover:bg-white/40'
+              ? 'bg-white dark:bg-[#162222] text-teal-700 dark:text-teal-300 shadow-xs' 
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-white/40'
           }`}
         >
           <XSquare className="w-4 h-4" />
@@ -308,8 +308,8 @@ export default function BreastfeedingSection() {
           onClick={() => setActiveSubTab('working')}
           className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeSubTab === 'working' 
-              ? 'bg-white text-teal-700 shadow-xs' 
-              : 'text-slate-600 hover:text-slate-900 hover:bg-white/40'
+              ? 'bg-white dark:bg-[#162222] text-teal-700 dark:text-teal-300 shadow-xs' 
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-white/40'
           }`}
         >
           <Briefcase className="w-4 h-4" />
@@ -320,8 +320,8 @@ export default function BreastfeedingSection() {
           onClick={() => setActiveSubTab('myths')}
           className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeSubTab === 'myths' 
-              ? 'bg-white text-teal-700 shadow-xs' 
-              : 'text-slate-600 hover:text-slate-900 hover:bg-white/40'
+              ? 'bg-white dark:bg-[#162222] text-teal-700 dark:text-teal-300 shadow-xs' 
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-white/40'
           }`}
         >
           <HelpCircle className="w-4 h-4" />
@@ -346,17 +346,17 @@ export default function BreastfeedingSection() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 
                 {/* Benefits for Child */}
-                <div className="border border-teal-100 rounded-3xl p-6 sm:p-8 bg-teal-500/5 space-y-4">
+                <div className="border border-teal-100 dark:border-teal-900 rounded-3xl p-6 sm:p-8 bg-teal-500/5 dark:bg-teal-950/50 space-y-4">
                   <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-2xl bg-teal-100/80 flex items-center justify-center text-teal-600">
+                    <span className="w-10 h-10 rounded-2xl bg-teal-100/80 dark:bg-teal-950/70 flex items-center justify-center text-teal-600 dark:text-teal-300">
                       <Baby className="w-6 h-6" />
                     </span>
-                    <h3 className="font-display font-black text-lg text-slate-900">
+                    <h3 className="font-display font-black text-lg text-slate-900 dark:text-slate-100">
                       {language === 'ar' ? 'عطايا المناعة والصحة للطفل' : 'Defense & Health for Baby'}
                     </h3>
                   </div>
                   
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                     {language === 'ar' 
                       ? 'تمثل الرضاعة الطبيعية صمام الأمان الفسيولوجي المباشر لحفظ الرضيع من مهددات البيئة من خلال تركيبة ذكية تتبدل يومياً تلبية لأدق الاحتياجات.'
                       : 'Breast milk represents the primary immunological shield for the newborn, adjusting contents dynamically to protect baby and satisfy growth.'}
@@ -369,7 +369,7 @@ export default function BreastfeedingSection() {
                       { ar: "تعزيز الذكاء والقدرات الإدراكية بشكل بارز بفضل المكونات الفريدة والترابط الحسي الجسدي.", en: "Maximizes cognitive scoring via crucial visual sensory feedback and milk enzymes." },
                       { ar: "توفير الغذاء الأكمل الأسهل هضماً للطفل، خصوصاً في الثلث السنوي الأول حيث لا تطيق المعدة غير الحليب.", en: "Presents the most digestible nourishment, especially when the infant stomach is too immature for other foods." }
                     ].map((item, idx) => (
-                      <li key={idx} className="flex gap-2.5 items-start text-xs text-slate-700">
+                      <li key={idx} className="flex gap-2.5 items-start text-xs text-slate-700 dark:text-slate-200">
                         <CheckCircle2 className="w-4 h-4 text-teal-500 flex-shrink-0 mt-0.5" />
                         <span>{language === 'ar' ? item.ar : item.en}</span>
                       </li>
@@ -378,17 +378,17 @@ export default function BreastfeedingSection() {
                 </div>
 
                 {/* Benefits for Mother */}
-                <div className="border border-rose-100 rounded-3xl p-6 sm:p-8 bg-rose-500/5 space-y-4">
+                <div className="border border-rose-100 dark:border-rose-900/60 rounded-3xl p-6 sm:p-8 bg-rose-500/5 dark:bg-rose-950/40 space-y-4">
                   <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-2xl bg-rose-100/80 flex items-center justify-center text-rose-600">
+                    <span className="w-10 h-10 rounded-2xl bg-rose-100/80 dark:bg-rose-950/60 flex items-center justify-center text-rose-600">
                       <Heart className="w-6 h-6" />
                     </span>
-                    <h3 className="font-display font-black text-lg text-slate-900">
+                    <h3 className="font-display font-black text-lg text-slate-900 dark:text-slate-100">
                       {language === 'ar' ? 'الرشاقة والصحة الوقائية للأم' : 'Recovery & Protection for Mom'}
                     </h3>
                   </div>
                   
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                     {language === 'ar' 
                       ? 'الفوائد الصحية للأم مستديمة وتمتد لتدعم لياقتها البدنية بعد الشهور المجهدة للحمل والولادة.'
                       : 'Lactation extends comprehensive healing properties to the female body, accelerating physiological recovery.'}
@@ -401,7 +401,7 @@ export default function BreastfeedingSection() {
                       { ar: "الحماية من هشاشة العظام (الترقق) ومقاومة أمراض القلب والشرايين المزمنة.", en: "Fights osteoporosis risks and acts as a barrier to secondary cardiovascular diseases." },
                       { ar: "مساعد هرموني عظيم في تعزيز تباعد الولادات والتمكين الطبيعي لتنظيم النسل بدون عقاقير.", en: "Serves as an elegant hormonal contraceptive support, aiding clean child spacing naturally." }
                     ].map((item, idx) => (
-                      <li key={idx} className="flex gap-2.5 items-start text-xs text-slate-700">
+                      <li key={idx} className="flex gap-2.5 items-start text-xs text-slate-700 dark:text-slate-200">
                         <CheckCircle2 className="w-4 h-4 text-rose-500 flex-shrink-0 mt-0.5" />
                         <span>{language === 'ar' ? item.ar : item.en}</span>
                       </li>
@@ -418,17 +418,17 @@ export default function BreastfeedingSection() {
                     <Info className="w-3.5 h-3.5 text-brand-500" />
                     {language === 'ar' ? 'كنز الأيام الأولى الذهبي' : 'First Golden Liquid'}
                   </div>
-                  <h4 className="font-display font-black text-sm sm:text-lg text-slate-800">
+                  <h4 className="font-display font-black text-sm sm:text-lg text-slate-800 dark:text-slate-100">
                     {language === 'ar' ? 'اللبأ (Colostrum): الحليب الأول الخارق' : 'Colostrum: The First Immunological Shield'}
                   </h4>
-                  <p className="text-xs text-slate-700 leading-relaxed">
+                  <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
                     {language === 'ar' 
                       ? 'تفرزه الغدد في منتصف فترة الحمل وأول 3 أيام بعد الولادة. هو سائل أصفر سميك للغاية، غني جداً بالبروتينات الطبية والمواد المضادة للعدوى. كميته الشحيحة للغاية (قطرات معدودة) مهيأة فسيولوجياً لتناسب حجم معدة الرضيع في عهده الأول دون التسبب في تمددها أو مضاعفتها.'
                       : 'Produced midway through pregnancy and the first few days postpartum. It is a thick, yellow fluid brimming with antibodies and crucial proteins. Its miniature volume protects baby from metabolic overloads and aligns with a stomach the size of a single cherry.'}
                   </p>
                 </div>
-                <div className="md:col-span-4 bg-white/90 border border-brand-100 rounded-2xl p-4 text-center space-y-1">
-                  <span className="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">
+                <div className="md:col-span-4 bg-white/90 dark:bg-[#162222]/90 border border-brand-100 rounded-2xl p-4 text-center space-y-1">
+                  <span className="text-[10px] text-slate-400 dark:text-slate-400 font-bold block uppercase tracking-wider">
                     {language === 'ar' ? 'معدل الحماية والدعم الطبي' : 'Clinical Immunity Cover'}
                   </span>
                   <span className="text-3xl font-black text-brand-600 block">١٠٠٪</span>
@@ -439,12 +439,12 @@ export default function BreastfeedingSection() {
               </div>
 
               {/* Interactive Child Milk Requirement Calculator */}
-              <div className="border border-slate-200 rounded-3xl p-6 sm:p-8 bg-white space-y-6 shadow-xs max-w-4xl mx-auto">
+              <div className="border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#162222] space-y-6 shadow-xs max-w-4xl mx-auto">
                 <div className="text-center space-y-1.5 max-w-xl mx-auto">
-                  <h4 className="font-display font-black text-base sm:text-lg text-slate-800">
+                  <h4 className="font-display font-black text-base sm:text-lg text-slate-800 dark:text-slate-100">
                     {language === 'ar' ? 'حاسبة كمية الحليب اليومية المعتمدة للطفل' : 'Approved Daily Milk Intake Tool'}
                   </h4>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                     {language === 'ar' 
                       ? 'اعتماداً على الدليل الإرشادي الطبي المعتمد، يحتاج الرضيع السليم (تحت سن ٦ أشهر) إلى ١٥٠ مل من حليب الأم لكل كيلوغرام من وزن جسمه مقسمة على عدد الرضعات.'
                       : 'According to the standard clinical guide, a healthy infant (under 6 months) requires exactly 150 ml of breast milk per kilogram of body weight daily, distributed across the feeds.'}
@@ -454,13 +454,13 @@ export default function BreastfeedingSection() {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
                   
                   {/* Inputs */}
-                  <div className="md:col-span-6 space-y-4 bg-slate-50/50 border border-slate-100 p-4 sm:p-5 rounded-2xl">
+                  <div className="md:col-span-6 space-y-4 bg-slate-50/50 dark:bg-[#0f1717] border border-slate-100 dark:border-slate-800 p-4 sm:p-5 rounded-2xl">
                     
                     {/* Weight Input */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-600 flex justify-between">
+                      <label className="text-xs font-bold text-slate-600 dark:text-slate-300 flex justify-between">
                         <span>{language === 'ar' ? 'وزن الطفل الحالي:' : 'Baby Current Weight:'}</span>
-                        <span className="text-teal-600 font-extrabold">{babyWeight} {language === 'ar' ? 'كيلوغرام' : 'kg'}</span>
+                        <span className="text-teal-600 dark:text-teal-300 font-extrabold">{babyWeight} {language === 'ar' ? 'كيلوغرام' : 'kg'}</span>
                       </label>
                       <input 
                         type="range" 
@@ -475,7 +475,7 @@ export default function BreastfeedingSection() {
                         }}
                         className="w-full accent-teal-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg"
                       />
-                      <div className="flex justify-between text-[10px] text-slate-400 font-medium">
+                      <div className="flex justify-between text-[10px] text-slate-400 dark:text-slate-400 font-medium">
                         <span>2.5 {language === 'ar' ? 'كجم' : 'kg'}</span>
                         <span>5.0 {language === 'ar' ? 'كجم' : 'kg'}</span>
                         <span>7.5 {language === 'ar' ? 'كجم' : 'kg'}</span>
@@ -485,9 +485,9 @@ export default function BreastfeedingSection() {
 
                     {/* Feeds Count Input */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-600 flex justify-between">
+                      <label className="text-xs font-bold text-slate-600 dark:text-slate-300 flex justify-between">
                         <span>{language === 'ar' ? 'عدد الرضعات اليومية (خلال ٢٤ ساعة):' : 'Number of Feeds per Day (24 hrs):'}</span>
-                        <span className="text-teal-600 font-extrabold">{feedCount} {language === 'ar' ? 'مرات' : 'times'}</span>
+                        <span className="text-teal-600 dark:text-teal-300 font-extrabold">{feedCount} {language === 'ar' ? 'مرات' : 'times'}</span>
                       </label>
                       <input 
                         type="range" 
@@ -502,7 +502,7 @@ export default function BreastfeedingSection() {
                         }}
                         className="w-full accent-teal-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg"
                       />
-                      <div className="flex justify-between text-[10px] text-slate-400 font-medium">
+                      <div className="flex justify-between text-[10px] text-slate-400 dark:text-slate-400 font-medium">
                         <span>5 {language === 'ar' ? 'مرات' : 'feeds'}</span>
                         <span>8 {language === 'ar' ? 'مرات' : 'feeds'}</span>
                         <span>12 {language === 'ar' ? 'مرة' : 'feeds'}</span>
@@ -512,42 +512,42 @@ export default function BreastfeedingSection() {
 
                     <button 
                       onClick={handleResetCalc}
-                      className="w-full flex items-center justify-center gap-1.5 border border-slate-200 py-2.5 rounded-xl text-xs text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-50 transition-colors cursor-pointer"
+                      className="w-full flex items-center justify-center gap-1.5 border border-slate-200 dark:border-slate-800 py-2.5 rounded-xl text-xs text-slate-600 dark:text-slate-300 hover:text-slate-900 bg-white dark:bg-[#162222] hover:bg-slate-50 transition-colors cursor-pointer"
                     >
-                      <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
+                      <RotateCcw className="w-3.5 h-3.5 text-slate-400 dark:text-slate-400" />
                       <span>{language === 'ar' ? 'استعادة المثال التوضيحي بالكتيب' : 'Reset to Booklet Example'}</span>
                     </button>
                   </div>
 
                   {/* Scientific Diagnostic Outputs */}
-                  <div className="md:col-span-6 bg-teal-500/5 border border-teal-100 p-5 rounded-2xl h-full flex flex-col justify-between space-y-4">
+                  <div className="md:col-span-6 bg-teal-500/5 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900 p-5 rounded-2xl h-full flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
-                      <span className="text-[10px] bg-teal-100 text-teal-800 px-2 rounded-full font-bold uppercase tracking-wider inline-block">
+                      <span className="text-[10px] bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 px-2 rounded-full font-bold uppercase tracking-wider inline-block">
                         {language === 'ar' ? 'النتائج التقديرية المعتمدة' : 'Estimated Intake (Standard Guide)'}
                       </span>
                       
-                      <div className="py-2.5 border-b border-teal-100/40">
-                        <span className="text-[11px] text-slate-500 block uppercase font-semibold">
+                      <div className="py-2.5 border-b border-teal-100/40 dark:border-teal-900">
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block uppercase font-semibold">
                           {language === 'ar' ? 'إجمالي الاحتياج الكامل لليوم (مل):' : 'Total Daily Milk Requirement:'}
                         </span>
                         <div className="flex items-baseline gap-1 mt-0.5">
-                          <span className="text-2xl sm:text-3xl font-black text-teal-700">{calcResultTotal}</span>
-                          <span className="text-xs font-bold text-teal-600">{language === 'ar' ? 'مللتر / ٢٤ ساعة' : 'ml / 24 hours'}</span>
+                          <span className="text-2xl sm:text-3xl font-black text-teal-700 dark:text-teal-300">{calcResultTotal}</span>
+                          <span className="text-xs font-bold text-teal-600 dark:text-teal-300">{language === 'ar' ? 'مللتر / ٢٤ ساعة' : 'ml / 24 hours'}</span>
                         </div>
                       </div>
 
                       <div className="py-2.5">
-                        <span className="text-[11px] text-slate-500 block uppercase font-semibold">
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block uppercase font-semibold">
                           {language === 'ar' ? 'متوسط كمية الحليب المطلوبة في الرضعة الواحدة:' : 'Standard Average per Single Feed:'}
                         </span>
                         <div className="flex items-baseline gap-1 mt-0.5">
-                          <span className="text-2xl sm:text-3xl font-black text-slate-700">{Math.round(calcResultPerFeed)}</span>
-                          <span className="text-xs font-bold text-teal-600">{language === 'ar' ? 'مللتر / الرضعة' : 'ml / Feed'}</span>
+                          <span className="text-2xl sm:text-3xl font-black text-slate-700 dark:text-slate-200">{Math.round(calcResultPerFeed)}</span>
+                          <span className="text-xs font-bold text-teal-600 dark:text-teal-300">{language === 'ar' ? 'مللتر / الرضعة' : 'ml / Feed'}</span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="text-[11px] text-slate-500 leading-relaxed border-t border-slate-100/90 pt-3 flex gap-2 items-start bg-white/50 p-2.5 rounded-xl">
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-100/90 pt-3 flex gap-2 items-start bg-white/50 p-2.5 rounded-xl">
                       <Info className="w-4 h-4 text-teal-500 flex-shrink-0 mt-0.5" />
                       <span>
                         {language === 'ar' 
@@ -575,10 +575,10 @@ export default function BreastfeedingSection() {
               
               {/* Layout Intro on Positions */}
               <div className="text-center max-w-xl mx-auto space-y-2">
-                <h3 className="font-display font-black text-lg sm:text-xl text-slate-800">
+                <h3 className="font-display font-black text-lg sm:text-xl text-slate-800 dark:text-slate-100">
                   {language === 'ar' ? 'وضعيات الرضاعة السليمة المتوازنة' : 'The Ergonomic Breastfeeding Positions'}
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   {language === 'ar' 
                     ? 'عبر اختيار الوضعيات الصحيحة، تتلافي الأم آلام أسفل الظهر والصدر، وتتحقق الحماية والاطمئنان التام للرضيع لسحب الحليب بدون غازات.'
                     : 'Applying the proper postpartum positions guards the mother against lumbar pressures and facilitates natural suction rhythms without supplementary gas entrapments.'}
@@ -588,13 +588,13 @@ export default function BreastfeedingSection() {
               {/* Positions Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="positions-card-grid">
                 {positions.map((pos, idx) => (
-                  <div key={pos.id} className="border border-slate-200 rounded-3xl bg-white p-5 sm:p-6 hover:border-teal-300 hover:shadow-md transition-all flex flex-col justify-between">
+                  <div key={pos.id} className="border border-slate-200 dark:border-slate-800 rounded-3xl bg-white dark:bg-[#162222] p-5 sm:p-6 hover:border-teal-300 hover:shadow-md transition-all flex flex-col justify-between">
                     <div>
                       {/* Technical/Medical Illustration Banner */}
                       {pos.image && (
                         <div 
                           onClick={() => setZoomedPosition(pos)}
-                          className="w-full rounded-2xl overflow-hidden mb-4 border border-rose-100/60 bg-white aspect-[3/4] flex items-center justify-center relative p-2 cursor-pointer group shadow-xs hover:border-rose-200 transition-all"
+                          className="w-full rounded-2xl overflow-hidden mb-4 border border-rose-100/60 dark:border-rose-900/60 bg-white dark:bg-[#162222] aspect-[3/4] flex items-center justify-center relative p-2 cursor-pointer group shadow-xs hover:border-rose-200 transition-all"
                           title={language === 'ar' ? 'انقر لتكبير ومعاينة الوضعية بوضوح تام' : 'Click to inspect in high definition'}
                         >
                           <img 
@@ -603,10 +603,10 @@ export default function BreastfeedingSection() {
                             className="w-full h-full object-contain select-none group-hover:scale-102 transition-transform duration-300 drop-shadow-xs"
                             referrerPolicy="no-referrer"
                           />
-                          <div className="absolute top-2.5 end-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 shadow-sm rounded-lg p-1.5 text-teal-700 border border-slate-200 flex items-center gap-1">
+                          <div className="absolute top-2.5 end-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 dark:bg-[#162222]/90 shadow-sm rounded-lg p-1.5 text-teal-700 dark:text-teal-300 border border-slate-200 dark:border-slate-800 flex items-center gap-1">
                             <ZoomIn className="w-3.5 h-3.5" />
                           </div>
-                          <span className="absolute bottom-2.5 start-2.5 text-[10px] bg-white/90 backdrop-blur-xs text-slate-600 px-2 py-0.5 rounded-md border border-slate-200 opacity-0 group-hover:opacity-100 transition-opacity font-medium shadow-2xs">
+                          <span className="absolute bottom-2.5 start-2.5 text-[10px] bg-white/90 dark:bg-[#162222]/90 backdrop-blur-xs text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-800 opacity-0 group-hover:opacity-100 transition-opacity font-medium shadow-2xs">
                             {language === 'ar' ? 'انقر للتكبير' : 'Click to zoom'}
                           </span>
                         </div>
@@ -614,26 +614,26 @@ export default function BreastfeedingSection() {
 
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-black uppercase tracking-wider text-teal-600 bg-teal-50/70 py-1 px-3 rounded-full">
+                          <span className="text-[10px] font-black uppercase tracking-wider text-teal-600 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/50 py-1 px-3 rounded-full">
                             {language === 'ar' ? `الوضعية رقم ٠${idx + 1}` : `Position 0${idx + 1}`}
                           </span>
                         </div>
                         
-                        <h4 className="font-display font-black text-sm sm:text-base text-slate-800">
+                        <h4 className="font-display font-black text-sm sm:text-base text-slate-800 dark:text-slate-100">
                           {language === 'ar' ? pos.titleAr : pos.titleEn}
                         </h4>
                         
-                        <p className="text-xs text-slate-500 leading-relaxed">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                           {language === 'ar' ? pos.descAr : pos.descEn}
                         </p>
                       </div>
                     </div>
 
-                    <div className="border-t border-slate-100 pt-3.5 mt-4 space-y-2">
-                      <span className="text-[10px] font-extrabold text-slate-400 block uppercase tracking-wider">
+                    <div className="border-t border-slate-100 dark:border-slate-800 pt-3.5 mt-4 space-y-2">
+                      <span className="text-[10px] font-extrabold text-slate-400 dark:text-slate-400 block uppercase tracking-wider">
                         {language === 'ar' ? 'إجراءات التطبيق الطبي والعملي:' : 'Certified Application Steps:'}
                       </span>
-                      <ul className="text-xs justify-start space-y-1.5 text-slate-700" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                      <ul className="text-xs justify-start space-y-1.5 text-slate-700 dark:text-slate-200" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                         {(language === 'ar' ? pos.pointsAr : pos.pointsEn).map((pt, pIdx) => (
                           <li key={pIdx} className="flex gap-2 items-start">
                             <CornerDownLeft className={`w-3.5 h-3.5 text-teal-500 flex-shrink-0 mt-0.5 ${language === 'en' && 'rotate-180'}`} />
@@ -647,16 +647,16 @@ export default function BreastfeedingSection() {
               </div>
 
               {/* Latching Core Checklist Box */}
-              <div className="border border-teal-200 bg-teal-500/5 rounded-3xl p-6 sm:p-8 space-y-6 max-w-4xl mx-auto">
+              <div className="border border-teal-200 dark:border-teal-900 bg-teal-500/5 dark:bg-teal-950/50 rounded-3xl p-6 sm:p-8 space-y-6 max-w-4xl mx-auto">
                 <div className="space-y-2 text-center max-w-xl mx-auto">
-                  <div className="inline-flex items-center gap-1 bg-teal-100 text-teal-900 px-3 py-1 rounded-full text-[10px] font-extrabold">
-                    <Sparkles className="w-3.5 h-3.5 text-teal-700" />
+                  <div className="inline-flex items-center gap-1 bg-teal-100 dark:bg-teal-950/70 text-teal-900 dark:text-teal-300 px-3 py-1 rounded-full text-[10px] font-extrabold">
+                    <Sparkles className="w-3.5 h-3.5 text-teal-700 dark:text-teal-300" />
                     {language === 'ar' ? 'السر السلوكي الأهم' : 'The Golden Rule'}
                   </div>
-                  <h4 className="font-display font-black text-base sm:text-lg text-slate-800">
+                  <h4 className="font-display font-black text-base sm:text-lg text-slate-800 dark:text-slate-100">
                     {language === 'ar' ? 'أسرار الالتقام السليم وتفادي تشققات الحلمة' : 'Secrets of Proper Latch-On & Crack Prevention'}
                   </h4>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                     {language === 'ar' 
                       ? 'إن أغلب آلام وتشققات الحلمة في العيادات ترجع أساساً لالتزام الرضيع بمص طرف الحلمة فقط وليس الهالة. تأكدي بدقة من هذه العلامات لتفادي المتاعب:'
                       : 'Clinical cases show that almost all cracked nipples stem from infant mouth attachment solely on the nipple tip instead of the darker areola. Ensure these indicators are observed:'}
@@ -682,11 +682,11 @@ export default function BreastfeedingSection() {
                       en: "Lactation must be completely pain-free, without clicking sounds which denote loose seals and air swallowing."
                     }
                   ].map((tip, idx) => (
-                    <div key={idx} className="bg-white border border-teal-100/50 rounded-2xl p-4 flex gap-3 items-start">
-                      <span className="w-5 h-5 rounded-full bg-teal-100 flex items-center justify-center text-teal-700 text-xs font-bold shrink-0 mt-0.5">
+                    <div key={idx} className="bg-white dark:bg-[#162222] border border-teal-100/50 dark:border-teal-900 rounded-2xl p-4 flex gap-3 items-start">
+                      <span className="w-5 h-5 rounded-full bg-teal-100 dark:bg-teal-950/70 flex items-center justify-center text-teal-700 dark:text-teal-300 text-xs font-bold shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
-                      <p className="text-xs text-slate-700 leading-relaxed">
+                      <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
                         {language === 'ar' ? tip.ar : tip.en}
                       </p>
                     </div>
@@ -709,10 +709,10 @@ export default function BreastfeedingSection() {
             >
               {/* Layout Intro */}
               <div className="text-center max-w-2xl mx-auto space-y-2">
-                <h3 className="font-display font-black text-lg sm:text-2xl text-slate-800">
+                <h3 className="font-display font-black text-lg sm:text-2xl text-slate-800 dark:text-slate-100">
                   {language === 'ar' ? 'أسباب قد تجعل طفلك يمتنع عن الرضاعة' : 'Why Your Baby Might Refuse Breastfeeding'}
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   {language === 'ar' 
                     ? 'امتناع الطفل عن الرضاعة يعتبر أمراً مؤقتاً وشائعاً؛ إذ قد يواجه الرضيع صعوبة أثناء عملية المص. لا يعني هذا رفض الطفل لحليبك، بل هو دعوة لتفهم احتياجه والمساعدة بلطف وهدوء.'
                     : 'A baby refusing breastfeeding is usually a temporary situation. Your baby is not rejecting you; they may be experiencing temporary discomfort or latch difficulty that can be gently resolved.'}
@@ -813,29 +813,29 @@ export default function BreastfeedingSection() {
                     solutionEn: "Increase pumping frequency to dynamically trigger supply, massage breasts during nursing, and maintain high fluid intakes."
                   }
                 ].map((item, idx) => (
-                  <div key={idx} className="bg-white border border-slate-100 rounded-3xl p-5 sm:p-6 shadow-xs hover:border-teal-200 transition-colors flex flex-col justify-between space-y-4">
+                  <div key={idx} className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xs hover:border-teal-200 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-rose-600 bg-rose-50 py-1 px-3 rounded-full">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-rose-600 bg-rose-50 dark:bg-rose-950/40 py-1 px-3 rounded-full">
                           {language === 'ar' ? `السبب رقم ${item.num}` : `Reason ${idx + 1}`}
                         </span>
                         <HelpCircle className="w-5 h-5 text-rose-500 shrink-0" />
                       </div>
                       
-                      <h4 className="font-display font-black text-sm sm:text-base text-slate-800">
+                      <h4 className="font-display font-black text-sm sm:text-base text-slate-800 dark:text-slate-100">
                         {language === 'ar' ? item.titleAr : item.titleEn}
                       </h4>
                       
-                      <p className="text-xs text-slate-500 leading-relaxed font-light">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-light">
                         {language === 'ar' ? item.descAr : item.descEn}
                       </p>
                     </div>
 
-                    <div className="border-t border-slate-100 pt-3.5 space-y-2 bg-slate-50/50 -mx-5 -mb-5 p-5 rounded-b-3xl">
-                      <span className="text-[10px] font-extrabold text-teal-600 block uppercase tracking-wider">
+                    <div className="border-t border-slate-100 dark:border-slate-800 pt-3.5 space-y-2 bg-slate-50/50 dark:bg-[#0f1717] -mx-5 -mb-5 p-5 rounded-b-3xl">
+                      <span className="text-[10px] font-extrabold text-teal-600 dark:text-teal-300 block uppercase tracking-wider">
                         {language === 'ar' ? '💡 الحل الطبي والدعم الموصى به:' : '💡 Clinical Solution & Support:'}
                       </span>
-                      <p className="text-xs text-slate-700 leading-relaxed font-medium">
+                      <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
                         {language === 'ar' ? item.solutionAr : item.solutionEn}
                       </p>
                     </div>
@@ -844,16 +844,16 @@ export default function BreastfeedingSection() {
               </div>
 
               {/* General Supportive MOH Advice Box */}
-              <div className="border border-teal-200 bg-gradient-to-br from-teal-50 to-emerald-50 rounded-3xl p-6 sm:p-8 space-y-4 max-w-4xl mx-auto">
+              <div className="border border-teal-200 dark:border-teal-900 bg-gradient-to-br from-teal-50 dark:from-teal-950/40 dark:to-[#162222] to-emerald-50 rounded-3xl p-6 sm:p-8 space-y-4 max-w-4xl mx-auto">
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-2xl bg-teal-100/95 flex items-center justify-center text-teal-700">
+                  <span className="w-10 h-10 rounded-2xl bg-teal-100/95 dark:bg-teal-950/70 flex items-center justify-center text-teal-700 dark:text-teal-300">
                     <Info className="w-6 h-6" />
                   </span>
-                  <h4 className="font-display font-black text-sm sm:text-base text-slate-800">
+                  <h4 className="font-display font-black text-sm sm:text-base text-slate-800 dark:text-slate-100">
                     {language === 'ar' ? 'إرشادات عامة عند امتناع الطفل عن الرضاعة:' : 'Core Guidance When Baby Refuses Breastfeeding:'}
                   </h4>
                 </div>
-                <div className="text-xs text-slate-700 space-y-2 leading-relaxed font-light" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                <div className="text-xs text-slate-700 dark:text-slate-200 space-y-2 leading-relaxed font-light" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                   <p>
                     {language === 'ar' 
                       ? '١. التحلي التام بالصبر والهدوء؛ فمخاوف وقلق الأم المرضعة يتم نقله كيميائياً ونفسياً للطفل مباشرة ويزيد توتره.'
@@ -886,10 +886,10 @@ export default function BreastfeedingSection() {
             >
               {/* Layout Intro */}
               <div className="text-center max-w-xl mx-auto space-y-2" id="working-mother-heading">
-                <h3 className="font-display font-black text-lg sm:text-2xl text-slate-800">
+                <h3 className="font-display font-black text-lg sm:text-2xl text-slate-800 dark:text-slate-100">
                   {language === 'ar' ? 'الرضاعة الطبيعية والأم العاملة' : 'Breastfeeding & The Working Mother'}
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   {language === 'ar' 
                     ? 'دليلك المتكامل للتخطيط المسبق والتوفيق الناجح بين مسيرتك المهنية والتزامك الفطري بتقديم الأفضل لطفلك.'
                     : 'Your structured blueprint to plan ahead and seamlessly balance your career goals with your commitment to nurturing your newborn.'}
@@ -898,21 +898,21 @@ export default function BreastfeedingSection() {
 
               {/* Three-Phase Preparedness Track */}
               <div className="space-y-6" id="working-mother-phases">
-                <h4 className="font-display font-bold text-sm sm:text-base text-slate-800 border-r-4 border-teal-500 pr-3">
+                <h4 className="font-display font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100 border-e-4 border-teal-500 pe-3">
                   {language === 'ar' ? 'خارطة العودة الآمنة للعمل (خطوة بخطوة):' : 'Step-by-Step Back-to-Work Roadmap:'}
                 </h4>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {/* Phase 1 */}
-                  <div className="bg-white border border-slate-100 rounded-3xl p-5 sm:p-6 shadow-xs relative hover:border-teal-200 transition-colors flex flex-col justify-between">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xs relative hover:border-teal-200 transition-colors flex flex-col justify-between">
                     <div className="space-y-3">
-                      <span className="w-8 h-8 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-black text-xs">
+                      <span className="w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 flex items-center justify-center font-black text-xs">
                         ٠١
                       </span>
-                      <h5 className="font-display font-black text-xs sm:text-sm text-slate-800">
+                      <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                         {language === 'ar' ? 'المرحلة الأولى: أثناء الحمل' : 'Phase 1: During Pregnancy'}
                       </h5>
-                      <p className="text-xs text-slate-500 leading-relaxed">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                         {language === 'ar' 
                           ? 'تحدثي مع مشرف عملك مبكراً لإحاطتهم بنية الرضاعة وتأمين ساعة الرضاعة القانونية، بالإضافة لتهيئة المعدات المطلوبة مثل مضخات الحليب المناسبة وحافظات النقل.'
                           : 'Discuss with your employer early about your breastfeeding plans, legally guaranteed nursing hour, and prepare tools like reliable breast pumps and thermal storage.'}
@@ -921,15 +921,15 @@ export default function BreastfeedingSection() {
                   </div>
 
                   {/* Phase 2 */}
-                  <div className="bg-white border border-slate-100 rounded-3xl p-5 sm:p-6 shadow-xs relative hover:border-teal-200 transition-colors flex flex-col justify-between">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xs relative hover:border-teal-200 transition-colors flex flex-col justify-between">
                     <div className="space-y-3">
-                      <span className="w-8 h-8 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-black text-xs">
+                      <span className="w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 flex items-center justify-center font-black text-xs">
                         ٠٢
                       </span>
-                      <h5 className="font-display font-black text-xs sm:text-sm text-slate-800">
+                      <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                         {language === 'ar' ? 'المرحلة الثانية: في إجازة الأمومة' : 'Phase 2: During Maternity Leave'}
                       </h5>
-                      <p className="text-xs text-slate-500 leading-relaxed">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                         {language === 'ar' 
                           ? 'قبل عودتك للعمل بـأسبوعين أو ثلاثة، ابدئي بشفط وتخزين الحليب لبناء كنز واحتياطي وفير. درّبي طفلك على تناول الحليب المشفوط بالكوب المفتوح أو ملعقة صغيرة من شخص آخر يرعاه.'
                           : 'Two to three weeks prior to resumption, build your supply buffer by expressing and freezing milk. Introduce the expressed milk via small cup or spoon by a relative.'}
@@ -938,15 +938,15 @@ export default function BreastfeedingSection() {
                   </div>
 
                   {/* Phase 3 */}
-                  <div className="bg-white border border-slate-100 rounded-3xl p-5 sm:p-6 shadow-xs relative hover:border-teal-200 transition-colors flex flex-col justify-between">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xs relative hover:border-teal-200 transition-colors flex flex-col justify-between">
                     <div className="space-y-3">
-                      <span className="w-8 h-8 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-black text-xs">
+                      <span className="w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 flex items-center justify-center font-black text-xs">
                         ٠٣
                       </span>
-                      <h5 className="font-display font-black text-xs sm:text-sm text-slate-800">
+                      <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                         {language === 'ar' ? 'المرحلة الثالثة: بعد العودة للعمل' : 'Phase 3: Back at Work'}
                       </h5>
-                      <p className="text-xs text-slate-500 leading-relaxed">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                         {language === 'ar' 
                           ? 'اشفطي حليبك بانتظام في العمل (كل ٣-٤ ساعات) لتلافي تحجر الثدي والحفاظ على وتيرة الإدرار. احتفظي بالحليب المشفوط في ثلاجة العمل أو حقيبة تجميد حرارية لنقله للمنزل.'
                           : 'Express systematically (every 3-4 hours) at work to secure continuous lactation flow. Store the milk in the workplace fridge or dynamic cooling packets.'}
@@ -957,18 +957,18 @@ export default function BreastfeedingSection() {
               </div>
 
               {/* Standard Safe Expressed Storage Card */}
-              <div className="border border-teal-200 bg-teal-500/5 rounded-3xl p-6 sm:p-8 space-y-6" id="working-mother-preservation">
+              <div className="border border-teal-200 dark:border-teal-900 bg-teal-500/5 dark:bg-teal-950/50 rounded-3xl p-6 sm:p-8 space-y-6" id="working-mother-preservation">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="space-y-1.5 text-right sm:text-start">
-                    <span className="text-[10px] bg-teal-100 text-teal-900 px-3 py-1 rounded-full font-bold uppercase tracking-wider inline-block">
+                  <div className="space-y-1.5 text-end sm:text-start">
+                    <span className="text-[10px] bg-teal-100 dark:bg-teal-950/70 text-teal-900 dark:text-teal-300 px-3 py-1 rounded-full font-bold uppercase tracking-wider inline-block">
                       {language === 'ar' ? 'معايير الصلاحية المعتمدة لسلامة حليب الأم' : 'Breast Milk Standard Storage Safe Times'}
                     </span>
-                    <h4 className="font-display font-black text-base sm:text-lg text-slate-800">
+                    <h4 className="font-display font-black text-base sm:text-lg text-slate-800 dark:text-slate-100">
                       {language === 'ar' ? 'الدليل الوطني لتخزين وحفظ حليب الأم المشفوط' : 'National Breast Milk Preservation & Thawing Protocols'}
                     </h4>
                   </div>
                   <div className="flex gap-2">
-                    <span className="text-xs bg-white text-teal-700 border border-teal-100 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5">
+                    <span className="text-xs bg-white dark:bg-[#162222] text-teal-700 dark:text-teal-300 border border-teal-100 dark:border-teal-900 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5">
                       <Snowflake className="w-3.5 h-3.5" />
                       {language === 'ar' ? 'تحت التبريد الآمن' : 'Preserved Safely'}
                     </span>
@@ -977,17 +977,17 @@ export default function BreastfeedingSection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                   {/* Item 1 */}
-                  <div className="bg-white border border-slate-100 p-5 rounded-2xl space-y-3 hover:border-teal-200 transition-all">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 p-5 rounded-2xl space-y-3 hover:border-teal-200 transition-all">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-slate-700">
+                      <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
                         {language === 'ar' ? 'درجة حرارة الغرفة المكيفة (١٦-٢٦°م)' : 'Air-conditioned Room (16-26°C)'}
                       </span>
                       <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
                     </div>
                     <div className="py-1">
-                      <span className="text-xl sm:text-2xl font-black text-slate-800">٤ - ٦ {language === 'ar' ? 'ساعات' : 'Hours'}</span>
+                      <span className="text-xl sm:text-2xl font-black text-slate-800 dark:text-slate-100">٤ - ٦ {language === 'ar' ? 'ساعات' : 'Hours'}</span>
                     </div>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                       {language === 'ar' 
                         ? 'في الأجواء الباردة أو المكيفة، يبقى الحليب بأمان كافٍ للطفل بعيداً عن مصادر الحرارة وأشعة الشمس.'
                         : 'Safe for the baby within this limit, provided there is an active cooling AC system.'}
@@ -995,17 +995,17 @@ export default function BreastfeedingSection() {
                   </div>
 
                   {/* Item 2 */}
-                  <div className="bg-white border border-slate-100 p-5 rounded-2xl space-y-3 hover:border-teal-200 transition-all">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 p-5 rounded-2xl space-y-3 hover:border-teal-200 transition-all">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-indigo-700">
+                      <span className="text-xs font-extrabold text-teal-700 dark:text-teal-300">
                         {language === 'ar' ? 'حقيبة التبريد مع قوالب الثلج (١٥°م)' : 'Cooler Bag with Ice Packs (15°C)'}
                       </span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-teal-700"></span>
                     </div>
                     <div className="py-1">
-                      <span className="text-xl sm:text-2xl font-black text-indigo-700">حتى ٢٤ {language === 'ar' ? 'ساعة' : 'Hours'}</span>
+                      <span className="text-xl sm:text-2xl font-black text-teal-700 dark:text-teal-300">حتى ٢٤ {language === 'ar' ? 'ساعة' : 'Hours'}</span>
                     </div>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                       {language === 'ar' 
                         ? 'ممتازة للأم العاملة لنقل الحليب المشفوط بأمان من العمل للبيت في حافظة عازلة للحرارة.'
                         : 'Crucial for commuting and safely transporting expressed bottles from the office to your home.'}
@@ -1013,17 +1013,17 @@ export default function BreastfeedingSection() {
                   </div>
 
                   {/* Item 3 */}
-                  <div className="bg-white border border-slate-100 p-5 rounded-2xl space-y-3 hover:border-teal-200 transition-all">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 p-5 rounded-2xl space-y-3 hover:border-teal-200 transition-all">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-teal-700">
+                      <span className="text-xs font-extrabold text-teal-700 dark:text-teal-300">
                         {language === 'ar' ? 'ثلاجة التبريد بالداخل (٢-٤°م)' : 'Refrigerator Back Shelves (2-4°C)'}
                       </span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-teal-500 dark:bg-teal-950/50"></span>
                     </div>
                     <div className="py-1">
-                      <span className="text-xl sm:text-2xl font-black text-teal-700">٥ - ٨ {language === 'ar' ? 'أيام' : 'Days'}</span>
+                      <span className="text-xl sm:text-2xl font-black text-teal-700 dark:text-teal-300">٥ - ٨ {language === 'ar' ? 'أيام' : 'Days'}</span>
                     </div>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                       {language === 'ar' 
                         ? 'تخزينه بالجزء الخلفي العميق للرف لتجنب الحرارة المتقلبة عند الفتح المتكرر لباب البراد.'
                         : 'Store at the deep back of the shelves to secure high temperature stability.'}
@@ -1031,17 +1031,17 @@ export default function BreastfeedingSection() {
                   </div>
 
                   {/* Item 4 */}
-                  <div className="bg-white border border-slate-100 p-5 rounded-2xl space-y-3 hover:border-teal-200 transition-all">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 p-5 rounded-2xl space-y-3 hover:border-teal-200 transition-all">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-cyan-700">
+                      <span className="text-xs font-extrabold text-teal-700 dark:text-teal-300">
                         {language === 'ar' ? 'فريزر الثلاجة ذات الباب الواحد' : 'One-Door Fridge Freezer'}
                       </span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-teal-700"></span>
                     </div>
                     <div className="py-1">
-                      <span className="text-xl sm:text-2xl font-black text-cyan-700">حتى ٢ {language === 'ar' ? 'أسبوعين' : 'Weeks'}</span>
+                      <span className="text-xl sm:text-2xl font-black text-teal-700 dark:text-teal-300">حتى ٢ {language === 'ar' ? 'أسبوعين' : 'Weeks'}</span>
                     </div>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                       {language === 'ar' 
                         ? 'الجزء المخصص للثلج بالثلاجة المشتركة؛ يوفر حفظاً مريحاً للتناول القريب على مدار الأسبوعين.'
                         : 'The built-in freezer box of a single-door refrigerator keeps milk fresh for up to 14 days.'}
@@ -1049,17 +1049,17 @@ export default function BreastfeedingSection() {
                   </div>
 
                   {/* Item 4.5 */}
-                  <div className="bg-white border border-slate-100 p-5 rounded-2xl space-y-3 hover:border-teal-200 transition-all">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 p-5 rounded-2xl space-y-3 hover:border-teal-200 transition-all">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-blue-700">
+                      <span className="text-xs font-extrabold text-teal-700 dark:text-teal-300">
                         {language === 'ar' ? 'فريزر الثلاجة بابين منفصلين' : 'Two-Door Separated Freezer'}
                       </span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-teal-700"></span>
                     </div>
                     <div className="py-1">
-                      <span className="text-xl sm:text-2xl font-black text-blue-700">حتى ٤ {language === 'ar' ? 'أشهر' : 'Months'}</span>
+                      <span className="text-xl sm:text-2xl font-black text-teal-700 dark:text-teal-300">حتى ٤ {language === 'ar' ? 'أشهر' : 'Months'}</span>
                     </div>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                       {language === 'ar' 
                         ? 'حفظ متميز طويل الأجل، ويفضل كتابة التاريخ بوضوح على أكياس الحفظ لتناول الحليب الأقدم فالأحدث.'
                         : 'Safeguards the unique active enzymes and components for long duration feeds.'}
@@ -1067,17 +1067,17 @@ export default function BreastfeedingSection() {
                   </div>
 
                   {/* Item 5 */}
-                  <div className="bg-white border border-slate-100 p-5 rounded-2xl space-y-3 hover:border-teal-200 transition-all">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 p-5 rounded-2xl space-y-3 hover:border-teal-200 transition-all">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-blue-900">
+                      <span className="text-xs font-extrabold text-teal-900 dark:text-teal-300">
                         {language === 'ar' ? 'المجمد المستقل ديپ فريزر (-١٩°م)' : 'Deep Standalone Freezer (-19°C)'}
                       </span>
                       <span className="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
                     </div>
                     <div className="py-1">
-                      <span className="text-xl sm:text-2xl font-black text-slate-900">٦ - ١٢ {language === 'ar' ? 'شهراً' : 'Months'}</span>
+                      <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100">٦ - ١٢ {language === 'ar' ? 'شهراً' : 'Months'}</span>
                     </div>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                       {language === 'ar' 
                         ? 'مثالي لبناء مخزون استراتيجي آمن ومستمر طوال العام للعودة المستقرة لبيئة العمل والدراسة.'
                         : 'Maintains long-term stability under severe freezing temperatures.'}
@@ -1086,22 +1086,22 @@ export default function BreastfeedingSection() {
                 </div>
 
                 {/* Warning / Thawing rules */}
-                <div className="bg-white rounded-2xl p-4 sm:p-5 border border-teal-100 flex gap-3 items-start text-xs text-slate-700 leading-relaxed">
-                  <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center shrink-0 text-teal-600 mt-0.5">
+                <div className="bg-white dark:bg-[#162222] rounded-2xl p-4 sm:p-5 border border-teal-100 dark:border-teal-900 flex gap-3 items-start text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                  <div className="w-8 h-8 rounded-full bg-teal-50 dark:bg-teal-950/50 flex items-center justify-center shrink-0 text-teal-600 dark:text-teal-300 mt-0.5">
                     <Info className="w-4 h-4" />
                   </div>
-                  <div className="space-y-1.5 text-right sm:text-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-                    <h5 className="font-display font-black text-slate-800 text-xs sm:text-sm">
+                  <div className="space-y-1.5 text-end sm:text-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                    <h5 className="font-display font-black text-slate-800 dark:text-slate-100 text-xs sm:text-sm">
                       {language === 'ar' ? 'البروتوكول الآمن لإذابة وتسخين الحليب المشفوط:' : 'Certified Thawing and Warming Guidelines:'}
                     </h5>
-                    <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-600 pl-1.5" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                    <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-600 dark:text-slate-300 ps-1.5" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                       <li>
                         {language === 'ar' 
                           ? 'إذابة الثلج بالتجريف غير المباشر: عِبر نقله للثلاجة المعتادة طوال الليل، أو تفريغ الوعاء في ماء دافئ لطيف حتى يصبح مناسباً.'
                           : 'Gentle Thawing: Transfer containers to the normal refrigerator compartments overnight, or place under running lukewarm tap water.'}
                       </li>
                       <li>
-                        <strong className="text-rose-700">{language === 'ar' ? '🚫 يمنع منعاً باتاً:' : '🚫 Strictly Forbidden:'} </strong>
+                        <strong className="text-rose-700 dark:text-rose-200">{language === 'ar' ? '🚫 يمنع منعاً باتاً:' : '🚫 Strictly Forbidden:'} </strong>
                         {language === 'ar' 
                           ? 'استعمال الميكروويف أو غلي حليب الأم أبداً؛ تلافياً لتفتيت الخلايا والأجسام المناعية الحية وفقدان القيمة الغذائية.'
                           : 'Never boil expressed human milk or use microwaves, as harsh high temperatures immediately consume clinical live antibodies and cause hotspots.'}
@@ -1131,10 +1131,10 @@ export default function BreastfeedingSection() {
               
               {/* Myth Intro */}
               <div className="text-center max-w-xl mx-auto space-y-2">
-                <h3 className="font-display font-black text-lg sm:text-xl text-slate-800">
+                <h3 className="font-display font-black text-lg sm:text-xl text-slate-800 dark:text-slate-100">
                   {language === 'ar' ? 'تفنيد المعتقدات والأخطاء الشائعة بالرضاعة' : 'Debunking Common Lactation Misconceptions'}
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   {language === 'ar' 
                     ? 'بسبب تناقل شائعات ومفاهيم خاطئة قد تفشل الرضاعة الطبيعية مبكراً. ندحض هنا تلك المعتقدات ونقدم الرد العلمي السليم المستند للأدلة الإرشادية المعتمدة لسلامة طفلك.'
                     : 'A lot of nursing attempts fail prematurely due to outdated, unscientific myths. Learn the medical facts sourced from BFHI and certified national materials.'}
@@ -1151,8 +1151,8 @@ export default function BreastfeedingSection() {
                       onClick={() => toggleMyth(idx)}
                       className={`relative border rounded-3xl p-6 transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[220px] ${
                         isFlipped 
-                          ? 'bg-emerald-500/5 border-emerald-300 shadow-sm' 
-                          : 'bg-rose-500/5 border-rose-200 hover:border-rose-300 hover:shadow-xs'
+                          ? 'bg-emerald-500/5 dark:bg-emerald-950/40 border-emerald-300 shadow-sm' 
+                          : 'bg-rose-500/5 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/60 hover:border-rose-300 hover:shadow-xs'
                       }`}
                     >
                       <div className="space-y-4">
@@ -1160,14 +1160,14 @@ export default function BreastfeedingSection() {
                         {/* Status Label Badges */}
                         <div className="flex items-center justify-between">
                           <span className={`text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider ${
-                            isFlipped ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                            isFlipped ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300' : 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200'
                           }`}>
                             {isFlipped 
                               ? (language === 'ar' ? '✔ الحقيقة العلمية الطبية' : '✔ Scientific Fact') 
                               : (language === 'ar' ? '❌ معتقد خاطئ شائع' : '❌ Outdated Myth')
                             }
                           </span>
-                          <span className="text-[10px] font-bold text-slate-400">
+                          <span className="text-[10px] font-bold text-slate-400 dark:text-slate-400">
                             {language === 'ar' ? 'اضغطي للتغيير' : 'Tap to reveal'}
                           </span>
                         </div>
@@ -1183,11 +1183,11 @@ export default function BreastfeedingSection() {
                             className="space-y-2"
                           >
                             {!isFlipped ? (
-                              <h4 className="font-display font-medium text-xs sm:text-sm text-slate-800 leading-relaxed">
+                              <h4 className="font-display font-medium text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
                                 {language === 'ar' ? item.mythAr : item.mythEn}
                               </h4>
                             ) : (
-                              <p className="text-xs text-slate-700 leading-relaxed">
+                              <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
                                 {language === 'ar' ? item.factAr : item.factEn}
                               </p>
                             )}
@@ -1196,12 +1196,12 @@ export default function BreastfeedingSection() {
                       </div>
 
                       {/* Source/Credit Footer */}
-                      <div className="border-t border-slate-100/80 pt-3 mt-4 flex items-center justify-between text-[10px] text-slate-400">
+                      <div className="border-t border-slate-100/80 pt-3 mt-4 flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-400">
                         <span>
                           <strong>{language === 'ar' ? 'المصدر: ' : 'Source: '}</strong>
                           {language === 'ar' ? item.source : 'National Clinical Guidelines'}
                         </span>
-                        <span className="underline decoration-teal-400 font-bold text-teal-600">
+                        <span className="underline decoration-teal-400 font-bold text-teal-600 dark:text-teal-300">
                           {isFlipped 
                             ? (language === 'ar' ? 'عرض الاعتقاد' : 'Show Myth') 
                             : (language === 'ar' ? 'عرض الرد الطبي' : 'Show Fact')
@@ -1215,14 +1215,14 @@ export default function BreastfeedingSection() {
               </div>
 
               {/* Ministry Logo Banner Accent / Warning */}
-              <div className="border border-amber-200 bg-amber-500/5 rounded-3xl p-6 sm:p-8 space-y-3 max-w-3xl mx-auto text-center">
-                <div className="w-10 h-10 rounded-full bg-amber-100/80 text-amber-700 flex items-center justify-center mx-auto">
+              <div className="border border-amber-200 dark:border-amber-900/60 bg-amber-500/5 dark:bg-amber-950/40 rounded-3xl p-6 sm:p-8 space-y-3 max-w-3xl mx-auto text-center">
+                <div className="w-10 h-10 rounded-full bg-amber-100/80 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center justify-center mx-auto">
                   <XSquare className="w-5 h-5" />
                 </div>
-                <h4 className="font-display font-black text-sm sm:text-base text-slate-800">
+                <h4 className="font-display font-black text-sm sm:text-base text-slate-800 dark:text-slate-100">
                   {language === 'ar' ? 'تحذير هام لسلامة الرضيع: خطر الحليب الحيواني البقري' : 'Critical Warning: Animal Cow Milk Hazards'}
                 </h4>
-                <p className="text-xs text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
                   {language === 'ar' 
                     ? 'تنبّه دائرة التغذية وصحة الطفل الأمهات بشدة وتمنعهن بالكامل من تقديم حليب الأبقار أو الماعز للطفل الذي لم يتجاوز عمر السنة طعاماً بديلاً أو مكملاً؛ وذلك لصعوبة هضمه وحمله الزائد من بروتين الكازين (٨٠٪) المسبب للمغص، وافتقاره الكلي للحديد والفيتامينات، واحتماله العالي لإصابة الكلى والنزيف المعوي الصامت.'
                     : 'The Ministry strongly prohibits the administration of plain animal or raw cows/goats milk for infants below 12 months. Early animal nutrition inflicts severe renal loads due to oversized protein densities (Casein up to 80%), causing intestinal bleeding, metabolic loads, and extreme iron deprivation.'}
@@ -1247,21 +1247,21 @@ export default function BreastfeedingSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 15 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]"
+              className="bg-white dark:bg-[#162222] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh]"
             >
               {/* Header */}
-              <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+              <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-[#0f1717]">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[11px] font-black text-teal-700 bg-teal-100/80 px-2.5 py-1 rounded-full">
+                  <span className="text-[11px] font-black text-teal-700 dark:text-teal-300 bg-teal-100/80 dark:bg-teal-950/70 px-2.5 py-1 rounded-full">
                     {language === 'ar' ? 'دليل الرضاعة المعتمد' : 'Certified Clinical Guide'}
                   </span>
-                  <h3 className="font-display font-black text-base sm:text-lg text-slate-800">
+                  <h3 className="font-display font-black text-base sm:text-lg text-slate-800 dark:text-slate-100">
                     {language === 'ar' ? zoomedPosition.titleAr : zoomedPosition.titleEn}
                   </h3>
                 </div>
                 <button 
                   onClick={() => setZoomedPosition(null)}
-                  className="p-1.5 rounded-full hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition-colors"
+                  className="p-1.5 rounded-full hover:bg-slate-200 text-slate-500 dark:text-slate-400 hover:text-slate-800 transition-colors"
                   aria-label="Close"
                 >
                   <X className="w-5 h-5" />
@@ -1269,8 +1269,8 @@ export default function BreastfeedingSection() {
               </div>
 
               {/* High-Definition Illustration View */}
-              <div className="p-6 bg-gradient-to-b from-rose-50/40 via-white to-slate-50/40 flex items-center justify-center border-b border-slate-100">
-                <div className="w-64 max-w-full sm:w-80 aspect-[3/4] bg-white rounded-3xl p-3 shadow-xs border border-rose-100/70 flex items-center justify-center">
+              <div className="p-6 bg-gradient-to-b from-rose-50/40 via-white to-slate-50/40 flex items-center justify-center border-b border-slate-100 dark:border-slate-800">
+                <div className="w-64 max-w-full sm:w-80 aspect-[3/4] bg-white dark:bg-[#162222] rounded-3xl p-3 shadow-xs border border-rose-100/70 dark:border-rose-900/60 flex items-center justify-center">
                   <img 
                     src={zoomedPosition.image}
                     alt={language === 'ar' ? zoomedPosition.titleAr : zoomedPosition.titleEn}
@@ -1282,18 +1282,18 @@ export default function BreastfeedingSection() {
 
               {/* Details & Medical Steps */}
               <div className="p-6 space-y-4 overflow-y-auto">
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-light">
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-light">
                   {language === 'ar' ? zoomedPosition.descAr : zoomedPosition.descEn}
                 </p>
 
-                <div className="bg-teal-50/60 rounded-2xl p-4 border border-teal-100/80 space-y-2">
-                  <span className="text-xs font-extrabold text-teal-900 block uppercase tracking-wider">
+                <div className="bg-teal-50/60 dark:bg-teal-950/50 rounded-2xl p-4 border border-teal-100/80 dark:border-teal-900 space-y-2">
+                  <span className="text-xs font-extrabold text-teal-900 dark:text-teal-300 block uppercase tracking-wider">
                     {language === 'ar' ? 'إجراءات التطبيق الطبي والعملي:' : 'Application Steps:'}
                   </span>
-                  <ul className="text-xs space-y-2 text-slate-700" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                  <ul className="text-xs space-y-2 text-slate-700 dark:text-slate-200" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                     {(language === 'ar' ? zoomedPosition.pointsAr : zoomedPosition.pointsEn).map((pt: string, pIdx: number) => (
                       <li key={pIdx} className="flex gap-2 items-start">
-                        <CornerDownLeft className={`w-3.5 h-3.5 text-teal-600 flex-shrink-0 mt-0.5 ${language === 'en' && 'rotate-180'}`} />
+                        <CornerDownLeft className={`w-3.5 h-3.5 text-teal-600 dark:text-teal-300 flex-shrink-0 mt-0.5 ${language === 'en' && 'rotate-180'}`} />
                         <span className="leading-relaxed">{pt}</span>
                       </li>
                     ))}

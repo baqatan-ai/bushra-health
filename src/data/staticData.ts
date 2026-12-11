@@ -17,56 +17,71 @@ export const HEALTH_CENTERS: HealthCenter[] = [
   {
     id: 'center-1',
     name: 'مركز الخوير الصحي - الفحص والتحصين قبل الزواج',
+    nameEn: 'Al Khuwair Health Center - Premarital Screening',
     city: 'Muscat',
     address: 'مسقط - الخوير، شارع المجمع',
+    addressEn: 'Muscat - Al Khuwair, Complex Street',
     phone: '24484111',
     workingHours: 'من الأحد إلى الخميس: ٧:٣٠ ص - ٢:٣٠ م',
+    workingHoursEn: 'Sunday to Thursday: 7:30 AM - 2:30 PM',
     isCertified: true
   },
   {
     id: 'center-2',
     name: 'مجمع صلالة الصحي - الفحص الوراثي والمخبري',
+    nameEn: 'Salalah Health Complex - Genetic & Lab Screening',
     city: 'Salalah',
     address: 'ظفار - صلالة، شارع الرباط',
+    addressEn: 'Dhofar - Salalah, Al Ribat Street',
     phone: '23211111',
     workingHours: 'من الأحد إلى الخميس: ٧:٣٠ ص - ٢:٣٠ م',
+    workingHoursEn: 'Sunday to Thursday: 7:30 AM - 2:30 PM',
     isCertified: true
   },
   {
     id: 'center-3',
     name: 'مجمع صحار الصحي الممتد - عيادات الفحص الآمن',
+    nameEn: 'Sohar Extended Health Complex - Premarital Clinics',
     city: 'Sohar',
     address: 'شمال الباطنة - صحار، قرب المستشفى المرجعي',
+    addressEn: 'North Al Batinah - Sohar, near Referral Hospital',
     phone: '26841222',
     workingHours: 'من الأحد إلى الخميس: ٧:٣٠ ص - ٢:٣٠ م',
+    workingHoursEn: 'Sunday to Thursday: 7:30 AM - 2:30 PM',
     isCertified: true
   },
   {
     id: 'center-4',
     name: 'مجمع نزوى الصحي - الفحص الوراثي والمخبري',
+    nameEn: 'Nizwa Health Complex - Genetic & Lab Screening',
     city: 'Nizwa',
     address: 'الداخلية - نزوى، شارع الحصن',
+    addressEn: 'Al Dakhiliyah - Nizwa, Al Hisn Street',
     phone: '25411111',
     workingHours: 'من الأحد إلى الخميس: ٧:٣٠ ص - ٢:٣٠ م',
+    workingHoursEn: 'Sunday to Thursday: 7:30 AM - 2:30 PM',
     isCertified: true
   },
   {
     id: 'center-5',
     name: 'مجمع صور الصحي - عيادة الفحوصات الجينية والمعدية',
+    nameEn: 'Sur Health Complex - Genetic & Infectious Screening',
     city: 'Sur',
     address: 'جنوب الشرقية - صور، حي العيجة',
+    addressEn: 'South Al Sharqiyah - Sur, Al Ayjah',
     phone: '25541111',
     workingHours: 'من الأحد إلى الخميس: ٧:٣٠ ص - ٢:٣٠ م',
+    workingHoursEn: 'Sunday to Thursday: 7:30 AM - 2:30 PM',
     isCertified: true
   }
 ];
 
 export const INITIAL_PREMARITAL_CHECKLIST: PremaritalChecklist[] = [
-  { id: 'chk-1', taskAr: 'البطاقة الشخصية سارية المفعول للطرفين (أصل وصورة)', requiredFor: 'both', isDone: false },
-  { id: 'chk-2', taskAr: 'حجز موعد مسبق عبر البوابة الصحية الموحدة أو تطبيق شِفاء (Shifa)', requiredFor: 'both', isDone: false },
-  { id: 'chk-3', taskAr: 'صورة شخصية حديثة مقاس 4x6 سم', requiredFor: 'husband', isDone: false },
-  { id: 'chk-4', taskAr: 'تقرير طبي من مستشفى سلطاني مرجعي في حال وجود أمراض وراثية معروفة بالعائلة', requiredFor: 'both', isDone: false },
-  { id: 'chk-5', taskAr: 'وثيقة الإقامة لغير العمانيين مع دفع الرسوم المقررة (الفحص مجاني ومباشر للمواطنين)', requiredFor: 'both', isDone: false },
+  { id: 'chk-1', taskAr: 'البطاقة الشخصية سارية المفعول للطرفين (أصل وصورة)', taskEn: 'Valid National ID for both partners (original & copy)', requiredFor: 'both', isDone: false },
+  { id: 'chk-2', taskAr: 'حجز موعد مسبق عبر البوابة الصحية الموحدة أو تطبيق شِفاء (Shifa)', taskEn: 'Pre-book appointment via Oman MoH portal or Shifa app', requiredFor: 'both', isDone: false },
+  { id: 'chk-3', taskAr: 'صورة شخصية حديثة مقاس 4x6 سم', taskEn: 'Recent 4x6 cm personal photograph', requiredFor: 'husband', isDone: false },
+  { id: 'chk-4', taskAr: 'تقرير طبي من مستشفى سلطاني مرجعي في حال وجود أمراض وراثية معروفة بالعائلة', taskEn: 'Medical report if hereditary blood disorders exist in the family', requiredFor: 'both', isDone: false },
+  { id: 'chk-5', taskAr: 'وثيقة الإقامة لغير العمانيين مع دفع الرسوم المقررة (الفحص مجاني ومباشر للمواطنين)', taskEn: 'Residence card for non-Omanis (free of charge for Omani citizens)', requiredFor: 'both', isDone: false },
 ];
 
 export const PREGNANCY_WEEKS: PregnancyWeekData[] = [
@@ -253,24 +268,24 @@ export const PREGNANCY_SYMPTOMS = [
 
 export const INITIAL_HOSPITAL_BAG: HospitalBagItem[] = [
   // Mother's items
-  { id: 'bag-m1', itemAr: 'أوراق التسجيل الطبي بالمستشفى وهوية الأم الوطنية ومذكرة الفحوصات', category: 'mother', isPacked: false },
-  { id: 'bag-m2', itemAr: 'قمصان ولادة قطنية مريحة وواسعة ذات فتحة أمامية لتسهيل الرضاعة الطبيعية (عدد ٣)', category: 'mother', isPacked: false },
-  { id: 'bag-m3', itemAr: 'صدرية مخصصة للرضاعة بدون حدائد داعمة (عدد ٢)', category: 'mother', isPacked: false },
-  { id: 'bag-m4', itemAr: 'فوط صحية مخصصة لفترة النفاس ذات امتصاص فائق وسراويل داخلية يمكن التخلص منها', category: 'mother', isPacked: false },
-  { id: 'bag-m5', itemAr: 'جوارب دافئة ونعال مريحة لحرية الحركة بالممرات', category: 'mother', isPacked: false },
-  { id: 'bag-m6', itemAr: 'مرطب شفاه وكريم العناية بتشققات الثدي (لانولين نقي)', category: 'mother', isPacked: false },
+  { id: 'bag-m1', itemAr: 'أوراق التسجيل الطبي بالمستشفى وهوية الأم الوطنية ومذكرة الفحوصات', itemEn: 'Hospital registration papers, National ID, and antenatal card', category: 'mother', isPacked: false },
+  { id: 'bag-m2', itemAr: 'قمصان ولادة قطنية مريحة وواسعة ذات فتحة أمامية لتسهيل الرضاعة الطبيعية (عدد ٣)', itemEn: '3 comfortable front-opening cotton nursing gowns', category: 'mother', isPacked: false },
+  { id: 'bag-m3', itemAr: 'صدرية مخصصة للرضاعة بدون حدائد داعمة (عدد ٢)', itemEn: '2 wire-free nursing bras', category: 'mother', isPacked: false },
+  { id: 'bag-m4', itemAr: 'فوط صحية مخصصة لفترة النفاس ذات امتصاص فائق وسراويل داخلية يمكن التخلص منها', itemEn: 'Postpartum maternity pads and disposable underwear', category: 'mother', isPacked: false },
+  { id: 'bag-m5', itemAr: 'جوارب دافئة ونعال مريحة لحرية الحركة بالممرات', itemEn: 'Warm socks and comfortable non-slip slippers', category: 'mother', isPacked: false },
+  { id: 'bag-m6', itemAr: 'مرطب شفاه وكريم العناية بتشققات الثدي (لانولين نقي)', itemEn: 'Lip balm and pure lanolin nipple cream', category: 'mother', isPacked: false },
 
   // Baby's items
-  { id: 'bag-b1', itemAr: 'ملابس قطنية داخلية كاملة كافية (بربتوزات) (عدد ٤-٥)', category: 'baby', isPacked: false },
-  { id: 'bag-b2', itemAr: 'أطقم خارجية (ملابس استقبال) وقبعات قطنية دافئة لحماية الرأس والأذنين', category: 'baby', isPacked: false },
-  { id: 'bag-b3', itemAr: 'بطانيات قطنية ناعمة وخفيفة للف الطفل (قماط) عدد ٢', category: 'baby', isPacked: false },
-  { id: 'bag-b4', itemAr: 'قنينة صغيرة من حفاضات حديثي الولادة ومناديل مبللة مائية خالية من العطور والكحول', category: 'baby', isPacked: false },
-  { id: 'bag-b5', itemAr: 'مقعد السيارة الخاص بحديثي الولادة (يُثبت في السيارة مسبقاً قبل مغادرة المشفى)', category: 'baby', isPacked: false },
+  { id: 'bag-b1', itemAr: 'ملابس قطنية داخلية كاملة كافية (بربتوزات) (عدد ٤-٥)', itemEn: '4–5 soft cotton newborn bodysuits', category: 'baby', isPacked: false },
+  { id: 'bag-b2', itemAr: 'أطقم خارجية (ملابس استقبال) وقبعات قطنية دافئة لحماية الرأس والأذنين', itemEn: 'Going-home outfits and soft cotton newborn hats', category: 'baby', isPacked: false },
+  { id: 'bag-b3', itemAr: 'بطانيات قطنية ناعمة وخفيفة للف الطفل (قماط) عدد ٢', itemEn: '2 breathable cotton swaddle blankets', category: 'baby', isPacked: false },
+  { id: 'bag-b4', itemAr: 'قنينة صغيرة من حفاضات حديثي الولادة ومناديل مبللة مائية خالية من العطور والكحول', itemEn: 'Newborn diapers and fragrance-free water wipes', category: 'baby', isPacked: false },
+  { id: 'bag-b5', itemAr: 'مقعد السيارة الخاص بحديثي الولادة (يُثبت في السيارة مسبقاً قبل مغادرة المشفى)', itemEn: 'Rear-facing newborn car seat pre-installed in car', category: 'baby', isPacked: false },
 
   // Partner/Companion items
-  { id: 'bag-p1', itemAr: 'ملابس مريحة إضافية وسماعات للهاتف وشاحن متنقل', category: 'partner', isPacked: false },
-  { id: 'bag-p2', itemAr: 'مستلزمات العناية الشخصية الأساسية (معجون أسنان وفرشاة وعطر خفيف)', category: 'partner', isPacked: false },
-  { id: 'bag-p3', itemAr: 'بعض الوجبات الخفيفة والعملة النقدية والمشروبات المفضلة لمدى الانتظار', category: 'partner', isPacked: false },
+  { id: 'bag-p1', itemAr: 'ملابس مريحة إضافية وسماعات للهاتف وشاحن متنقل', itemEn: 'Spare comfortable clothes, earphones, and power bank', category: 'partner', isPacked: false },
+  { id: 'bag-p2', itemAr: 'مستلزمات العناية الشخصية الأساسية (معجون أسنان وفرشاة وعطر خفيف)', itemEn: 'Basic toiletries (toothbrush, toothpaste)', category: 'partner', isPacked: false },
+  { id: 'bag-p3', itemAr: 'بعض الوجبات الخفيفة والعملة النقدية والمشروبات المفضلة لمدى الانتظار', itemEn: 'Healthy snacks and water for companion', category: 'partner', isPacked: false },
 ];
 
 export const EXERCISE_GUIDELINES = [

@@ -121,3 +121,61 @@ export interface GrowthGuidanceRule {
   }>;
   status: ApprovalStatus;
 }
+
+export interface SupportContactItem {
+  id: string;
+  phone: string;
+  urgent: boolean;
+  title: BilingualText;
+  description: BilingualText;
+  actionLabel: BilingualText;
+  status: ApprovalStatus;
+}
+
+export type AskFlowEndpoint =
+  | {
+      kind: 'advice';
+      title: BilingualText;
+      body: BilingualText;
+      route?: string;
+      routeLabel?: BilingualText;
+    }
+  | {
+      kind: 'tool_link';
+      title: BilingualText;
+      body: BilingualText;
+      route: string;
+      routeLabel: BilingualText;
+    }
+  | {
+      kind: 'emergency';
+      title: BilingualText;
+      body: BilingualText;
+      phone: string;
+      actionLabel: BilingualText;
+    };
+
+export interface AskFlowOption {
+  id: string;
+  label: BilingualText;
+  nextNodeId?: string;
+  endpoint?: AskFlowEndpoint;
+}
+
+export interface AskFlowNode {
+  id: string;
+  question: BilingualText;
+  options: AskFlowOption[];
+}
+
+export interface AskFlowItem {
+  id: string;
+  stageTag: 'all' | 'cycle' | 'pregnancy' | 'child';
+  title: BilingualText;
+  subtitle: BilingualText;
+  startNodeId: string;
+  nodes: AskFlowNode[];
+  status: ApprovalStatus;
+  notes?: string;
+}
+

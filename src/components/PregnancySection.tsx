@@ -702,14 +702,14 @@ export default function PregnancySection() {
     <div className="space-y-10 py-6" id="pregnancy-section-container" dir={isRtl ? 'rtl' : 'ltr'}>
       
       {/* Header Description */}
-      <section className={`${isRtl ? 'text-right' : 'text-left'} space-y-2`}>
-        <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 flex items-center gap-2">
-          <span className="p-2 bg-pink-50 text-pink-600 rounded-xl">
+      <section className={`${isRtl ? 'text-end' : 'text-start'} space-y-2`}>
+        <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 dark:text-slate-100 flex items-center gap-2">
+          <span className="p-2 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 rounded-xl">
             <Clock className="w-6 h-6" />
           </span>
           {language === 'en' ? 'Pregnancy Companion: Week-by-Week Tracker' : 'رحلة الحمل والولادة أسبوعاً بأسبوع'}
         </h2>
-        <p className="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
+        <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
           {language === 'en'
             ? 'Access highly detailed medical tracking for the magical 280 days of gestational growth. Learn how your baby evolves and prepares for labor, ensuring your body remains healthy and strong.'
             : 'نرافقكِ يوماً بيوم في رحلة الـ ٢٨٠ يوماً السحرية. تعرفي على تطورات معافاة جنينكِ الدقيقة بالتفصيل، وتجهزي عاطفياً وجسدياً لمرحلة المخاض وتلقي التربية الأولى بوعي تام وصحة مستقرة.'}
@@ -717,65 +717,65 @@ export default function PregnancySection() {
       </section>
 
       {/* EARLY PREGNANCY REGISTRATION BANNER / SECTION */}
-      <section className="bg-linear-to-r from-emerald-50 via-teal-50/20 to-pink-50/20 border border-emerald-100 rounded-3xl p-5 sm:p-7 shadow-xs">
-        <div className={`flex flex-col md:flex-row gap-5 items-start ${isRtl ? 'text-right' : 'text-left'}`}>
-          <div className="p-3 bg-emerald-500 text-white rounded-2xl flex-none">
+      <section className="bg-linear-to-r from-emerald-50 dark:from-teal-950/40 dark:via-[#162222] dark:to-[#0f1717] via-teal-50/20 to-amber-50/20 border border-emerald-100 dark:border-emerald-900/60 rounded-3xl p-5 sm:p-7 shadow-xs">
+        <div className={`flex flex-col md:flex-row gap-5 items-start ${isRtl ? 'text-end' : 'text-start'}`}>
+          <div className="p-3 bg-emerald-500 dark:bg-emerald-950/40 text-white rounded-2xl flex-none">
             <CheckCircle2 className="w-6 h-6 animate-pulse" />
           </div>
           <div className="space-y-3 flex-1">
-            <h3 className="font-display font-bold text-lg text-slate-800">
+            <h3 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100">
               {language === 'en' 
                 ? 'Importance of Early Pregnancy Registration' 
                 : 'أهمية التسجيل المبكر للحمل'}
             </h3>
-            <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
               {language === 'en'
                 ? 'Healthcare guidelines in the Sultanate strongly advise pregnant mothers to register their pregnancy at their local healthcare center or maternal clinic during the first trimester (ideally before the 10th or 12th week). Early registration acts as a protective shield for both mother and child.'
                 : 'تؤكد التوجيهات الطبية الوطنية المعتمدة بسلطنة عمان على الأمهات بضرورة المبادرة بالتسجيل المبكر للحمل في مجمعات ومراكز الرعاية الصحية الأولية خلال الثلث الأول من الحمل (قبل الأسبوع العاشر أو الثاني عشر)، حيث يمثل التسجيل المبكر صمام الأمان الصحي للأم والوليد.'}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-              <div className="bg-white/80 backdrop-blur-xs p-3.5 rounded-2xl border border-slate-100 space-y-1">
-                <span className="text-xs font-bold text-emerald-600 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 font-bold">•</span>
+              <div className="bg-white/80 dark:bg-[#162222]/90 backdrop-blur-xs p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-1">
+                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-300 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-950/40 font-bold">•</span>
                   {language === 'en' ? 'Early Risk Management' : 'تقييم وإدارة المخاطر مبكراً'}
                 </span>
-                <span className="text-[11px] sm:text-xs text-slate-500 block leading-relaxed">
+                <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-relaxed">
                   {language === 'en'
                     ? 'Detects and controls pre-existing medical risks such as high blood pressure, anemia, and diabetes at the very onset.'
                     : 'يضمن الكشف المسبق والتقييم للأمراض والاضطرابات المرافقة وتحديد فصيلة الدم وعامل الريسوس لمكافحة أي تعقيدات صحية مسبقاً.'}
                 </span>
               </div>
 
-              <div className="bg-white/80 backdrop-blur-xs p-3.5 rounded-2xl border border-slate-100 space-y-1">
-                <span className="text-xs font-bold text-emerald-600 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <div className="bg-white/80 dark:bg-[#162222]/90 backdrop-blur-xs p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-1">
+                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-300 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-950/40"></span>
                   {language === 'en' ? 'Critical Early Supplementation' : 'صرف المكملات الغذائية الهامة في وقتها'}
                 </span>
-                <span className="text-[11px] sm:text-xs text-slate-500 block leading-relaxed">
+                <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-relaxed">
                   {language === 'en'
                     ? 'Immediate prescription of Folic Acid prior to the 12th week prevents neural tube and congenital birth defects.'
                     : 'صرف حمض الفوليك بالجرعة الطبية الدقيقة خلال الـ 12 أسبوعاً الأولى يساهم جذرياً في حماية جهاز جنينك العصبي من العيوب التشوهية.'}
                 </span>
               </div>
 
-              <div className="bg-white/80 backdrop-blur-xs p-3.5 rounded-2xl border border-slate-100 space-y-1">
-                <span className="text-xs font-bold text-emerald-600 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <div className="bg-white/80 dark:bg-[#162222]/90 backdrop-blur-xs p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-1">
+                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-300 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-950/40"></span>
                   {language === 'en' ? 'Accurate Gestational Calendar' : 'تحديد دقيق لعمر الحمل والولادة'}
                 </span>
-                <span className="text-[11px] sm:text-xs text-slate-500 block leading-relaxed">
+                <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-relaxed">
                   {language === 'en'
                     ? 'Early ultrasound screens allow doctors to pin down gestational age and delivery dates with exceptional precision.'
                     : 'إجراء الفحص الإشعاعي (السونار) المبكر يمكنك من تحديد دقيق لتاريخ الولادة المقدر وعمر الجنين الحركي بمصداقية عالية جداً.'}
                 </span>
               </div>
 
-              <div className="bg-white/80 backdrop-blur-xs p-3.5 rounded-2xl border border-slate-100 space-y-1">
-                <span className="text-xs font-bold text-emerald-600 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <div className="bg-white/80 dark:bg-[#162222]/90 backdrop-blur-xs p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-1">
+                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-300 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-950/40"></span>
                   {language === 'en' ? 'Issuing the Green Maternal Record' : 'استخراج سجل المتابعة الأخضر'}
                 </span>
-                <span className="text-[11px] sm:text-xs text-slate-500 block leading-relaxed">
+                <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 block leading-relaxed">
                   {language === 'en'
                     ? 'Your records go straight into Shifa platform, securing your official Maternal Green Book for continuous monitoring.'
                     : 'الدمج المباشر لملفك الصحي في النظام الوطني المعتمد (الكتاب الأخضر الموحد) لتسهيل مراجعاتك الطبية بجميع المستشفيات الحكومية بالسلطنة.'}
@@ -788,7 +788,7 @@ export default function PregnancySection() {
                 href="https://shifa.moh.gov.om" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 hover:text-emerald-700 bg-emerald-100/60 hover:bg-emerald-100 px-4 py-2 rounded-xl transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-300 hover:text-emerald-700 bg-emerald-100/60 dark:bg-emerald-950/60 hover:bg-emerald-100 px-4 py-2 rounded-xl transition-all cursor-pointer"
               >
                 {language === 'en' ? 'Access Unified Shifa Portal' : 'الانتقال إلى منصة شفاء الموحدة العمانية'}
                 <span className="text-xs">↗</span>
@@ -799,10 +799,10 @@ export default function PregnancySection() {
       </section>
 
       {/* OMANI MINISTRY OF HEALTH - MATERNAL HEALTH EDUCATION PORTAL (COGNITIVE COMPLIANCE INITIATIVE "كلنا معزز للصحة") */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs space-y-6" id="moh-maternal-education-portal">
-        <div className={`flex flex-col md:flex-row gap-5 justify-between items-start md:items-center border-b border-slate-100 pb-5 ${isRtl ? 'text-right' : 'text-left'}`}>
+      <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-xs space-y-6" id="moh-maternal-education-portal">
+        <div className={`flex flex-col md:flex-row gap-5 justify-between items-start md:items-center border-b border-slate-100 dark:border-slate-800 pb-5 ${isRtl ? 'text-end' : 'text-start'}`}>
           <div className="space-y-1">
-            <h3 className="font-display font-extrabold text-lg sm:text-xl text-slate-800">
+            <h3 className="font-display font-extrabold text-lg sm:text-xl text-slate-800 dark:text-slate-100">
               {language === 'en' 
                 ? 'Maternal & Fetal Care During Pregnancy' 
                 : 'الامومة ورعاية الجنين خلال شهور الحمل'}
@@ -811,14 +811,14 @@ export default function PregnancySection() {
         </div>
 
         {/* Primary Education Tabs */}
-        <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 bg-slate-50 p-1 rounded-2xl border border-slate-100 select-none">
+        <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 bg-slate-50 dark:bg-[#0f1717] p-1 rounded-2xl border border-slate-100 dark:border-slate-800 select-none">
           <button
             onClick={() => {
               setActiveEduTab('booklets');
               setActiveBookletFaq(null);
             }}
             className={`py-3 text-center text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
-              activeEduTab === 'booklets' ? 'bg-pink-500 text-white shadow-xs' : 'text-slate-600 hover:text-slate-800 hover:bg-slate-100/60'
+              activeEduTab === 'booklets' ? 'bg-amber-700 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 hover:bg-slate-100/60'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -827,7 +827,7 @@ export default function PregnancySection() {
           <button
             onClick={() => setActiveEduTab('mental-health')}
             className={`py-3 text-center text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
-              activeEduTab === 'mental-health' ? 'bg-pink-500 text-white shadow-xs' : 'text-slate-600 hover:text-slate-800 hover:bg-slate-100/60'
+              activeEduTab === 'mental-health' ? 'bg-amber-700 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 hover:bg-slate-100/60'
             }`}
           >
             <Brain className="w-4 h-4" />
@@ -836,7 +836,7 @@ export default function PregnancySection() {
           <button
             onClick={() => setActiveEduTab('changes')}
             className={`py-3 text-center text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
-              activeEduTab === 'changes' ? 'bg-pink-500 text-white shadow-xs' : 'text-slate-600 hover:text-slate-800 hover:bg-slate-100/60'
+              activeEduTab === 'changes' ? 'bg-amber-700 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 hover:bg-slate-100/60'
             }`}
           >
             <Activity className="w-4 h-4" />
@@ -845,7 +845,7 @@ export default function PregnancySection() {
           <button
             onClick={() => setActiveEduTab('guide')}
             className={`py-3 text-center text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
-              activeEduTab === 'guide' ? 'bg-pink-500 text-white shadow-xs' : 'text-slate-600 hover:text-slate-800 hover:bg-slate-100/60'
+              activeEduTab === 'guide' ? 'bg-amber-700 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 hover:bg-slate-100/60'
             }`}
           >
             <CheckCircle2 className="w-4 h-4" />
@@ -854,7 +854,7 @@ export default function PregnancySection() {
           <button
             onClick={() => setActiveEduTab('labor')}
             className={`py-3 text-center text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
-              activeEduTab === 'labor' ? 'bg-pink-500 text-white shadow-xs' : 'text-slate-600 hover:text-slate-800 hover:bg-slate-100/60'
+              activeEduTab === 'labor' ? 'bg-amber-700 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 hover:bg-slate-100/60'
             }`}
           >
             <Clock className="w-4 h-4" />
@@ -879,8 +879,8 @@ export default function PregnancySection() {
                   id: 'mid' as const,
                   titleAr: 'الشهور الوسطى من الحمل',
                   titleEn: 'Middle Pregnancy Months',
-                  activeStyle: 'bg-sky-500 text-white border-sky-500 shadow-xs',
-                  inactiveStyle: 'bg-white hover:bg-sky-50/40 text-slate-700 hover:text-sky-800 border-slate-200 hover:border-sky-300',
+                  activeStyle: 'bg-teal-700 text-white border-teal-700 shadow-xs',
+                  inactiveStyle: 'bg-white dark:bg-[#162222] hover:bg-teal-50/40 dark:hover:bg-teal-950/50 text-slate-700 dark:text-slate-200 hover:text-teal-800 dark:hover:text-teal-200 border-slate-200 dark:border-slate-800 hover:border-teal-300',
                 },
                 {
                   id: 'late' as const,
@@ -893,8 +893,8 @@ export default function PregnancySection() {
                   id: 'postpartum' as const,
                   titleAr: 'صحتك في فترة النفاس',
                   titleEn: 'Postpartum Health Care',
-                  activeStyle: 'bg-purple-500 text-white border-purple-500 shadow-xs',
-                  inactiveStyle: 'bg-white hover:bg-purple-50/40 text-slate-700 hover:text-purple-800 border-slate-200 hover:border-purple-300',
+                  activeStyle: 'bg-amber-700 text-white border-amber-700 shadow-xs',
+                  inactiveStyle: 'bg-white dark:bg-[#162222] hover:bg-amber-50/40 dark:hover:bg-amber-950/40 text-slate-700 dark:text-slate-200 hover:text-amber-800 dark:hover:text-amber-200 border-slate-200 dark:border-slate-800 hover:border-amber-300',
                 }
               ].map((book) => {
                 const isActive = selectedBooklet === book.id;
@@ -922,8 +922,8 @@ export default function PregnancySection() {
               
               {/* Q&A Accordions (Left 7 cols) */}
               <div className="lg:col-span-7 space-y-4">
-                <h4 className="font-display font-bold text-base sm:text-lg text-slate-800 flex items-center gap-1.5">
-                  <HelpCircle className="w-5 h-5 text-pink-500" />
+                <h4 className="font-display font-bold text-base sm:text-lg text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <HelpCircle className="w-5 h-5 text-amber-700 dark:text-amber-300" />
                   {language === 'en' ? 'Pregnancy Booklet FAQs & Expert Answers' : 'الأسئلة الشائعة والأجوبة الطبية المعتمدة'}
                 </h4>
 
@@ -935,31 +935,31 @@ export default function PregnancySection() {
                       <div
                         key={idx}
                         className={`border rounded-2xl transition-all duration-200 overflow-hidden ${
-                          isOpen ? 'bg-slate-50/50 border-pink-200 shadow-2xs' : 'bg-white border-slate-100 hover:border-slate-200'
+                          isOpen ? 'bg-slate-50/50 dark:bg-[#0f1717] border-amber-200 dark:border-amber-900/60 shadow-2xs' : 'bg-white dark:bg-[#162222] border-slate-100 dark:border-slate-800 hover:border-slate-200'
                         }`}
                       >
                         <button
                           onClick={() => setActiveBookletFaq(isOpen ? null : idx)}
-                          className="w-full p-4.5 text-right font-bold text-xs sm:text-sm text-slate-800 hover:text-pink-600 transition-colors flex justify-between items-center gap-4 cursor-pointer"
+                          className="w-full p-4.5 text-end font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 hover:text-amber-800 transition-colors flex justify-between items-center gap-4 cursor-pointer"
                         >
                           <span className="flex-1 leading-snug">{language === 'en' ? faq.qEn : faq.qAr}</span>
-                          <span className={`text-xs px-2.5 py-1 rounded-md transition-all ${isOpen ? 'bg-pink-100 text-pink-700 font-bold' : 'bg-slate-100 text-slate-500'}`}>
+                          <span className={`text-xs px-2.5 py-1 rounded-md transition-all ${isOpen ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold' : 'bg-slate-100 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400'}`}>
                             {isOpen ? (language === 'en' ? 'Close' : 'إغلاق') : (language === 'en' ? 'View' : 'عرض')}
                           </span>
                         </button>
 
                         {isOpen && (
-                          <div className="p-5 pt-0 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-3 transition-opacity">
+                          <div className="p-5 pt-0 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-3 transition-opacity">
                             <p className="font-normal">{language === 'en' ? faq.aEn : faq.aAr}</p>
                             {faq.tipsAr && (
-                              <div className="bg-white p-3.5 rounded-xl border border-slate-200/50 space-y-2">
-                                <span className="text-[10px] font-extrabold text-pink-500 uppercase tracking-wider block">
+                              <div className="bg-white dark:bg-[#162222] p-3.5 rounded-xl border border-slate-200/50 space-y-2">
+                                <span className="text-[10px] font-extrabold text-amber-700 dark:text-amber-300 uppercase tracking-wider block">
                                   {language === 'en' ? 'Practical Tips:' : 'نصائح عملية وإرشادية:'}
                                 </span>
                                 <ul className="space-y-1.5 text-xs">
                                   {(language === 'en' ? faq.tipsEn : faq.tipsAr).map((tip, tIdx) => (
                                     <li key={tIdx} className="flex gap-2">
-                                      <span className="text-pink-500 font-bold">•</span>
+                                      <span className="text-amber-700 dark:text-amber-300 font-bold">•</span>
                                       <span>{tip}</span>
                                     </li>
                                   ))}
@@ -979,17 +979,17 @@ export default function PregnancySection() {
                 
                 {/* Omani Traditional Styled Golden Boarder Card */}
                 <div className="p-6 rounded-3xl bg-linear-to-b from-brand-50 via-white to-white border border-brand-200 shadow-2xs space-y-5 relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-brand-500/5 rounded-full pointer-events-none transform translate-x-8 -translate-y-8" />
+                  <div className="absolute top-0 end-0 w-24 h-24 bg-brand-500/5 rounded-full pointer-events-none transform translate-x-8 -translate-y-8" />
                   
                   <div>
-                    <h4 className="font-display font-extrabold text-sm sm:text-base text-slate-800">
+                    <h4 className="font-display font-extrabold text-sm sm:text-base text-slate-800 dark:text-slate-100">
                       {language === 'en' ? 'Recommended Guidelines for a Safe Pregnancy' : 'ارشادات موصى بها لحمل آمن'}
                     </h4>
                   </div>
 
                   <ul className="space-y-4 pt-1 select-none">
                     {getBookletGolden(selectedBooklet).map((item, idx) => (
-                      <li key={idx} className="flex gap-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal hover:translate-x-[-2px] transition-transform">
+                      <li key={idx} className="flex gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal hover:translate-x-[-2px] transition-transform">
                         <span className="w-5 h-5 rounded-full bg-brand-100 text-brand-800 text-[10px] font-bold flex items-center justify-center flex-none">
                           {idx + 1}
                         </span>
@@ -1000,12 +1000,12 @@ export default function PregnancySection() {
                 </div>
 
                 {/* Specific Warnings Block */}
-                <div className="p-5.5 rounded-3xl bg-rose-50/50 border border-rose-100 space-y-3.5">
+                <div className="p-5.5 rounded-3xl bg-rose-50/50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 space-y-3.5">
                   <div className="flex items-center gap-2">
-                    <span className="p-1 px-1.5 bg-rose-500 text-white text-[10px] font-bold rounded-lg leading-none">
+                    <span className="p-1 px-1.5 bg-rose-500 dark:bg-rose-950/40 text-white text-[10px] font-bold rounded-lg leading-none">
                       {language === 'en' ? 'Safety' : 'السلامة المباشرة'}
                     </span>
-                    <h5 className="font-bold text-xs sm:text-sm text-rose-800 flex items-center gap-1">
+                    <h5 className="font-bold text-xs sm:text-sm text-rose-800 dark:text-rose-200 flex items-center gap-1">
                       <AlertCircle className="w-4 h-4 text-rose-600" />
                       {language === 'en' ? 'Phase-Specific Warning Signs' : 'علامات خطورة ينبغي الكشف الفوري عنها بمؤسستك'}
                     </h5>
@@ -1015,7 +1015,7 @@ export default function PregnancySection() {
                       ? 'Be vigilant. If you experience these localized alarms during this phase, do not consult friends, proceed directly to your clinic:'
                       : 'كوني واعية تماماً. إذا ظهرت عليك أي من هذه الأعراض المباشرة لهذه المرحلة، فتوجهي مباشرة لعيادة رعاية الحوامل دون استشارة خارجية:'}
                   </p>
-                  <ul className="space-y-2 text-[11px] sm:text-xs text-rose-700 font-medium">
+                  <ul className="space-y-2 text-[11px] sm:text-xs text-rose-700 dark:text-rose-200 font-medium">
                     {getBookletWarnings(selectedBooklet).map((warn, wIdx) => (
                       <li key={wIdx} className="flex gap-2">
                         <span className="text-rose-500 font-bold">•</span>
@@ -1043,8 +1043,8 @@ export default function PregnancySection() {
                   onClick={() => setActiveEduTrimester(tri)}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
                     activeEduTrimester === tri
-                      ? 'bg-pink-50 text-pink-700 border-pink-200 shadow-2xs'
-                      : 'bg-white border-slate-200/60 hover:bg-slate-50 text-slate-500'
+                      ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-900/60 shadow-2xs'
+                      : 'bg-white dark:bg-[#162222] border-slate-200/60 dark:border-slate-800 hover:bg-slate-50 text-slate-500 dark:text-slate-400'
                   }`}
                 >
                   {tri === 1 && (language === 'en' ? 'First Trimester (Months 1-3)' : 'الأشهر الثلاثة الأولى (شهور ١ - ٣)')}
@@ -1067,10 +1067,10 @@ export default function PregnancySection() {
                   { titleAr: "زيادة ملحوظة بالشهية", titleEn: "Appetite Spikes", descAr: "الإحساس الشديد بالجوع والرغبة في تناول أطعمة معينة بحلول نهاية الأشهر الثلاثة الأولى للحمل.", descEn: "Increased nutrient demand leads to craving specific foods and intense hunger towards the late 12th week." },
                   { titleAr: "التعب والخمول الجسدي", titleEn: "Fatigue & Fatigue", descAr: "الشعور المستمر بالإعياء والرغبة في النوم والسكينة نظراً لجهد الجسم المضاعف في بناء المشيمة.", descEn: "Feeling continuously tired or sleepy as your body directs heavy metabolic forces to establish the placenta." }
                 ].map((item, idx) => (
-                  <div key={idx} className="p-4 bg-slate-50/50 hover:bg-slate-50 border border-slate-100 rounded-2xl space-y-1.5 transition-all">
-                    <span className="text-xs font-bold text-pink-600 block">✓ {idx+1}</span>
-                    <h5 className="font-bold text-xs sm:text-sm text-slate-800">{language === 'en' ? item.titleEn : item.titleAr}</h5>
-                    <p className="text-slate-500 text-[11px] sm:text-xs leading-relaxed font-normal">{language === 'en' ? item.descEn : item.descAr}</p>
+                  <div key={idx} className="p-4 bg-slate-50/50 dark:bg-[#0f1717] hover:bg-slate-50 border border-slate-100 dark:border-slate-800 rounded-2xl space-y-1.5 transition-all">
+                    <span className="text-xs font-bold text-amber-700 dark:text-amber-300 block">✓ {idx+1}</span>
+                    <h5 className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">{language === 'en' ? item.titleEn : item.titleAr}</h5>
+                    <p className="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs leading-relaxed font-normal">{language === 'en' ? item.descEn : item.descAr}</p>
                   </div>
                 ))}
               </div>
@@ -1090,10 +1090,10 @@ export default function PregnancySection() {
                   { titleAr: "حرقة المعدة والحموضة", titleEn: "Heartburn & Indigestion", descAr: "ارتجاع أحماض المعدة خصوصاً بعد تناول وجبات دسمة ممتلئة بالدهون، الأطعمة المقلية، أو كثيرة البهارات الحارة.", descEn: "Gastric acid reflux triggers easily, especially after high-fat, rich, heavily fried, or spicy dishes." },
                   { titleAr: "تمدد وشد عضلات الرحم", titleEn: "Uterine Muscle Stretching", descAr: "الشعور بنوبات خفيفة متباعدة من الشد والارتخاء على جانبي الرحم نتيجة تمدد أربطته الداعمة لثقل الجنين.", descEn: "Experiencing periodic mild tightening and relaxing spans as uterine support ligaments stretch." }
                 ].map((item, idx) => (
-                  <div key={idx} className="p-4 bg-slate-50/50 hover:bg-slate-50 border border-slate-100 rounded-2xl space-y-1.5 transition-all">
-                    <span className="text-xs font-bold text-pink-600 block">✓ {idx+1}</span>
-                    <h5 className="font-bold text-xs sm:text-sm text-slate-800">{language === 'en' ? item.titleEn : item.titleAr}</h5>
-                    <p className="text-slate-500 text-[11px] sm:text-xs leading-relaxed font-normal">{language === 'en' ? item.descEn : item.descAr}</p>
+                  <div key={idx} className="p-4 bg-slate-50/50 dark:bg-[#0f1717] hover:bg-slate-50 border border-slate-100 dark:border-slate-800 rounded-2xl space-y-1.5 transition-all">
+                    <span className="text-xs font-bold text-amber-700 dark:text-amber-300 block">✓ {idx+1}</span>
+                    <h5 className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">{language === 'en' ? item.titleEn : item.titleAr}</h5>
+                    <p className="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs leading-relaxed font-normal">{language === 'en' ? item.descEn : item.descAr}</p>
                   </div>
                 ))}
               </div>
@@ -1113,10 +1113,10 @@ export default function PregnancySection() {
                   { titleAr: "ازدياد شدة حموضة وحرق المعدة", titleEn: "Severe Heartburn & Acidity", descAr: "ارتفاع منسوب عصارات الهضم والحرقة الشديدة بالمعدة لضيق جوف البطن ووصول الرحم لأعلى الحدود.", descEn: "Stomach reflux worsens significantly as the uterine top space reaches high levels near the digestion area." },
                   { titleAr: "هبوط الرحم وزيادة الانقباضات", titleEn: "Dropping Uterus & Pre-contractions", descAr: "ينخفض الرحم لأسفل لتهيؤ قناة الولادة، وتزداد انقباضات الحوض الخفيفة التمهيدية وتكرار تدفقها كتدريب.", descEn: "The womb drops into the pelvis as birth pre-contractions become frequent, preparing the body for active labor." }
                 ].map((item, idx) => (
-                  <div key={idx} className="p-4 bg-slate-50/50 hover:bg-slate-50 border border-slate-100 rounded-2xl space-y-1.5 transition-all">
-                    <span className="text-xs font-bold text-pink-600 block">✓ {idx+1}</span>
-                    <h5 className="font-bold text-xs sm:text-sm text-slate-800">{language === 'en' ? item.titleEn : item.titleAr}</h5>
-                    <p className="text-slate-500 text-[11px] sm:text-xs leading-relaxed font-normal">{language === 'en' ? item.descEn : item.descAr}</p>
+                  <div key={idx} className="p-4 bg-slate-50/50 dark:bg-[#0f1717] hover:bg-slate-50 border border-slate-100 dark:border-slate-800 rounded-2xl space-y-1.5 transition-all">
+                    <span className="text-xs font-bold text-amber-700 dark:text-amber-300 block">✓ {idx+1}</span>
+                    <h5 className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">{language === 'en' ? item.titleEn : item.titleAr}</h5>
+                    <p className="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs leading-relaxed font-normal">{language === 'en' ? item.descEn : item.descAr}</p>
                   </div>
                 ))}
               </div>
@@ -1130,33 +1130,33 @@ export default function PregnancySection() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               
               {/* Nutrition & Water */}
-              <div className="p-5 sm:p-6 bg-emerald-50/30 border border-emerald-100 rounded-3xl space-y-4">
-                <span className="p-2 bg-emerald-500 text-white rounded-xl inline-block">
+              <div className="p-5 sm:p-6 bg-emerald-50/30 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/60 rounded-3xl space-y-4">
+                <span className="p-2 bg-emerald-500 dark:bg-emerald-950/40 text-white rounded-xl inline-block">
                   <Activity className="w-5 h-5" />
                 </span>
                 <div className="space-y-2">
-                  <h4 className="font-display font-bold text-sm sm:text-base text-slate-800">
+                  <h4 className="font-display font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
                     {language === 'en' ? 'Healthy Nutrition & Fluid Guidelines' : 'إرشادات التغذية السليمة وتحديات الوزن'}
                   </h4>
-                  <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                     <li className="flex gap-2">
-                      <span className="text-emerald-600 font-bold">•</span>
+                      <span className="text-emerald-600 dark:text-emerald-300 font-bold">•</span>
                       <span>{language === 'en' ? 'Normal Pregnancy weight gain targets a moderate (10 - 15) kilograms range.' : 'المعدل الطبيعي لزيادة الوزن الإجمالية للحامل ذات الوزن المعتدل تتراوح بين (١٠ - ١٥) كغم مجملاً.'}</span>
                     </li>
                     <li className="flex gap-2">
-                      <span className="text-emerald-600 font-bold">•</span>
+                      <span className="text-emerald-600 dark:text-emerald-300 font-bold">•</span>
                       <span>{language === 'en' ? 'Drink 6 to 8 cups of pure water daily to avoid system fatigue and block UTIs.' : 'تناولي الوفير من المياه بمعدل ٦ إلى ٨ أكواب من الماء يومياً لدعم رطوبة خلاياك وطرد السموم.'}</span>
                     </li>
                     <li className="flex gap-2">
-                      <span className="text-emerald-600 font-bold">•</span>
+                      <span className="text-emerald-600 dark:text-emerald-300 font-bold">•</span>
                       <span>{language === 'en' ? 'Consume small, balanced, frequent meals to minimize digestive loads.' : 'قومي بتقسيم الأغذية لوجبات متوازنة صغيرة الحجم وكرريها عدة مرات تجنباً لكسل الهضم والحرقة.'}</span>
                     </li>
                     <li className="flex gap-2">
-                      <span className="text-emerald-600 font-bold">•</span>
+                      <span className="text-emerald-600 dark:text-emerald-300 font-bold">•</span>
                       <span>{language === 'en' ? 'Limit caffeine strictly (limit daily tea/coffee to only 1 or 2 cups maximum).' : 'قللي واحتوي حصيلة الكافيين والمنبهات (كالشاي والقهوة) إلى كوب واحد أو اثنين كأقصى حد يومياً.'}</span>
                     </li>
                     <li className="flex gap-2">
-                      <span className="text-emerald-600 font-bold">•</span>
+                      <span className="text-emerald-600 dark:text-emerald-300 font-bold">•</span>
                       <span>{language === 'en' ? 'Avoid high-sugar treats, heavily fried oil dishes, and artificial diet sweeteners.' : 'تجنبي المأكولات المقلية الغارقة بالزيوت، الأطعمة السكرية الغنية، والمحليات الصناعية وصودا الدايت.'}</span>
                     </li>
                   </ul>
@@ -1164,12 +1164,12 @@ export default function PregnancySection() {
               </div>
 
               {/* Safety Precautions & Dangers */}
-              <div className="p-5 sm:p-6 bg-rose-50/30 border border-rose-100 rounded-3xl space-y-4">
+              <div className="p-5 sm:p-6 bg-rose-50/30 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 rounded-3xl space-y-4">
                 <div className="space-y-2">
-                  <h4 className="font-display font-bold text-sm sm:text-base text-slate-800">
+                  <h4 className="font-display font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
                     {language === 'en' ? 'General Protective Warnings & Measures' : 'محاذير بيئية وحركية بالغة الأهمية للسلامة'}
                   </h4>
-                  <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                     <li className="flex gap-2">
                       <span className="text-rose-600 font-bold">•</span>
                       <span>{language === 'en' ? 'Strictly avoid any exposure to diagnostic X-ray radiation during pregnancy.' : 'تجنبي التعرض لأي من موجات الأشعة السينية (X-rays) منعاً للتشوه الجنيني المبكر.'}</span>
@@ -1204,42 +1204,42 @@ export default function PregnancySection() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               
               {/* Labor physiological metrics (Left 5 cols) */}
-              <div className="lg:col-span-5 bg-slate-50 border border-slate-100 p-5 rounded-3xl space-y-4">
-                <h4 className="font-display font-extrabold text-sm sm:text-base text-slate-800">
+              <div className="lg:col-span-5 bg-slate-50 dark:bg-[#0f1717] border border-slate-100 dark:border-slate-800 p-5 rounded-3xl space-y-4">
+                <h4 className="font-display font-extrabold text-sm sm:text-base text-slate-800 dark:text-slate-100">
                   {language === 'en' ? 'How Active Labor Prepares Your Body' : 'التحولات الميكانيكية لعنق الرحم والمخاض'}
                 </h4>
                 
                 <div className="space-y-4">
-                  <div className="bg-white p-3.5 rounded-2xl border border-slate-100 space-y-1">
-                    <span className="text-xs font-bold text-pink-600 flex items-center gap-1.5">
+                  <div className="bg-white dark:bg-[#162222] p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-1">
+                    <span className="text-xs font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {language === 'en' ? 'Effacement (Cervix Thinning)' : 'إمحاء وتقصير عنق الرحم'}
                     </span>
-                    <p className="text-[11px] sm:text-xs text-slate-500 leading-normal font-normal">
+                    <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-normal font-normal">
                       {language === 'en' 
                         ? 'Before active labor begins, the bottom cervix (originally 3.5 to 4 cm long) softens and thins out as a smooth gateway.' 
                         : 'خلال نهاية شهور الحمل، يلين عنق الرحم الذي يبلغ طوله المعتاد من ٣.٥ إلى ٤ سم، ويبدأ بالقصر والترقق تدريجياً ليكون ممراً سلساً.'}
                     </p>
                   </div>
 
-                  <div className="bg-white p-3.5 rounded-2xl border border-slate-100 space-y-1">
-                    <span className="text-xs font-bold text-pink-600 flex items-center gap-1.5">
+                  <div className="bg-white dark:bg-[#162222] p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-1">
+                    <span className="text-xs font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {language === 'en' ? 'Dilation (Opening 0 to 10 cm)' : 'انفتاح وتوسع فتحة الرحم'}
                     </span>
-                    <p className="text-[11px] sm:text-xs text-slate-500 leading-normal font-normal">
+                    <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-normal font-normal">
                       {language === 'en' 
                         ? 'Measured in centimeters by specialized medical midwives, starting slow and opening fully up to 10 cm (complete expansion).' 
                         : 'يُقاس معدل توسع الرحم من صفر سم إلى ١٠ سم (توسع كامل). تبدأ هذه التغيرات بطيئة جداً في المراحل الأولى ثم تتسارع.'}
                     </p>
                   </div>
 
-                  <div className="bg-white p-3.5 rounded-2xl border border-slate-100 space-y-1">
-                    <span className="text-xs font-bold text-pink-600 flex items-center gap-1.5">
+                  <div className="bg-white dark:bg-[#162222] p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-1">
+                    <span className="text-xs font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {language === 'en' ? 'Water Leaking (Rupture of Membranes)' : 'تمزق الأغشية ونزول كيس السائل'}
                     </span>
-                    <p className="text-[11px] sm:text-xs text-slate-500 leading-normal font-normal">
+                    <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-normal font-normal">
                       {language === 'en' 
                         ? 'When the water bag wrapping the baby ruptures, warm amniotic fluids begin trickling down, signaling urgent delivery preparation.' 
                         : 'انفجار غشاء كيس الماء المحيط بالجنين يؤدي لتدفق سائل دافئ مائي، تليق بك المبادرة العاجلة والتواصل المباشر مع صالة الولادة.'}
@@ -1249,40 +1249,40 @@ export default function PregnancySection() {
               </div>
 
               {/* Real vs False Contractions Comparison (Right 7 cols) */}
-              <div className="lg:col-span-7 bg-white border border-slate-100 p-5 rounded-3xl space-y-4">
-                <h4 className="font-display font-extrabold text-sm sm:text-base text-slate-800">
+              <div className="lg:col-span-7 bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 p-5 rounded-3xl space-y-4">
+                <h4 className="font-display font-extrabold text-sm sm:text-base text-slate-800 dark:text-slate-100">
                   {language === 'en' ? 'How to tell Real Labor from Braxton Hicks contractions' : 'مفرّق الفروقات: طلق الولادة الحقيقي مقابل الطلق الكاذب'}
                 </h4>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-right text-slate-500 border-collapse">
+                  <table className="w-full text-xs text-end text-slate-500 dark:text-slate-400 border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-100 text-slate-800 font-bold bg-slate-50">
-                        <th className="p-2 bg-pink-50/50 text-pink-700 rounded-s-md">{language === 'en' ? 'Feature' : 'العلامة المقارنة'}</th>
+                      <tr className="border-b border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-100 font-bold bg-slate-50 dark:bg-[#0f1717]">
+                        <th className="p-2 bg-amber-50/50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 rounded-s-md">{language === 'en' ? 'Feature' : 'العلامة المقارنة'}</th>
                         <th className="p-2">{language === 'en' ? 'False Labor (Braxton Hicks)' : 'تقلصات الولادة الكاذبة'}</th>
-                        <th className="p-2 bg-pink-50/20 text-pink-800 rounded-e-md">{language === 'en' ? 'Real Labor Contractions' : 'تقلصات الولادة الحقيقية'}</th>
+                        <th className="p-2 bg-amber-50/20 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 rounded-e-md">{language === 'en' ? 'Real Labor Contractions' : 'تقلصات الولادة الحقيقية'}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-normal text-[11px] sm:text-xs">
                       <tr>
                         <td className="p-2 font-bold bg-slate-50/30">{language === 'en' ? 'Regularity' : 'الانتظام الزمني'}</td>
-                        <td className="p-2 text-slate-500">{language === 'en' ? 'Irregular, far apart, stops after brief time.' : 'غير منتظمة التوقيت ومتباعدة نسبياً.'}</td>
-                        <td className="p-2 text-slate-800 font-bold">{language === 'en' ? 'Extremely regular; starts at intervals of 30-60 secs.' : 'منتظمة بامتياز، تتقارب بالتدريج، وتستمر لمدة ٣٠ - ٦٠ ثانية.'}</td>
+                        <td className="p-2 text-slate-500 dark:text-slate-400">{language === 'en' ? 'Irregular, far apart, stops after brief time.' : 'غير منتظمة التوقيت ومتباعدة نسبياً.'}</td>
+                        <td className="p-2 text-slate-800 dark:text-slate-100 font-bold">{language === 'en' ? 'Extremely regular; starts at intervals of 30-60 secs.' : 'منتظمة بامتياز، تتقارب بالتدريج، وتستمر لمدة ٣٠ - ٦٠ ثانية.'}</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-bold bg-slate-50/30">{language === 'en' ? 'Location of pain' : 'موقع تركز الألم'}</td>
-                        <td className="p-2 text-slate-500">{language === 'en' ? 'Felt only in general abdominal or front.' : 'غالباً تتركز في منطقة البطن أو واجهة الرحم.'}</td>
-                        <td className="p-2 text-slate-800 font-bold">{language === 'en' ? 'Felt intensely in low back and wraps to abdomen.' : 'ألم شديد يبدأ بأسفل الظهر وينعكس كلياً بأسفل البطن.'}</td>
+                        <td className="p-2 text-slate-500 dark:text-slate-400">{language === 'en' ? 'Felt only in general abdominal or front.' : 'غالباً تتركز في منطقة البطن أو واجهة الرحم.'}</td>
+                        <td className="p-2 text-slate-800 dark:text-slate-100 font-bold">{language === 'en' ? 'Felt intensely in low back and wraps to abdomen.' : 'ألم شديد يبدأ بأسفل الظهر وينعكس كلياً بأسفل البطن.'}</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-bold bg-slate-50/30">{language === 'en' ? 'Response to motion' : 'التفاعل مع الحركة'}</td>
-                        <td className="p-2 text-slate-500">{language === 'en' ? 'Fades and stops when resting or walking.' : 'تتوقف أو تهدأ التقلصات بالحركة أو الاسترخاء.'}</td>
-                        <td className="p-2 text-slate-800 font-bold">{language === 'en' ? 'Continues or even increases in strength on walking.' : 'تستمر الشدة كلياً وتتضاعف القوة عند الوقوف والمشي.'}</td>
+                        <td className="p-2 text-slate-500 dark:text-slate-400">{language === 'en' ? 'Fades and stops when resting or walking.' : 'تتوقف أو تهدأ التقلصات بالحركة أو الاسترخاء.'}</td>
+                        <td className="p-2 text-slate-800 dark:text-slate-100 font-bold">{language === 'en' ? 'Continues or even increases in strength on walking.' : 'تستمر الشدة كلياً وتتضاعف القوة عند الوقوف والمشي.'}</td>
                       </tr>
                       <tr>
                         <td className="p-2 font-bold bg-slate-50/30">{language === 'en' ? 'Cervix thinning' : 'أثرها على عنق الرحم'}</td>
-                        <td className="p-2 text-slate-500">{language === 'en' ? 'Never leads to any change in cervix.' : 'لا تؤثر على عنق الرحم ولا تؤدي لأي ترقق.'}</td>
-                        <td className="p-2 text-slate-800 font-bold">{language === 'en' ? 'Actively thins, softens, and dilates the cervix.' : 'تساعد بفاعلية عالية على تليين عنق الرحم وتوسيعه تهيؤاً.'}</td>
+                        <td className="p-2 text-slate-500 dark:text-slate-400">{language === 'en' ? 'Never leads to any change in cervix.' : 'لا تؤثر على عنق الرحم ولا تؤدي لأي ترقق.'}</td>
+                        <td className="p-2 text-slate-800 dark:text-slate-100 font-bold">{language === 'en' ? 'Actively thins, softens, and dilates the cervix.' : 'تساعد بفاعلية عالية على تليين عنق الرحم وتوسيعه تهيؤاً.'}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1292,48 +1292,48 @@ export default function PregnancySection() {
             </div>
 
             {/* Direct Urgent Transport to Delivery Room (Page 27) */}
-            <div className="p-5 sm:p-6 bg-red-50 border border-red-100 rounded-3xl space-y-4">
+            <div className="p-5 sm:p-6 bg-red-50 dark:bg-rose-950/40 border border-red-100 dark:border-rose-900/60 rounded-3xl space-y-4">
               <span className="p-2 bg-red-600 text-white rounded-xl inline-block font-bold">
                 <AlertCircle className="w-5 h-5" />
               </span>
               <div className="space-y-2">
-                <h4 className="font-display font-extrabold text-sm sm:text-base text-red-800">
+                <h4 className="font-display font-extrabold text-sm sm:text-base text-red-800 dark:text-rose-200">
                   {language === 'en' ? 'OBSTETRIC URGENCY: Do not delay, proceed directly to delivery room!' : 'هام وعاجل جداً: أمور طبية لا يجب السكوت عنها وتستدعي التوجه المباشر لصالة الولادة!'}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-normal">
                   {language === 'en' 
                     ? 'According to official medical directives, if a pregnant mother experiences any of these 5 symptoms prior or close to week 36, transport her to the nearest emergency hospital immediately:'
                     : 'بناءً على الضوابط الطبية العاجلة في الدليل الإرشادي للأمومة، إذا ظهرت على الحامل أي من هذه الأعراض الـ 5 المباشرة، توجهي فوراً ودون انتظار لغرفة الطوارئ أو صالة الولادة بالمستشفى:'}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 pt-2">
-                  <div className="p-3 bg-white rounded-2xl border border-red-100 text-center space-y-1">
+                  <div className="p-3 bg-white dark:bg-[#162222] rounded-2xl border border-red-100 dark:border-rose-900/60 text-center space-y-1">
                     <Droplets className="w-5 h-5 text-red-600 mx-auto" />
-                    <span className="text-xs font-bold text-slate-800 block">{language === 'en' ? 'Amniotic Fluid Burst' : 'انفجار كيس الماء'}</span>
-                    <span className="text-[10px] text-slate-500 block leading-tight">{language === 'en' ? 'Amniotic fluid leaking' : 'نزول أو تسرب كيس السوائل'}</span>
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">{language === 'en' ? 'Amniotic Fluid Burst' : 'انفجار كيس الماء'}</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block leading-tight">{language === 'en' ? 'Amniotic fluid leaking' : 'نزول أو تسرب كيس السوائل'}</span>
                   </div>
 
-                  <div className="p-3 bg-white rounded-2xl border border-red-100 text-center space-y-1">
+                  <div className="p-3 bg-white dark:bg-[#162222] rounded-2xl border border-red-100 dark:border-rose-900/60 text-center space-y-1">
                     <Activity className="w-5 h-5 text-red-600 mx-auto" />
-                    <span className="text-xs font-bold text-slate-800 block">{language === 'en' ? 'Decreased Fetal Moves' : 'ضعف حركة الجنين'}</span>
-                    <span className="text-[10px] text-slate-500 block leading-tight">{language === 'en' ? 'Less than 10-12 kicks daily' : 'أقل من ١٠ إلى ١٢ حركة واضحة في اليوم'}</span>
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">{language === 'en' ? 'Decreased Fetal Moves' : 'ضعف حركة الجنين'}</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block leading-tight">{language === 'en' ? 'Less than 10-12 kicks daily' : 'أقل من ١٠ إلى ١٢ حركة واضحة في اليوم'}</span>
                   </div>
 
-                  <div className="p-3 bg-white rounded-2xl border border-red-100 text-center space-y-1">
+                  <div className="p-3 bg-white dark:bg-[#162222] rounded-2xl border border-red-100 dark:border-rose-900/60 text-center space-y-1">
                     <AlertTriangle className="w-5 h-5 text-red-600 mx-auto" />
-                    <span className="text-xs font-bold text-slate-800 block">{language === 'en' ? 'Vaginal Bleeding' : 'نزول دم أو نزيف'}</span>
-                    <span className="text-[10px] text-slate-500 block leading-tight">{language === 'en' ? 'Vaginal spotting/bleeding' : 'نزيف مهبلي واضح وصريح'}</span>
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">{language === 'en' ? 'Vaginal Bleeding' : 'نزول دم أو نزيف'}</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block leading-tight">{language === 'en' ? 'Vaginal spotting/bleeding' : 'نزيف مهبلي واضح وصريح'}</span>
                   </div>
 
-                  <div className="p-3 bg-white rounded-2xl border border-red-100 text-center space-y-1">
+                  <div className="p-3 bg-white dark:bg-[#162222] rounded-2xl border border-red-100 dark:border-rose-900/60 text-center space-y-1">
                     <Thermometer className="w-5 h-5 text-red-600 mx-auto" />
-                    <span className="text-xs font-bold text-slate-800 block">{language === 'en' ? 'High Systemic Fever' : 'ارتفاع حاد بالحرارة'}</span>
-                    <span className="text-[10px] text-slate-500 block leading-tight">{language === 'en' ? 'Body temperature spike' : 'حمى حادة تفوق الحرارة الطبيعية'}</span>
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">{language === 'en' ? 'High Systemic Fever' : 'ارتفاع حاد بالحرارة'}</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block leading-tight">{language === 'en' ? 'Body temperature spike' : 'حمى حادة تفوق الحرارة الطبيعية'}</span>
                   </div>
 
-                  <div className="p-3 bg-white rounded-2xl border border-red-100 text-center space-y-1">
+                  <div className="p-3 bg-white dark:bg-[#162222] rounded-2xl border border-red-100 dark:border-rose-900/60 text-center space-y-1">
                     <Wind className="w-5 h-5 text-red-600 mx-auto" />
-                    <span className="text-xs font-bold text-slate-800 block">{language === 'en' ? 'Severe Headache / Dyspnea' : 'صداع شديد وضيق نفس'}</span>
-                    <span className="text-[10px] text-slate-500 block leading-tight">{language === 'en' ? 'Continuous severe headache' : 'صداع متواصل أو صعوبة بالغة بالتنفس'}</span>
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">{language === 'en' ? 'Severe Headache / Dyspnea' : 'صداع شديد وضيق نفس'}</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block leading-tight">{language === 'en' ? 'Continuous severe headache' : 'صداع متواصل أو صعوبة بالغة بالتنفس'}</span>
                   </div>
                 </div>
               </div>
@@ -1345,19 +1345,19 @@ export default function PregnancySection() {
       </section>
 
       {/* DANGER SIGNS DURING PREGNANCY */}
-      <section className="bg-gradient-to-br from-rose-50/50 via-amber-50/20 to-white border border-rose-100 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
-        <div className={`flex flex-col md:flex-row gap-5 justify-between items-start md:items-center border-b border-rose-100 pb-5 ${isRtl ? 'text-right' : 'text-left'}`}>
+      <section className="bg-gradient-to-br from-rose-50/50 via-amber-50/20 to-white border border-rose-100 dark:border-rose-900/60 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+        <div className={`flex flex-col md:flex-row gap-5 justify-between items-start md:items-center border-b border-rose-100 dark:border-rose-900/60 pb-5 ${isRtl ? 'text-end' : 'text-start'}`}>
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-200 text-xs font-bold">
               <AlertTriangle className="w-3.5 h-3.5" />
               {language === 'en' ? 'National Healthcare Guidelines' : 'الأدلة الإرشادية الوطنية المعتمدة'}
             </span>
-            <h3 className="font-display font-extrabold text-xl sm:text-2xl text-slate-800 tracking-tight">
+            <h3 className="font-display font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-100 tracking-tight">
               {language === 'en' 
                 ? 'Danger Signs in Pregnancy: Safe Maternal Guard' 
                 : 'لحمايتك وحماية جنينك: انتبهي لعلامات الخطورة'}
             </h3>
-            <p className="text-slate-600 text-xs sm:text-sm max-w-2xl leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
               {language === 'en'
                 ? 'If you experience any of these symptoms, do not hesitate, consult your physician, or visit your nearest primary health clinic or regional hospital immediately.'
                 : 'انتبهي جيداً لهذه العلامات الـ 11 التحذيرية، واستشيري طبيبكِ أو توجهي لقسم الطوارئ دون أي تأخير.'}
@@ -1366,7 +1366,7 @@ export default function PregnancySection() {
           
           <a
             href="tel:24441999"
-            className="flex-none inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-md cursor-pointer transition-all hover:scale-103"
+            className="flex-none inline-flex items-center gap-2 bg-rose-500 dark:bg-rose-950/40 hover:bg-rose-600 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-md cursor-pointer transition-all hover:scale-103"
           >
             <PhoneCall className="w-4 h-4" />
             {language === 'en' ? 'Medical Contact Center: 24441999' : 'مركز الاتصال والاستفسارات: ٢٤٤٤١٩٩٩'}
@@ -1383,7 +1383,7 @@ export default function PregnancySection() {
               descAr: "انتفاخ غير طبيعي بالوجه، اليدين، أو سائر الجسم قد يدل على مضاعفات في ضغط الدم أو الكلى.",
               descEn: "Abnormal swelling of the face, hands, or general body signaling blood pressure or renal distress.",
               icon: <Activity className="w-4 h-4" />,
-              color: "text-amber-500 bg-amber-50 border-amber-100"
+              color: "text-amber-500 bg-amber-50 dark:bg-amber-950/40 border-amber-100 dark:border-amber-900/60"
             },
             {
               id: 2,
@@ -1392,7 +1392,7 @@ export default function PregnancySection() {
               descAr: "تشعرين بصداع متواصل شديد لا يزول بمسكنات خفيفة، وقد يشير لمؤشر ارتفاع ضغط الدم المفاجئ.",
               descEn: "A continuous, intense headache that doesn't disappear with light analgesics, indicating high BP risk.",
               icon: <AlertCircle className="w-4 h-4" />,
-              color: "text-rose-500 bg-rose-50 border-rose-100"
+              color: "text-rose-500 bg-rose-50 dark:bg-rose-950/40 border-rose-100 dark:border-rose-900/60"
             },
             {
               id: 3,
@@ -1401,7 +1401,7 @@ export default function PregnancySection() {
               descAr: "ضبابية الرؤية، تضاعف المشاهد، أو توهجات مضيئة بالعين قد تسبق حالات نوبات تسمم الحمل.",
               descEn: "Vision blurring, double eyesight, or flashing light spots which can precede preeclampsia fits.",
               icon: <Eye className="w-4 h-4" />,
-              color: "text-indigo-500 bg-indigo-50 border-indigo-100"
+              color: "text-teal-600 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/50 border-teal-100 dark:border-teal-900"
             },
             {
               id: 4,
@@ -1410,7 +1410,7 @@ export default function PregnancySection() {
               descAr: "صعوبة حادة ومفاجئة بالتنفس أو الشعور بالاختناق تمنع تدفق الأكسجين الطبيعي لمشيمة جنينك.",
               descEn: "Acute, sudden breathing difficulty or shortness of breath affecting crucial placental oxygen delivery.",
               icon: <Wind className="w-4 h-4" />,
-              color: "text-cyan-500 bg-cyan-50 border-cyan-100"
+              color: "text-teal-600 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/50 border-teal-100 dark:border-teal-900"
             },
             {
               id: 5,
@@ -1419,7 +1419,7 @@ export default function PregnancySection() {
               descAr: "شحوب واصفرار ملحوظ بالبشرة وباطن الجفون والشفاه ينتج عن فقر الدم الحاد المؤثر على الجنين.",
               descEn: "Pronounced skin, eyelid, and facial paleness from severe anemia which stalls proper fetal growth.",
               icon: <Heart className="w-4 h-4" />,
-              color: "text-pink-500 bg-pink-50 border-pink-100"
+              color: "text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border-amber-100 dark:border-amber-900/60"
             },
             {
               id: 6,
@@ -1427,7 +1427,7 @@ export default function PregnancySection() {
               titleEn: "Convulsions or Seizures",
               descAr: "رعشات لا إرادية ونوبات تشنجية عصبية، وهي حالة طبية طارئة تستدعي الإنعاش والتدخل المباشر.",
               descEn: "Involuntary tremors or nervous fits, representing an absolute obstetric emergency for recovery.",
-              icon: <Zap className="w-4 h-4 animate-bounce" />,
+              icon: <Zap className="w-4 h-4" />,
               color: "text-yellow-600 bg-yellow-50 border-yellow-100"
             },
             {
@@ -1437,7 +1437,7 @@ export default function PregnancySection() {
               descAr: "انتفاخ وتصلب مع حرارة خفيفة يتركز بساق واحدة، قد ينذر بقابلية تجلط الدم بالأوردة العميقة.",
               descEn: "Unilateral leg swelling with mild warmth, signaling potential risk of deep vein thrombosis.",
               icon: <Activity className="w-4 h-4" />,
-              color: "text-teal-500 bg-teal-50 border-teal-100"
+              color: "text-teal-500 bg-teal-50 dark:bg-teal-950/50 border-teal-100 dark:border-teal-900"
             },
             {
               id: 8,
@@ -1455,7 +1455,7 @@ export default function PregnancySection() {
               descAr: "ارتفاع ملحوظ بحرارة الجسم (أعلى من 38 درجة مئوية) دون أعراض إنفلونزا، مما يعني التهاباً داخلياً.",
               descEn: "Persistent high body temp (above 38°C) without flue signs, indicating systemic infection risks.",
               icon: <Thermometer className="w-4 h-4" />,
-              color: "text-red-500 bg-red-50 border-red-100"
+              color: "text-red-500 bg-red-50 dark:bg-rose-950/40 border-red-100 dark:border-rose-900/60"
             },
             {
               id: 10,
@@ -1464,7 +1464,7 @@ export default function PregnancySection() {
               descAr: "نزول قطرات أو بقع دموية، أو تدفق مفاجئ للسائل المحيط بالجنين يبعث على الخطر الفوري.",
               descEn: "Any vaginal spotting/bleeding, or sudden clear warm fluid leaking of the sac, highly critical.",
               icon: <Droplets className="w-4 h-4" />,
-              color: "text-red-600 bg-red-50 border-red-100"
+              color: "text-red-600 bg-red-50 dark:bg-rose-950/40 border-red-100 dark:border-rose-900/60"
             },
             {
               id: 11,
@@ -1473,16 +1473,16 @@ export default function PregnancySection() {
               descAr: "وجع شديد وغصة تحت الركبة عند لمس ربلة الساق الخلفية يزداد مع الوقوف أو ثني أصابع القدم لأعلى.",
               descEn: "Sharp localized pain when massaging or pressing the back calf muscles, worsened during standing.",
               icon: <AlertTriangle className="w-4 h-4" />,
-              color: "text-amber-700 bg-amber-50 border-amber-100"
+              color: "text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border-amber-100 dark:border-amber-900/60"
             }
           ].map((sign) => (
             <div 
               key={sign.id} 
-              className={`flex gap-3 p-4 rounded-2xl bg-white border border-slate-100 shadow-2xs hover:scale-102 hover:shadow-xs transition-all ${isRtl ? 'text-right' : 'text-left'}`}
+              className={`flex gap-3 p-4 rounded-2xl bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 shadow-2xs hover:scale-102 hover:shadow-xs transition-all ${isRtl ? 'text-end' : 'text-start'}`}
             >
               {/* Left/Right circle badge for MOH Number IDs */}
               <div className="flex flex-col items-center justify-start gap-2 flex-none">
-                <span className="w-6 h-6 rounded-full bg-rose-500 text-white font-display text-xs font-bold flex items-center justify-center shadow-xs">
+                <span className="w-6 h-6 rounded-full bg-rose-500 dark:bg-rose-950/40 text-white font-display text-xs font-bold flex items-center justify-center shadow-xs">
                   {sign.id}
                 </span>
                 <span className={`p-1.5 rounded-lg border ${sign.color}`}>
@@ -1490,10 +1490,10 @@ export default function PregnancySection() {
                 </span>
               </div>
               <div className="space-y-1">
-                <h4 className="font-bold text-xs sm:text-sm text-slate-800">
+                <h4 className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                   {language === 'en' ? sign.titleEn : sign.titleAr}
                 </h4>
-                <p className="text-slate-500 text-[11px] sm:text-xs leading-relaxed font-medium">
+                <p className="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs leading-relaxed font-medium">
                   {language === 'en' ? sign.descEn : sign.descAr}
                 </p>
               </div>
@@ -1508,36 +1508,36 @@ export default function PregnancySection() {
 
 
       {/* CLINICAL GESTATIONAL SYMPTOMS & HOME CARE SUPPORT */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs space-y-6">
-        <div className={isRtl ? 'text-right' : 'text-left'}>
-          <h3 className="font-display font-bold text-base sm:text-lg text-slate-800">
+      <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-xs space-y-6">
+        <div className="text-start">
+          <h3 className="font-display font-bold text-base sm:text-lg text-slate-800 dark:text-slate-100">
             {language === 'en' ? 'Common Pregnancy Symptoms & How to Handle Them' : 'اعراض الحمل الشائعة وكيفية التعامل معها'}
           </h3>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[500px] overflow-y-auto pr-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[500px] overflow-y-auto pe-1">
           {PREGNANCY_SYMPTOMS.map((sym, index) => {
             const localizedSym = getSymptomsText(index, sym);
             return (
               <div 
                 key={index}
-                className={`bg-slate-50/45 p-4 rounded-2xl border border-slate-200 space-y-3 ${isRtl ? 'text-right' : 'text-left'}`}
+                className={`bg-slate-50/45 dark:bg-[#0f1717] p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 ${isRtl ? 'text-end' : 'text-start'}`}
               >
-                <div className="border-b border-slate-200/55 pb-1.5">
-                  <h4 className="font-display font-bold text-xs sm:text-sm text-slate-800 block">
+                <div className="border-b border-slate-200/55 dark:border-slate-800 pb-1.5">
+                  <h4 className="font-display font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 block">
                     {localizedSym.symptom}
                   </h4>
-                  <span className="text-[10px] text-slate-400 mt-1 block leading-relaxed">
-                    <strong className="text-slate-500 font-bold">{language === 'en' ? 'Clinical Cause: ' : 'لماذا يحدث ذلك؟ '}</strong> {localizedSym.why}
+                  <span className="text-[10px] text-slate-400 dark:text-slate-400 mt-1 block leading-relaxed">
+                    <strong className="text-slate-500 dark:text-slate-400 font-bold">{language === 'en' ? 'Clinical Cause: ' : 'لماذا يحدث ذلك؟ '}</strong> {localizedSym.why}
                   </span>
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="text-[10px] text-pink-500 font-bold block">{language === 'en' ? 'Safe Home Remedies:' : 'طرق التسكين المنزلية الآمنة:'}</span>
+                  <span className="text-[10px] text-amber-700 dark:text-amber-300 font-bold block">{language === 'en' ? 'Safe Home Remedies:' : 'طرق التسكين المنزلية الآمنة:'}</span>
                   <ul className="space-y-1">
                     {localizedSym.remedies.map((rem: string, remIdx: number) => (
-                      <li key={remIdx} className="text-xs text-slate-600 flex items-start gap-1.5 leading-normal">
-                        <span className="text-pink-400 mt-1 flex-none">•</span>
+                      <li key={remIdx} className="text-xs text-slate-600 dark:text-slate-300 flex items-start gap-1.5 leading-normal">
+                        <span className="text-amber-700 dark:text-amber-300 mt-1 flex-none">•</span>
                         <span>{rem}</span>
                       </li>
                     ))}
@@ -1550,27 +1550,27 @@ export default function PregnancySection() {
       </section>
 
       {/* GESTATIONAL PRENATAL FITNESS GUIDE */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs space-y-6">
-        <div className={isRtl ? 'text-right' : 'text-left'}>
-          <h3 className="font-display font-bold text-lg text-slate-800 flex items-center gap-2">
-            <Dumbbell className="w-5 h-5 text-pink-500 animate-bounce" />
+      <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-xs space-y-6">
+        <div className="text-start">
+          <h3 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100 flex items-center gap-2">
+            <Dumbbell className="w-5 h-5 text-amber-700 dark:text-amber-300" />
             {language === 'en' ? 'Clinical Prenatal Exercise Guidelines' : 'دليل التمارين الرياضية الآمنة لكل ثلث حملي'}
           </h3>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-400 dark:text-slate-400 mt-1">
             {language === 'en' ? 'Medically monitored movement advice supporting systemic circulation, labor flexibility, and posture.' : 'مخطط إرشادي بالحركات الفيزيائية السلمية للحفاظ على صحة الدوران والمرونة'}
           </p>
         </div>
 
         {/* Trimester selections in exercise */}
-        <div className="grid grid-cols-3 gap-2 bg-slate-50 p-1.5 rounded-2xl border border-slate-100 select-none">
+        <div className="grid grid-cols-3 gap-2 bg-slate-50 dark:bg-[#0f1717] p-1.5 rounded-2xl border border-slate-100 dark:border-slate-800 select-none">
           {[1, 2, 3].map((t) => (
             <button
               key={t}
               onClick={() => setActiveTrimesterExercise(t)}
               className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                 activeTrimesterExercise === t 
-                  ? 'bg-pink-500 text-white shadow-xs' 
-                  : 'text-slate-600 hover:text-slate-800 hover:bg-slate-100'
+                  ? 'bg-amber-700 text-white shadow-xs' 
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 hover:bg-slate-100'
               }`}
             >
               {language === 'en' ? `Trimester ${t}` : `الثلث ${t === 1 ? 'الأول (شهور ١-٣)' : t === 2 ? 'الثاني (شهور ٤-٦)' : 'الثالث (شهور ٧-٩)'}`}
@@ -1584,22 +1584,22 @@ export default function PregnancySection() {
           const origIdx = EXERCISE_GUIDELINES.findIndex(o => o.trimester === activeTrimesterExercise);
           const localizedEx = getExerciseTranslation(origIdx !== -1 ? origIdx : 1, ex);
           return (
-            <div key={exIdx} className={`grid grid-cols-1 md:grid-cols-12 gap-6 pt-2 ${isRtl ? 'text-right' : 'text-left'}`}>
+            <div key={exIdx} className={`grid grid-cols-1 md:grid-cols-12 gap-6 pt-2 ${isRtl ? 'text-end' : 'text-start'}`}>
               
               {/* Left overview */}
-              <div className="md:col-span-4 bg-linear-to-bl from-rose-50/20 to-pink-50/60 p-5 rounded-2xl border border-pink-100/50 space-y-2.5">
-                <h4 className="font-display font-bold text-sm sm:text-base text-pink-700">{localizedEx.title}</h4>
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">{localizedEx.overview}</p>
+              <div className="md:col-span-4 bg-linear-to-bl from-rose-50/20 to-amber-50/60 p-5 rounded-2xl border border-amber-100/50 dark:border-amber-900/60 space-y-2.5">
+                <h4 className="font-display font-bold text-sm sm:text-base text-amber-700 dark:text-amber-300">{localizedEx.title}</h4>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">{localizedEx.overview}</p>
               </div>
 
               {/* Right details */}
               <div className="md:col-span-8 space-y-4">
                 <div className="space-y-2">
-                  <strong className="text-xs text-slate-800 font-bold block">{language === 'en' ? 'Medically Safe Exercises & Movements:' : 'التدريبات الحركية المسموحة والفعالة:'}</strong>
+                  <strong className="text-xs text-slate-800 dark:text-slate-100 font-bold block">{language === 'en' ? 'Medically Safe Exercises & Movements:' : 'التدريبات الحركية المسموحة والفعالة:'}</strong>
                   <div className="space-y-1.5">
                     {localizedEx.safe.map((item: string, idx: number) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-600 leading-normal">
-                        <span className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold flex items-center justify-center flex-none mt-0.5">✓</span>
+                      <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-normal">
+                        <span className="w-5 h-5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-300 text-[10px] font-bold flex items-center justify-center flex-none mt-0.5">✓</span>
                         <span>{item}</span>
                       </div>
                     ))}
@@ -1607,11 +1607,11 @@ export default function PregnancySection() {
                 </div>
 
                 {/* Warning lines */}
-                <div className="p-3.5 bg-red-50 border border-red-100 rounded-xl text-xs text-red-800 flex items-start gap-2">
+                <div className="p-3.5 bg-red-50 dark:bg-rose-950/40 border border-red-100 dark:border-rose-900/60 rounded-xl text-xs text-red-800 dark:text-rose-200 flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 text-red-500 flex-none mt-0.5" />
                   <div>
                     <strong className="font-bold block">{language === 'en' ? 'Severe Protective Constraints & Warnings:' : 'تحذيرات وموانع السلامة البالغة:'}</strong>
-                    <div className="space-y-1 mt-1 font-normal leading-normal text-slate-700 text-[11px]">
+                    <div className="space-y-1 mt-1 font-normal leading-normal text-slate-700 dark:text-slate-200 text-[11px]">
                       {localizedEx.warnings.map((warn: string, warnIdx: number) => <p key={warnIdx}>• {warn}</p>)}
                     </div>
                   </div>

@@ -1,0 +1,46 @@
+{
+  "id": "support-contacts",
+  "source": "Sultanate of Oman Ministry of Health & Royal Oman Police Emergency Services",
+  "sourceVersion": "2026-Phase2",
+  "reviewedBy": "Dr Idris Aal Jumaa",
+  "reviewDate": "2026-12-11",
+  "status": "approved",
+  "items": [
+    {
+      "id": "oman-emergency-9999",
+      "phone": "9999",
+      "urgent": true,
+      "title": {
+        "ar": "طوارئ سلطنة عُمان (٩٩٩٩)",
+        "en": "Oman Emergency Services (9999)"
+      },
+      "description": {
+        "ar": "اتصلي فوراً أو توجهي لأقرب قسم طوارئ في حالات صعوبة التنفس، النزيف الحاد، التشنجات، أو الخمول الشديد.",
+        "en": "Call 9999 or go to the nearest emergency department immediately for breathing difficulty, severe bleeding, seizures, or extreme lethargy."
+      },
+      "actionLabel": {
+        "ar": "اتصال طارئ ٩٩٩٩",
+        "en": "Call Emergency 9999"
+      },
+      "status": "approved"
+    },
+    {
+      "id": "moh-contact-center",
+      "phone": "24441999",
+      "urgent": false,
+      "title": {
+        "ar": "مركز الاتصال الصحي الوطني — وزارة الصحة",
+        "en": "Oman MoH Health Contact Center"
+      },
+      "description": {
+        "ar": "استشارات واستفسارات صحية وتوجيه على مدار الساعة عبر الرقم الوطني الموحد.",
+        "en": "24/7 national Ministry of Health guidance, support, and clinical direction."
+      },
+      "actionLabel": {
+        "ar": "اتصلي ٢٤٤٤١٩٩٩",
+        "en": "Call 24441999"
+      },
+      "status": "approved"
+    }
+  ]
+}

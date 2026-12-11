@@ -305,7 +305,7 @@ export default function WomensHealthSection() {
       {/* Visual Elegant Header Banner */}
       <div className="relative rounded-3xl overflow-hidden bg-radial from-rose-500 to-rose-700 p-6 sm:p-10 text-white shadow-md" id="womens-health-header-banner">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent pointer-events-none"></div>
-        <div className="relative max-w-2xl space-y-3 z-10 text-right sm:text-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+        <div className="relative max-w-2xl space-y-3 z-10 text-end sm:text-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
           <span className="text-[10px] bg-white/20 border border-white/15 px-3.5 py-1 rounded-full font-black uppercase tracking-wider inline-block">
             {language === 'ar' ? 'الدليل الوطني الشامل لمرحلة الرشد وصحة المرأة' : 'National Comprehensive Women’s Wellness Manual'}
           </span>
@@ -321,14 +321,14 @@ export default function WomensHealthSection() {
       </div>
 
       {/* Navigation Sub-Tabs bar */}
-      <div className="flex flex-col md:flex-row gap-2.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200/60 shadow-xs max-w-4xl mx-auto" id="womens-health-tab-bar">
+      <div className="flex flex-col md:flex-row gap-2.5 bg-slate-100 dark:bg-slate-800/70 p-1.5 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-xs max-w-4xl mx-auto" id="womens-health-tab-bar">
         {/* Tab 1 */}
         <button
           onClick={() => setActiveTab('breast')}
           className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'breast' 
-              ? 'bg-rose-500 text-white shadow-xs' 
-              : 'text-slate-700 hover:text-slate-900 hover:bg-white/40'
+              ? 'bg-rose-500 dark:bg-rose-950/40 text-white shadow-xs' 
+              : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 hover:bg-white/40'
           }`}
         >
           <Sparkles className="w-4 h-4" />
@@ -340,8 +340,8 @@ export default function WomensHealthSection() {
           onClick={() => setActiveTab('cervical')}
           className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'cervical' 
-              ? 'bg-rose-500 text-white shadow-xs' 
-              : 'text-slate-700 hover:text-slate-900 hover:bg-white/40'
+              ? 'bg-rose-500 dark:bg-rose-950/40 text-white shadow-xs' 
+              : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 hover:bg-white/40'
           }`}
         >
           <Layers className="w-4 h-4" />
@@ -353,8 +353,8 @@ export default function WomensHealthSection() {
           onClick={() => setActiveTab('menopause')}
           className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
             activeTab === 'menopause' 
-              ? 'bg-rose-500 text-white shadow-xs' 
-              : 'text-slate-700 hover:text-slate-900 hover:bg-white/40'
+              ? 'bg-rose-500 dark:bg-rose-950/40 text-white shadow-xs' 
+              : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 hover:bg-white/40'
           }`}
         >
           <Activity className="w-4 h-4" />
@@ -380,20 +380,20 @@ export default function WomensHealthSection() {
                 {/* Highlights Left Column */}
                 <div className="lg:col-span-1 space-y-6">
                   {/* early detection badge card */}
-                  <div className="bg-rose-50 border border-rose-100 rounded-3xl p-6 space-y-4">
-                    <span className="text-[10px] bg-rose-500 text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider inline-block">
+                  <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 rounded-3xl p-6 space-y-4">
+                    <span className="text-[10px] bg-rose-500 dark:bg-rose-950/40 text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider inline-block">
                       {language === 'ar' ? 'حقيقة طبية راسخة' : 'Certified Clinical Fact'}
                     </span>
-                    <h3 className="font-display font-black text-rose-900 text-base sm:text-lg leading-snug">
+                    <h3 className="font-display font-black text-rose-900 dark:text-rose-200 text-base sm:text-lg leading-snug">
                       {language === 'ar' ? 'سرطان الثدي: الكشف المبكر ينقذ الحياة!' : 'Early Detection Saves Lives!'}
                     </h3>
                     <div className="py-2">
                       <span className="text-3xl font-black text-rose-500 font-mono">%٩٥+</span>
-                      <p className="text-xs text-slate-700 font-bold mt-1">
+                      <p className="text-xs text-slate-700 dark:text-slate-200 font-bold mt-1">
                         {language === 'ar' ? 'نسبة الشفاء الكامل في مراحله الأولى' : 'Cure rate in early clinical stages'}
                       </p>
                     </div>
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                       {language === 'ar' 
                         ? 'تؤكد الإحصائيات والدراسات الطبية الوطنية المعتمدة أن سرطان الثدي هو الأعلى شيوعاً محلياً، لكن كشفه مبكراً يضمن نسب شفاء تقترب من الشفاء التام وبوسائل علاجية أسهل بكثير.'
                         : 'Official data confirms breast cancer is common, but identifying changes early elevates recovery rates above 95%.'}
@@ -401,50 +401,50 @@ export default function WomensHealthSection() {
                   </div>
 
                   {/* screening steps summary */}
-                  <div className="bg-white border border-slate-100 rounded-3xl p-6 space-y-4">
-                    <h4 className="font-display font-bold text-xs sm:text-sm text-slate-800 border-r-3 border-rose-500 pr-2.5">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-6 space-y-4">
+                    <h4 className="font-display font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 border-e-3 border-rose-500 pe-2.5">
                       {language === 'ar' ? 'ثالوث الكشف المبكر المعتمد:' : 'The Standard Screening Triad:'}
                     </h4>
                     
-                    <div className="space-y-3.5 text-xs text-slate-600">
+                    <div className="space-y-3.5 text-xs text-slate-600 dark:text-slate-300">
                       <div className="flex gap-2.5 items-start">
-                        <span className="w-5 h-5 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">١</span>
+                        <span className="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">١</span>
                         <div>
-                          <strong className="text-slate-800">{language === 'ar' ? 'الفحص الذاتي الشهري:' : 'Monthly Self-Exam:'}</strong>
-                          <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">{language === 'ar' ? 'لجميع النساء شهرياً من سن العشرين لتأمل واكتشاف التغيرات.' : 'Every month for all women age 20+.'}</p>
+                          <strong className="text-slate-800 dark:text-slate-100">{language === 'ar' ? 'الفحص الذاتي الشهري:' : 'Monthly Self-Exam:'}</strong>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed mt-0.5">{language === 'ar' ? 'لجميع النساء شهرياً من سن العشرين لتأمل واكتشاف التغيرات.' : 'Every month for all women age 20+.'}</p>
                         </div>
                       </div>
 
                       <div className="flex gap-2.5 items-start">
-                        <span className="w-5 h-5 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">٢</span>
+                        <span className="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">٢</span>
                         <div>
-                          <strong className="text-slate-800">{language === 'ar' ? 'الفحص السريري (الكلينيكي):' : 'Clinical Breast Exam:'}</strong>
-                          <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">{language === 'ar' ? 'مرة كل ثلاث سنوات (حتى سن ٤٠)، ثم سنوياً في المراكز الصحية لتفقد النسيج.' : 'Once every 3 years up to age 40, then annually by a trained doctor.'}</p>
+                          <strong className="text-slate-800 dark:text-slate-100">{language === 'ar' ? 'الفحص السريري (الكلينيكي):' : 'Clinical Breast Exam:'}</strong>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed mt-0.5">{language === 'ar' ? 'مرة كل ثلاث سنوات (حتى سن ٤٠)، ثم سنوياً في المراكز الصحية لتفقد النسيج.' : 'Once every 3 years up to age 40, then annually by a trained doctor.'}</p>
                         </div>
                       </div>
 
                       <div className="flex gap-2.5 items-start">
-                        <span className="w-5 h-5 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">٣</span>
+                        <span className="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">٣</span>
                         <div>
-                          <strong className="text-slate-800">{language === 'ar' ? 'أشعة الماموجرام (Mammogram):' : 'Mammogram Radiography:'}</strong>
-                          <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">{language === 'ar' ? 'سلسلة تصوير دورية سنوياً أو كل سنتين للسيدات للفئة العمرية (٤٠ - ٦٩ سنة).' : 'Every 1-2 years for women age 40 to 69.'}</p>
+                          <strong className="text-slate-800 dark:text-slate-100">{language === 'ar' ? 'أشعة الماموجرام (Mammogram):' : 'Mammogram Radiography:'}</strong>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed mt-0.5">{language === 'ar' ? 'سلسلة تصوير دورية سنوياً أو كل سنتين للسيدات للفئة العمرية (٤٠ - ٦٩ سنة).' : 'Every 1-2 years for women age 40 to 69.'}</p>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Warning symptoms indicators */}
-                  <div className="bg-amber-500/5 border border-amber-200 rounded-3xl p-5 sm:p-6 space-y-3">
-                    <h4 className="font-display font-black text-xs sm:text-sm text-slate-800 flex items-center gap-2">
-                      <AlertCircle className="w-4.5 h-4.5 text-amber-600" />
+                  <div className="bg-amber-500/5 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 rounded-3xl p-5 sm:p-6 space-y-3">
+                    <h4 className="font-display font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                      <AlertCircle className="w-4.5 h-4.5 text-amber-600 dark:text-amber-300" />
                       <span>{language === 'ar' ? 'أعراض تستدعي طلب المشورة فوراً:' : 'Urgent Warning Signs to Check:'}</span>
                     </h4>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                       {language === 'ar' 
                         ? 'تغيرات قد تكون ورماً حميداً أو التهابات، لكن إهمالها يمنع التعافي العاجل. راجعي الطبيبة عند ملاحظة:'
                         : 'Most changes are benign cysts or normal glands, but early review guarantees complete security.'}
                     </p>
-                    <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-600 leading-relaxed font-bold pr-1.5" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                    <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-bold pe-1.5" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                       <li>{language === 'ar' ? 'ظهور كتلة صلبة أو تضخم غريب بالثدي أو تحت الإبط.' : 'Appearance of a painless lump or thickening.'}</li>
                       <li>{language === 'ar' ? 'إفرازات مائية، دموية، أو حليبية غير حليب الرضاعة الطبيعي.' : 'Discharge of watery, bloody, or milk fluid (non-nursing).'}</li>
                       <li>{language === 'ar' ? 'تغير مفاجئ ومستمر في حجم أو معالم جلد الثدي.' : 'Sudden contour asymmetry or size changes.'}</li>
@@ -457,15 +457,15 @@ export default function WomensHealthSection() {
                 {/* Right / Steps Tab Center Column */}
                 <div className="lg:col-span-2 space-y-6">
                   {/* Step-by-step Monthly Self exam guide layout */}
-                  <div className="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 space-y-6">
-                    <div className="space-y-1.5 text-right sm:text-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-                      <span className="text-[10px] bg-rose-50 text-rose-600 px-3 py-1 rounded-full font-bold uppercase tracking-wider inline-block">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div className="space-y-1.5 text-end sm:text-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                      <span className="text-[10px] bg-rose-50 dark:bg-rose-950/40 text-rose-600 px-3 py-1 rounded-full font-bold uppercase tracking-wider inline-block">
                         {language === 'ar' ? 'الفحص الذاتي الشهري خطوة بخطوة' : 'Monthly Breast Self-Exam Steps'}
                       </span>
-                      <h3 className="font-display font-black text-base sm:text-xl text-slate-800">
+                      <h3 className="font-display font-black text-base sm:text-xl text-slate-800 dark:text-slate-100">
                         {language === 'ar' ? 'أتقني خطوات الفحص المنزلي الثلاثة المعتمدة' : 'Master the Approved Home Self-Examination'}
                       </h3>
-                      <p className="text-xs text-slate-500 leading-relaxed">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                         {language === 'ar' 
                           ? 'يفضل إجراء هذا الفحص شهرياً في الأسبوع الأول من انتهاء الدورة الشهرية (لسهولة الفحص وغياب الاحتقان). وفي حال انقطاع الدورة بسن الأمان، حددي يوماً ثابتاً في أول كل شهر (مثل اليوم الأول) للالتزام.'
                           : 'Conduct this check monthly 3-5 days after your period (when tenderness is minimal). Post-menopause, choose a fixed calendar day (like the 1st of every month).'}
@@ -473,22 +473,22 @@ export default function WomensHealthSection() {
                     </div>
 
                     {/* mode switcher sub buttons */}
-                    <div className="flex bg-slate-100 p-1.5 rounded-xl gap-2 text-xs font-bold" id="self-exam-mode-switch">
+                    <div className="flex bg-slate-100 dark:bg-slate-800/70 p-1.5 rounded-xl gap-2 text-xs font-bold" id="self-exam-mode-switch">
                       <button 
                         onClick={() => setActiveSelfExamMode('mirror')}
-                        className={`flex-1 py-2 px-3 rounded-lg text-center transition-all cursor-pointer ${activeSelfExamMode === 'mirror' ? 'bg-rose-500 text-white shadow-xs' : 'text-slate-700 hover:bg-slate-200'}`}
+                        className={`flex-1 py-2 px-3 rounded-lg text-center transition-all cursor-pointer ${activeSelfExamMode === 'mirror' ? 'bg-rose-500 dark:bg-rose-950/40 text-white shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200'}`}
                       >
                         {language === 'ar' ? '١. أمام المرآة' : '1. In Front of Mirror'}
                       </button>
                       <button 
                         onClick={() => setActiveSelfExamMode('shower')}
-                        className={`flex-1 py-2 px-3 rounded-lg text-center transition-all cursor-pointer ${activeSelfExamMode === 'shower' ? 'bg-rose-500 text-white shadow-xs' : 'text-slate-700 hover:bg-slate-200'}`}
+                        className={`flex-1 py-2 px-3 rounded-lg text-center transition-all cursor-pointer ${activeSelfExamMode === 'shower' ? 'bg-rose-500 dark:bg-rose-950/40 text-white shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200'}`}
                       >
                         {language === 'ar' ? '٢. تحت الدش' : '2. In the Shower'}
                       </button>
                       <button 
                         onClick={() => setActiveSelfExamMode('lying')}
-                        className={`flex-1 py-1.5 px-3 rounded-lg text-center transition-all cursor-pointer ${activeSelfExamMode === 'lying' ? 'bg-rose-500 text-white shadow-xs' : 'text-slate-700 hover:bg-slate-200'}`}
+                        className={`flex-1 py-1.5 px-3 rounded-lg text-center transition-all cursor-pointer ${activeSelfExamMode === 'lying' ? 'bg-rose-500 dark:bg-rose-950/40 text-white shadow-xs' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200'}`}
                       >
                         {language === 'ar' ? '٣. وضعية الاستلقاء' : '3. Lying Down'}
                       </button>
@@ -510,16 +510,16 @@ export default function WomensHealthSection() {
                               {mirrorSteps.map((step) => (
                                 <div key={step.id} className="border border-slate-200/80 rounded-2xl p-5 hover:border-rose-400 transition-colors bg-slate-50/20">
                                   <div className="space-y-2">
-                                    <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 flex items-center gap-2">
-                                      <span className="w-5 h-5 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center font-mono font-black text-[10px]">
+                                    <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                                      <span className="w-5 h-5 rounded-full bg-rose-50 dark:bg-rose-950/40 text-rose-600 flex items-center justify-center font-mono font-black text-[10px]">
                                         {step.id}
                                       </span>
                                       <span>{language === 'ar' ? step.titleAr : step.titleEn}</span>
                                     </h5>
-                                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                                       {language === 'ar' ? step.descAr : step.descEn}
                                     </p>
-                                    <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-600 leading-relaxed font-bold pr-1.5" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                                    <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-bold pe-1.5" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                                       {(language === 'ar' ? step.bulletsAr : step.bulletsEn).map((bullet, bIdx) => (
                                         <li key={bIdx}>{bullet}</li>
                                       ))}
@@ -540,7 +540,7 @@ export default function WomensHealthSection() {
                             transition={{ duration: 0.15 }}
                             className="space-y-5"
                           >
-                            <div className="bg-rose-50/50 border border-rose-100/50 rounded-2xl p-4 text-xs text-rose-900 leading-relaxed">
+                            <div className="bg-rose-50/50 dark:bg-rose-950/40 border border-rose-100/50 dark:border-rose-900/60 rounded-2xl p-4 text-xs text-rose-900 dark:text-rose-200 leading-relaxed">
                               {language === 'ar' 
                                 ? '💡 الفحص بالتحسس اللمسي تحت الدش مرن للغاية ويكشف الكتل النسيجية الدقيقة والصلبة بسبب تراجع الاحتكاك بفضل المياه والصابون.'
                                 : '💡 Examination under soapy water makes it incredibly easy for finger pads to isolate persistent irregularities.'}
@@ -549,16 +549,16 @@ export default function WomensHealthSection() {
                               {showerSteps.map((step) => (
                                 <div key={step.id} className="border border-slate-200/80 rounded-2xl p-5 hover:border-rose-400 transition-colors bg-slate-50/20">
                                   <div className="space-y-2">
-                                    <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 flex items-center gap-2">
-                                      <span className="w-5 h-5 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center font-mono font-black text-[10px]">
+                                    <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                                      <span className="w-5 h-5 rounded-full bg-rose-50 dark:bg-rose-950/40 text-rose-600 flex items-center justify-center font-mono font-black text-[10px]">
                                         {step.id}
                                       </span>
                                       <span>{language === 'ar' ? step.titleAr : step.titleEn}</span>
                                     </h5>
-                                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                                       {language === 'ar' ? step.descAr : step.descEn}
                                     </p>
-                                    <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-600 leading-relaxed font-bold pr-1.5" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                                    <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-bold pe-1.5" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                                       {(language === 'ar' ? step.bulletsAr : step.bulletsEn).map((bullet, bIdx) => (
                                         <li key={bIdx}>{bullet}</li>
                                       ))}
@@ -579,7 +579,7 @@ export default function WomensHealthSection() {
                             transition={{ duration: 0.15 }}
                             className="space-y-5"
                           >
-                            <div className="bg-rose-50/50 border border-rose-100/50 rounded-2xl p-4 text-xs text-rose-900 leading-relaxed">
+                            <div className="bg-rose-50/50 dark:bg-rose-950/40 border border-rose-100/50 dark:border-rose-900/60 rounded-2xl p-4 text-xs text-rose-900 dark:text-rose-200 leading-relaxed">
                               {language === 'ar' 
                                 ? '💡 يوصى بوضعية الاستلقاء بشدة على وجه خاص إذا كان حجم الصدر ممتلئاً أو كبيراً، حيث تساهم الجاذبية في تسوية النسيج وضغطه بالتساوي على القفص الصدري لتسهيل كشف العقد.'
                                 : '💡 Lying flat is strongly advised for larger breasts, as gravity flattens the glandular architecture across the rib cage uniformly.'}
@@ -588,16 +588,16 @@ export default function WomensHealthSection() {
                               {lyingSteps.map((step) => (
                                 <div key={step.id} className="border border-slate-200/80 rounded-2xl p-5 hover:border-rose-400 transition-colors bg-slate-50/20">
                                   <div className="space-y-2">
-                                    <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 flex items-center gap-2">
-                                      <span className="w-5 h-5 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center font-mono font-black text-[10px]">
+                                    <h5 className="font-display font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                                      <span className="w-5 h-5 rounded-full bg-rose-50 dark:bg-rose-950/40 text-rose-600 flex items-center justify-center font-mono font-black text-[10px]">
                                         {step.id}
                                       </span>
                                       <span>{language === 'ar' ? step.titleAr : step.titleEn}</span>
                                     </h5>
-                                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                                       {language === 'ar' ? step.descAr : step.descEn}
                                     </p>
-                                    <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-600 leading-relaxed font-bold pr-1.5" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                                    <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-bold pe-1.5" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                                       {(language === 'ar' ? step.bulletsAr : step.bulletsEn).map((bullet, bIdx) => (
                                         <li key={bIdx}>{bullet}</li>
                                       ))}
@@ -612,11 +612,11 @@ export default function WomensHealthSection() {
                     </div>
 
                     {/* How to act upon lumps */}
-                    <div className="p-4 rounded-xl border border-rose-100 bg-rose-50/20 space-y-1">
-                      <h6 className="font-display font-extrabold text-[11px] text-rose-800 uppercase tracking-wider">
+                    <div className="p-4 rounded-xl border border-rose-100 dark:border-rose-900/60 bg-rose-50/20 dark:bg-rose-950/40 space-y-1">
+                      <h6 className="font-display font-extrabold text-[11px] text-rose-800 dark:text-rose-200 uppercase tracking-wider">
                         {language === 'ar' ? '⚠️ ماذا تفعلين إذا تحسستِ كتلة أو تضخماً؟' : '⚠️ What to do if you find a lump?'}
                       </h6>
-                      <p className="text-[11px] text-slate-700 leading-relaxed">
+                      <p className="text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed">
                         {language === 'ar'
                           ? 'تنفسي بعمق، لا داعي للذعر؛ فـ ٨ من أصل ١٠ كتل مكتشفة تنتهي لكونها تكيسات مائية حميدة أو تغيرات طبيعية بنسيج غدد الحليب. كل ما عليكِ هو مراجعة أقرب مجمع صحي أو طبيبة اختصاصية لتطبيق الفحص الكلينيكي وصورة الموجات الصوتية (التلفزيون) للتأكد المطمئن والكامل.'
                           : 'Stay calm. 80% of lumps are harmless benign cysts or hormonal growths. Simply visit your healthcare facility to rule out any risk with an ultrasound or clinical check.'}
@@ -642,14 +642,14 @@ export default function WomensHealthSection() {
                 {/* Intro, definition & stats */}
                 <div className="lg:col-span-1 space-y-6">
                   {/* clinical background card */}
-                  <div className="bg-rose-50 border border-rose-100 rounded-3xl p-6 space-y-3">
-                    <span className="text-[10px] bg-rose-500 text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider inline-block">
+                  <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 rounded-3xl p-6 space-y-3">
+                    <span className="text-[10px] bg-rose-500 dark:bg-rose-950/40 text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider inline-block">
                       {language === 'ar' ? 'فحص عنق الرحم (Pap Smear)' : 'Cervical Cancer Screening'}
                     </span>
-                    <h3 className="font-display font-black text-rose-900 text-base sm:text-lg leading-snug">
+                    <h3 className="font-display font-black text-rose-900 dark:text-rose-200 text-base sm:text-lg leading-snug">
                       {language === 'ar' ? 'سرطان عنق الرحم: الوقاية تبدأ بمسحة بسيطة!' : 'Highly Preventable Disease'}
                     </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                       {language === 'ar' 
                         ? 'يعتبر من أكثر سرطانات الجهاز التناسلي النسائي التي يمكن كشف تغيراتها السابقة للمرض بسهولة بالغة. فحص خلايا منطقة عنق الرحم يحدد وجود أي امتداد لخلل خلوي قبل تحوله الكلي بسنوات عديدة.'
                         : 'Cervical cancer develops slow and silent, taking years to progress. A timely routine Pap smear pinpoints pre-cancerous cellular variants early.'}
@@ -657,18 +657,18 @@ export default function WomensHealthSection() {
                   </div>
 
                   {/* Causes and HPV block */}
-                  <div className="bg-white border border-slate-100 rounded-3xl p-5 sm:p-6 space-y-3">
-                    <h4 className="font-display font-bold text-xs sm:text-sm text-slate-800 flex items-center gap-2">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-3">
+                    <h4 className="font-display font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 flex items-center gap-2">
                       <Info className="w-4 h-4 text-rose-500" />
                       <span>{language === 'ar' ? 'السبب الأهم والمحفز الرئيسي:' : 'Primary Biological Cause:'}</span>
                     </h4>
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                       {language === 'ar' 
                         ? 'تُعزى الغالبية العظمى لسرطان عنق الرحم (أكثر من ٩٥٪) إلى الإصابة المزمنة بالأنماط عالية الخطورة من فيروس الورم الحليمي البشري (HPV) الذي ينتقل بالاتصال.'
                         : 'Over 95% of cervical cancer clinical cases trace back directly to high-risk subtypes of the Human Papillomavirus (HPV).'}
                     </p>
-                    <div className="p-3.5 bg-slate-50 rounded-xl space-y-2 text-[11px] text-slate-600">
-                      <strong className="text-slate-800">{language === 'ar' ? 'عوامل تزيد خطر الإصابة بالعدوى ونشاطها:' : 'Additional Risk Factors:'}</strong>
+                    <div className="p-3.5 bg-slate-50 dark:bg-[#0f1717] rounded-xl space-y-2 text-[11px] text-slate-600 dark:text-slate-300">
+                      <strong className="text-slate-800 dark:text-slate-100">{language === 'ar' ? 'عوامل تزيد خطر الإصابة بالعدوى ونشاطها:' : 'Additional Risk Factors:'}</strong>
                       <ul className="list-disc list-inside space-y-1 leading-relaxed">
                         <li>{language === 'ar' ? 'العلاقات والنشاط الجنسي المبكر خارج إطار الزواج.' : 'Early or unprotected intercourse outside marriage.'}</li>
                         <li>{language === 'ar' ? 'تعدد شركاء العلاقة الزوجية أو إصابة الشريك بعدوى نشطة.' : 'Partner exposure to multiple risk profiles.'}</li>
@@ -683,15 +683,15 @@ export default function WomensHealthSection() {
                 {/* Right / Pap smear process & Prep */}
                 <div className="lg:col-span-2 space-y-6">
                   {/* Detailed Pap smear guide */}
-                  <div className="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 space-y-6">
-                    <div className="space-y-1.5 text-right sm:text-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-                      <span className="text-[10px] bg-rose-50 text-rose-600 px-3 py-1 rounded-full font-bold uppercase tracking-wider inline-block">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div className="space-y-1.5 text-end sm:text-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                      <span className="text-[10px] bg-rose-50 dark:bg-rose-950/40 text-rose-600 px-3 py-1 rounded-full font-bold uppercase tracking-wider inline-block">
                         {language === 'ar' ? 'بروتوكول مسحة عنق الرحم' : 'Standard PAP Smear Protocol'}
                       </span>
-                      <h4 className="font-display font-black text-rose-900 text-sm sm:text-base leading-snug">
+                      <h4 className="font-display font-black text-rose-900 dark:text-rose-200 text-sm sm:text-base leading-snug">
                         {language === 'ar' ? 'ما هي مسحة عنق الرحم؟ وكيف يجري التحضير لها؟' : 'How is a Pap Smear Done & Prepared?'}
                       </h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                         {language === 'ar'
                           ? 'هي فحص روتيني وعلاجي يوصي به الأطباء لجميع المتزوجات ابتداءً من عمر ٢٥ سنة إلى ٤٩ سنة، ويجب تكراره دورياً بانتظام كل ٣ إلى ٥ سنوات لبلوغ الأمان الكامل.'
                           : 'A painless preventive sample collected dynamically from your cervical surface, recommended for married women age 25 to 49, repeated every 3 to 5 years.'}
@@ -700,11 +700,11 @@ export default function WomensHealthSection() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Precautions & Preparation */}
-                      <div className="bg-slate-50/50 border border-slate-100 p-5 rounded-2xl space-y-3.5">
-                        <h5 className="font-display font-bold text-xs text-slate-800 border-r-3 border-rose-500 pr-2 inline-block">
+                      <div className="bg-slate-50/50 dark:bg-[#0f1717] border border-slate-100 dark:border-slate-800 p-5 rounded-2xl space-y-3.5">
+                        <h5 className="font-display font-bold text-xs text-slate-800 dark:text-slate-100 border-e-3 border-rose-500 pe-2 inline-block">
                           {language === 'ar' ? 'التحضير والاشتراطات قبل الفحص:' : 'Required Screening Preparations:'}
                         </h5>
-                        <ul className="list-decimal list-inside space-y-2 text-[11px] text-slate-700 leading-relaxed font-semibold">
+                        <ul className="list-decimal list-inside space-y-2 text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed font-semibold">
                           <li>
                             {language === 'ar' 
                               ? 'موعد الفحص المختار: يجب أن يكون بعد انتهاء الدورة الشهرية بخمسة أيام على الأقل.' 
@@ -729,25 +729,25 @@ export default function WomensHealthSection() {
                       </div>
 
                       {/* What happens during testing */}
-                      <div className="bg-slate-50/50 border border-slate-100 p-5 rounded-2xl space-y-3.5">
-                        <h5 className="font-display font-bold text-xs text-slate-800 border-r-3 border-rose-500 pr-2 inline-block">
+                      <div className="bg-slate-50/50 dark:bg-[#0f1717] border border-slate-100 dark:border-slate-800 p-5 rounded-2xl space-y-3.5">
+                        <h5 className="font-display font-bold text-xs text-slate-800 dark:text-slate-100 border-e-3 border-rose-500 pe-2 inline-block">
                           {language === 'ar' ? 'خطوات إجراء الفحص بالمركز الصحي:' : 'The Clinical Procedure Steps:'}
                         </h5>
-                        <ol className="list-decimal list-inside space-y-2 text-[11px] text-slate-700 leading-relaxed">
+                        <ol className="list-decimal list-inside space-y-2 text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed">
                           <li>
-                            <strong className="text-slate-800">{language === 'ar' ? 'الوضعية المريحة:' : 'Comfortable alignment:'} </strong>
+                            <strong className="text-slate-800 dark:text-slate-100">{language === 'ar' ? 'الوضعية المريحة:' : 'Comfortable alignment:'} </strong>
                             {language === 'ar' ? 'تستلقي السيدة فوق سرير الفحص المعتدل الاستقرار وبمنتهى الاسترخاء.' : 'Client lies relaxed on the clinical bed.'}
                           </li>
                           <li>
-                            <strong className="text-slate-800">{language === 'ar' ? 'توسيع الرؤية:' : 'Speculum placement:'} </strong>
+                            <strong className="text-slate-800 dark:text-slate-100">{language === 'ar' ? 'توسيع الرؤية:' : 'Speculum placement:'} </strong>
                             {language === 'ar' ? 'تدخل الطبيبة أداة بلاستيكية طبية ناعمة للاستكشاف لرؤية وتحديد جدار عنق الرحم بسلاسة.' : 'Clinician guides a sterile speculum (plastic/metal) gently.'}
                           </li>
                           <li>
-                            <strong className="text-slate-800">{language === 'ar' ? 'أخذ العينة الفراشية:' : 'Soft brush sweep:'} </strong>
+                            <strong className="text-slate-800 dark:text-slate-100">{language === 'ar' ? 'أخذ العينة الفراشية:' : 'Soft brush sweep:'} </strong>
                             {language === 'ar' ? 'تجمع خلايا سطحية رقيقة بفرشاة بالغة الصغر والنعومة دون أدنى شعور بالألم أو تسببه لخدوش.' : 'A tiny, extra-soft screening brush sweeps cells painlessly.'}
                           </li>
                           <li>
-                            <strong className="text-slate-800">{language === 'ar' ? 'الإرسال للمختبر:' : 'Lab transit:'} </strong>
+                            <strong className="text-slate-800 dark:text-slate-100">{language === 'ar' ? 'الإرسال للمختبر:' : 'Lab transit:'} </strong>
                             {language === 'ar' ? 'توضع المسحة في وعاء سائل خاص وترسل للمختبر الباثولوجي المعتمد لتقصي الخلايا.' : 'The collected sample goes to pathologist labs in minutes.'}
                           </li>
                         </ol>
@@ -755,17 +755,17 @@ export default function WomensHealthSection() {
                     </div>
 
                     {/* After effects & Results meaning */}
-                    <div className="bg-rose-500/5 border border-rose-100 rounded-2xl p-5 space-y-3.5">
-                      <h5 className="font-display font-bold text-xs text-rose-900">
+                    <div className="bg-rose-500/5 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 rounded-2xl p-5 space-y-3.5">
+                      <h5 className="font-display font-bold text-xs text-rose-900 dark:text-rose-200">
                         {language === 'ar' ? '💡 قراءة وفهم النتائج والآثار الجانبية:' : '💡 Understanding Normal vs Abnormal Results & Side Effects:'}
                       </h5>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[11px] text-slate-700 leading-relaxed">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed">
                         <div className="space-y-1">
-                          <strong className="text-slate-800">{language === 'ar' ? 'الآثار الجانبية الممكنة:' : 'Mild Side Effects:'}</strong>
+                          <strong className="text-slate-800 dark:text-slate-100">{language === 'ar' ? 'الآثار الجانبية الممكنة:' : 'Mild Side Effects:'}</strong>
                           <p>{language === 'ar' ? 'لا تعاني الغالبية من أي عرض، لكن نزول قطرات دم طفيفة ومؤقتة تتبدد خلال يومين هو أمر طبيعي وفسيولوجي كلياً ولا يحمل دافعاً للقلق.' : 'Most experience no symptoms; negligible spot bleeding wrapping up in 48 hours is perfectly benign.'}</p>
                         </div>
                         <div className="space-y-1">
-                          <strong className="text-slate-800">{language === 'ar' ? 'تفسير طبيب المختبر:' : 'Decoding the Lab Outcome:'}</strong>
+                          <strong className="text-slate-800 dark:text-slate-100">{language === 'ar' ? 'تفسير طبيب المختبر:' : 'Decoding the Lab Outcome:'}</strong>
                           <p>{language === 'ar' ? 'النتيجة الطبيعية تعني تكرار المسحة بعد ٣ سنوات. النتيجة غير الطبيعية تعني مجرد وجود التهابات أو خلايا نشطة تتطلب تفقد المتابعة قبل تحولها لسرطان.' : 'Normal results mean a standard 3-year track. Abnormal results mean simple localized changes requiring care.'}</p>
                         </div>
                       </div>
@@ -790,14 +790,14 @@ export default function WomensHealthSection() {
                 {/* Definition, Family support & HRT */}
                 <div className="lg:col-span-1 space-y-6">
                   {/* definition card */}
-                  <div className="bg-rose-50 border border-rose-100 rounded-3xl p-6 space-y-3">
-                    <span className="text-[10px] bg-rose-500 text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider inline-block">
+                  <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 rounded-3xl p-6 space-y-3">
+                    <span className="text-[10px] bg-rose-500 dark:bg-rose-950/40 text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider inline-block">
                       {language === 'ar' ? 'تعريف طبي موثق وممكّن' : 'Medical Classification'}
                     </span>
-                    <h3 className="font-display font-black text-rose-900 text-base sm:text-lg leading-snug">
+                    <h3 className="font-display font-black text-rose-900 dark:text-rose-200 text-base sm:text-lg leading-snug">
                       {language === 'ar' ? 'سن الأمان: مطلع مرحلة الراحة والعطاء والتميز' : 'Menopause: Transition to Wisdom'}
                     </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                       {language === 'ar' 
                         ? 'تؤكد التوجيهات الطبية والإرشادية المعتمدة أن تسميتها هي \"سن الأمان\" لتلافي الاسم الخاطئ السلبي (سن اليأس). هي قفزة انتقالية تفاعلية فطرية وطبيعية بعد توقف المبيض وعمليات نزف الدورة لـ ١٢ شهراً متتالياً، تقع عادة بين سن ٤١ - ٥٥ عاماً.'
                         : 'Commonly known as the Golden Age. Formally designated Menopause, diagnosed clinically after 12 consecutive months of menstrual absence.'}
@@ -805,11 +805,11 @@ export default function WomensHealthSection() {
                   </div>
 
                   {/* Family and Social role */}
-                  <div className="bg-white border border-slate-100 rounded-3xl p-5 sm:p-6 space-y-3">
-                    <h4 className="font-display font-bold text-xs sm:text-sm text-slate-800">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-3">
+                    <h4 className="font-display font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">
                       {language === 'ar' ? 'دور الأسرة والزوج الداعم والمجتمع:' : 'Essential Spousal & Family Support:'}
                     </h4>
-                    <p className="text-xs text-slate-700 leading-relaxed">
+                    <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
                       {language === 'ar' 
                         ? 'تأقلم وتكامل المرأة مع التغيرات الحركية والهرمونية يرتبط ارتباطاً وثيقاً بتقدير من حولها وعائلتها (خاصة الزوج). توفير مساحة هادئة واسترخاء، وتجنب اللوم على تقلبات المزاج ومشاكل التوتر يضمن استقراراً نفسياً وجسدياً فائقاً.'
                         : 'Successful resolution of emotional and biological changes depends majorly on close spousal warmth and emotional validations from children.'}
@@ -817,17 +817,17 @@ export default function WomensHealthSection() {
                   </div>
 
                   {/* Hormone replacement brief */}
-                  <div className="bg-amber-500/5 border border-amber-200 rounded-3xl p-5 space-y-3">
-                    <h4 className="font-display font-black text-xs sm:text-sm text-amber-900 flex items-center gap-1.5">
-                      <HelpCircle className="w-4.5 h-4.5 text-amber-600" />
+                  <div className="bg-amber-500/5 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 rounded-3xl p-5 space-y-3">
+                    <h4 className="font-display font-black text-xs sm:text-sm text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
+                      <HelpCircle className="w-4.5 h-4.5 text-amber-600 dark:text-amber-300" />
                       <span>{language === 'ar' ? 'العلاج الهرموني البديل (HRT):' : 'Hormone Replacement Therapy (HRT):'}</span>
                     </h4>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                       {language === 'ar' 
                         ? 'يقوم على تعويض نقص الأستروجين والبروجسترون للحد من شدة الفورات الساخنة وتفتت نسيج العظام، لكن لابد من استشارة سريرية دقيقة مسبقة قبل تناولها لتفادي المخاطر النسبية.'
                         : 'Compensates low estrogen to curb flash currents and counter bone mineral attrition.'}
                     </p>
-                    <ul className="list-disc list-inside space-y-1 text-[10px] text-slate-600 leading-relaxed font-semibold">
+                    <ul className="list-disc list-inside space-y-1 text-[10px] text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
                       <li>{language === 'ar' ? 'يستمر العلاج من ٢-٤ سنوات لتخفيف الأعراض الحادة.' : 'Therapy typically runs for 2-4 years.'}</li>
                       <li>{language === 'ar' ? 'يتوجب إجراء مسحة عنق رحم وماموجرام سنوي قبل وخلاله.' : 'Prior Pap and mammograms are mandatory.'}</li>
                     </ul>
@@ -837,12 +837,12 @@ export default function WomensHealthSection() {
                 {/* Right Column / Interactive symptoms & clinical solution grid */}
                 <div className="lg:col-span-2 space-y-6">
                   {/* Grid layout title banner */}
-                  <div className="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 space-y-6">
-                    <div className="space-y-1 text-right sm:text-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-                      <span className="text-[10px] bg-rose-50 text-rose-600 px-3 py-1 rounded-full font-bold uppercase tracking-wider inline-block">
+                  <div className="bg-white dark:bg-[#162222] border border-slate-100 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div className="space-y-1 text-end sm:text-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                      <span className="text-[10px] bg-rose-50 dark:bg-rose-950/40 text-rose-600 px-3 py-1 rounded-full font-bold uppercase tracking-wider inline-block">
                         {language === 'ar' ? 'مستشاركِ الصحي لسن الأمان' : 'Interactive Menopause Clinician'}
                       </span>
-                      <h4 className="font-display font-black text-slate-800 text-sm sm:text-base">
+                      <h4 className="font-display font-black text-slate-800 dark:text-slate-100 text-sm sm:text-base">
                         {language === 'ar' ? 'التعامل مع الأعراض: اختاري العرض لمعرفة المشورة والحل الطبي' : 'Symptom Guide: Click any dynamic marker to view certified clinical solutions'}
                       </h4>
                     </div>
@@ -858,8 +858,8 @@ export default function WomensHealthSection() {
                             onClick={() => setActiveSymptom(symptom.id)}
                             className={`flex items-center gap-2 py-2 px-3 sm:px-4 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                               isSelected 
-                                ? 'bg-rose-500 text-white border-rose-500 shadow-xs' 
-                                : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                                ? 'bg-rose-500 dark:bg-rose-950/40 text-white border-rose-500 shadow-xs' 
+                                : 'bg-slate-50 dark:bg-[#0f1717] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100'
                             }`}
                           >
                             <Icon className="w-4 h-4" />
@@ -883,32 +883,32 @@ export default function WomensHealthSection() {
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -10 }}
                               transition={{ duration: 0.15 }}
-                              className="border border-rose-100 bg-rose-500/5 rounded-2xl p-5 sm:p-6 space-y-4"
+                              className="border border-rose-100 dark:border-rose-900/60 bg-rose-500/5 dark:bg-rose-950/40 rounded-2xl p-5 sm:p-6 space-y-4"
                             >
                               <div className="flex items-start gap-4">
-                                <span className="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                                <span className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 flex items-center justify-center shrink-0">
                                   <Icon className="w-5 h-5" />
                                 </span>
-                                <div className="space-y-1 text-right sm:text-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-                                  <h5 className="font-display font-black text-slate-800 text-xs sm:text-sm">
+                                <div className="space-y-1 text-end sm:text-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                                  <h5 className="font-display font-black text-slate-800 dark:text-slate-100 text-xs sm:text-sm">
                                     {language === 'ar' ? currentSymptom.titleAr : currentSymptom.titleEn}
                                   </h5>
-                                  <p className="text-[11px] text-slate-500 leading-relaxed font-semibold">
+                                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">
                                     {language === 'ar' ? currentSymptom.descAr : currentSymptom.descEn}
                                   </p>
                                 </div>
                               </div>
 
-                              <div className="border-t border-rose-100/50 pt-4 space-y-3">
-                                <h6 className="font-display font-extrabold text-[11px] text-slate-700 uppercase tracking-wider">
+                              <div className="border-t border-rose-100/50 dark:border-rose-900/60 pt-4 space-y-3">
+                                <h6 className="font-display font-extrabold text-[11px] text-slate-700 dark:text-slate-200 uppercase tracking-wider">
                                   {language === 'ar' ? '🛡️ المشورة والتعديلات الحياتية المقترحة للحل:' : '🛡️ Certified Clinical Solutions & Adjustments:'}
                                 </h6>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                   {(language === 'ar' ? currentSymptom.solutionsAr : currentSymptom.solutionsEn).map((solution, sIdx) => (
-                                    <div key={sIdx} className="bg-white border border-slate-100/80 p-3.5 rounded-xl flex gap-2.5 items-start">
+                                    <div key={sIdx} className="bg-white dark:bg-[#162222] border border-slate-100/80 p-3.5 rounded-xl flex gap-2.5 items-start">
                                       <CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                                      <span className="text-[11px] text-slate-700 leading-relaxed font-medium">
+                                      <span className="text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
                                         {solution}
                                       </span>
                                     </div>
@@ -922,8 +922,8 @@ export default function WomensHealthSection() {
                     </div>
 
                     {/* Pre-clinical check requirements summary */}
-                    <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-[11px] text-slate-600">
-                      <strong className="text-slate-800">{language === 'ar' ? '📋 الفحوصات الأساسية لتأمين سن الأمان الذهبي (قبل بدء العلاج):' : '📋 Vital Clinical Screens for Golden Era Wellbeing:'}</strong>
+                    <div className="p-4 bg-slate-50 dark:bg-[#0f1717] border border-slate-200 dark:border-slate-800 rounded-xl space-y-2 text-[11px] text-slate-600 dark:text-slate-300">
+                      <strong className="text-slate-800 dark:text-slate-100">{language === 'ar' ? '📋 الفحوصات الأساسية لتأمين سن الأمان الذهبي (قبل بدء العلاج):' : '📋 Vital Clinical Screens for Golden Era Wellbeing:'}</strong>
                       <p className="leading-relaxed">
                         {language === 'ar' 
                           ? 'استشيري طبيبتكِ لإجراء الفحوصات الأساسية سنوياً: فحص ضغط الدم، قياس الوزن، تحليل دهون الدم، مسحة عنق رحم دورية، وأشعة الماموجرام السنوية.'

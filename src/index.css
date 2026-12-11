@@ -41,6 +41,18 @@
   --color-clay-400: #d99a5b;
   --color-clay-500: #cc843c;
   --color-clay-600: #a86829;
+  --color-clay-700: #8c5319;
+
+  --color-surface-ivory: #faf9f5;
+  --color-ink: #1f2a2a;
+  --color-ink-muted: #475858;
+  --color-dark-bg: #0f1717;
+  --color-dark-surface: #162222;
+  --color-dark-elevated: #1c2b2b;
+
+  --color-status-success: #1d6b52;
+  --color-status-caution: #8c5319;
+  --color-status-urgent: #9f1239;
 }
 
 @layer base {
@@ -48,6 +60,7 @@
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   @media (max-width: 640px) {
@@ -63,6 +76,7 @@
     font-weight: 500;
     line-height: 1.7;
     scroll-behavior: smooth;
+    overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

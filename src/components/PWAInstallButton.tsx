@@ -45,7 +45,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           className={`bg-gradient-to-br from-[#095c5c] to-[#063f3f] text-white p-5 rounded-2xl shadow-md border border-teal-700/40 relative overflow-hidden ${className}`}
           dir={language === 'ar' ? 'rtl' : 'ltr'}
         >
-          <div className="absolute -left-6 -bottom-6 w-32 h-32 bg-white/5 rounded-full pointer-events-none" />
+          <div className="absolute -start-6 -bottom-6 w-32 h-32 bg-white/5 rounded-full pointer-events-none" />
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center border border-white/20 text-[#cc843c] flex-shrink-0">
@@ -79,7 +79,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
       ) : variant === 'badge' ? (
         <button
           onClick={handleInstallClick}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50 hover:bg-teal-100 text-[#095c5c] border border-teal-200/80 text-xs font-bold transition-all shadow-2xs hover:shadow-xs cursor-pointer ${className}`}
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 text-[#095c5c] border border-teal-200/80 dark:border-teal-900 text-xs font-bold transition-all shadow-2xs hover:shadow-xs cursor-pointer ${className}`}
           title={label}
         >
           <Smartphone className="w-3.5 h-3.5 text-[#095c5c]" />
@@ -102,24 +102,24 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 transition-all opacity-100 duration-200"
           dir={language === 'ar' ? 'rtl' : 'ltr'}
         >
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-slate-200 text-slate-800 relative">
+          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#162222] p-6 shadow-2xl border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 relative">
             <button
               onClick={() => setShowGuide(false)}
-              className="absolute top-4 left-4 rtl:left-4 rtl:right-auto ltr:right-4 ltr:left-auto p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+              className="absolute top-4 start-4 p-1.5 rounded-lg text-slate-400 dark:text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-[#095c5c] flex-shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-teal-50 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900 flex items-center justify-center text-[#095c5c] flex-shrink-0">
                 <Smartphone className="w-6 h-6" />
               </div>
               <div>
                 <h3 className="text-base font-extrabold text-[#095c5c]">
                   {language === 'ar' ? 'تثبيت منصة بُشرى كتطبيق هاتف' : 'Install Bushra App on Your Phone'}
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {language === 'ar' ? 'خطوات بسيطة وسريعة بدون متجر' : 'Quick simple steps without store accounts'}
                 </p>
               </div>
@@ -127,46 +127,46 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
             {isIOS ? (
               /* iOS Safari instructions */
-              <div className="space-y-3 my-4 bg-slate-50 p-4 rounded-xl border border-slate-100 text-xs sm:text-sm">
+              <div className="space-y-3 my-4 bg-slate-50 dark:bg-[#0f1717] p-4 rounded-xl border border-slate-100 dark:border-slate-800 text-xs sm:text-sm">
                 <div className="flex items-start gap-3">
                   <div className="w-6 h-6 rounded-full bg-brand-100 text-[#095c5c] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                     1
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-800">
+                    <p className="font-semibold text-slate-800 dark:text-slate-100">
                       {language === 'ar' ? 'اضغط على زر المشاركة (Share)' : 'Tap the Share icon'}
                     </p>
-                    <p className="text-slate-500 text-xs mt-0.5 flex items-center gap-1">
+                    <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5 flex items-center gap-1">
                       <Share2 className="w-3.5 h-3.5 inline text-[#095c5c]" />
                       {language === 'ar' ? 'الموجود أسفل متصفح Safari' : 'At the bottom toolbar in Safari'}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 pt-2 border-t border-slate-200/60">
+                <div className="flex items-start gap-3 pt-2 border-t border-slate-200/60 dark:border-slate-800">
                   <div className="w-6 h-6 rounded-full bg-brand-100 text-[#095c5c] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                     2
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-800">
+                    <p className="font-semibold text-slate-800 dark:text-slate-100">
                       {language === 'ar' ? 'اختر "إضافة إلى الصفحة الرئيسية"' : 'Select "Add to Home Screen"'}
                     </p>
-                    <p className="text-slate-500 text-xs mt-0.5 flex items-center gap-1">
+                    <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5 flex items-center gap-1">
                       <PlusSquare className="w-3.5 h-3.5 inline text-[#cc843c]" />
                       {language === 'ar' ? 'مرر للأسفل واضغط على هذا الخيار' : 'Scroll down the share sheet and tap it'}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 pt-2 border-t border-slate-200/60">
-                  <div className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
+                <div className="flex items-start gap-3 pt-2 border-t border-slate-200/60 dark:border-slate-800">
+                  <div className="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                     3
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-800">
+                    <p className="font-semibold text-slate-800 dark:text-slate-100">
                       {language === 'ar' ? 'اضغط "إضافة" (Add) في الزاوية العلوية' : 'Tap "Add" in the top-right corner'}
                     </p>
-                    <p className="text-slate-500 text-xs mt-0.5">
+                    <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">
                       {language === 'ar' ? 'سيظهر التطبيق فوراً بين تطبيقات هاتفك كأيقونة مستقلة.' : 'The app icon will immediately appear on your home screen.'}
                     </p>
                   </div>
@@ -174,30 +174,30 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               </div>
             ) : (
               /* Android / Chrome / Edge instructions */
-              <div className="space-y-3 my-4 bg-slate-50 p-4 rounded-xl border border-slate-100 text-xs sm:text-sm">
+              <div className="space-y-3 my-4 bg-slate-50 dark:bg-[#0f1717] p-4 rounded-xl border border-slate-100 dark:border-slate-800 text-xs sm:text-sm">
                 <div className="flex items-start gap-3">
                   <div className="w-6 h-6 rounded-full bg-brand-100 text-[#095c5c] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                     1
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-800">
+                    <p className="font-semibold text-slate-800 dark:text-slate-100">
                       {language === 'ar' ? 'افتح قائمة خيارات المتصفح (⋮)' : 'Open the browser menu (⋮)'}
                     </p>
-                    <p className="text-slate-500 text-xs mt-0.5">
+                    <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">
                       {language === 'ar' ? 'في الزاوية العلوية للمتصفح' : 'In the top corner of Chrome or Edge'}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 pt-2 border-t border-slate-200/60">
+                <div className="flex items-start gap-3 pt-2 border-t border-slate-200/60 dark:border-slate-800">
                   <div className="w-6 h-6 rounded-full bg-brand-100 text-[#095c5c] flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                     2
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-800">
+                    <p className="font-semibold text-slate-800 dark:text-slate-100">
                       {language === 'ar' ? 'اختر "تثبيت التطبيق" أو "إضافة للشاشة الرئيسية"' : 'Select "Install app" or "Add to Home screen"'}
                     </p>
-                    <p className="text-slate-500 text-xs mt-0.5">
+                    <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">
                       {language === 'ar' ? 'ستتم إضافة التطبيق بشاشة كاملة وبدون أشرطة التصفح.' : 'App installs in standalone native display mode.'}
                     </p>
                   </div>
@@ -205,8 +205,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               </div>
             )}
 
-            <div className="flex items-center gap-2 text-[11px] text-teal-800 bg-teal-50/80 p-2.5 rounded-lg border border-teal-100 mb-4">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+            <div className="flex items-center gap-2 text-[11px] text-teal-800 dark:text-teal-300 bg-teal-50/80 dark:bg-teal-950/50 p-2.5 rounded-lg border border-teal-100 dark:border-teal-900 mb-4">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-300 flex-shrink-0" />
               <span>
                 {language === 'ar'
                   ? 'يعمل التطبيق بدون الحاجة لإنترنت للتصفح السريع ويحفظ استهلاك البيانات.'

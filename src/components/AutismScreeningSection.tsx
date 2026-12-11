@@ -321,26 +321,26 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
   ];
 
   return (
-    <div className="space-y-8 transition-opacity text-slate-800" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="space-y-8 transition-opacity text-slate-800 dark:text-slate-100" dir={isRtl ? 'rtl' : 'ltr'}>
       
       {/* Upper Title and MOH Omani Partnership Banner */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-linear-to-r from-purple-500/10 via-indigo-500/5 to-white border border-purple-100 flex flex-col md:flex-row gap-6 items-center shadow-2xs">
-        <div className="p-4 rounded-3xl bg-purple-100 text-purple-600 flex-none scale-105">
+      <div className="p-6 sm:p-8 rounded-3xl bg-linear-to-r from-amber-500/10 via-teal-500/5 to-white border border-amber-100 dark:border-amber-900/60 flex flex-col md:flex-row gap-6 items-center shadow-2xs">
+        <div className="p-4 rounded-3xl bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex-none scale-105">
           <Brain className="w-10 h-10" />
         </div>
-        <div className="space-y-2 flex-1 text-center md:text-right">
+        <div className="space-y-2 flex-1 text-center md:text-start">
           <div className="flex flex-wrap gap-2 items-center justify-center md:justify-start">
-            <span className="text-[10px] font-extrabold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-md uppercase tracking-wider block">
+            <span className="text-[10px] font-extrabold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 rounded-md uppercase tracking-wider block">
               {language === 'en' ? 'Oman National Autism Program' : 'البرنامج الوطني للمسح المبكر عن اضطراب طيف التوحد'}
             </span>
-            <span className="text-[10px] font-bold text-slate-400">
+            <span className="text-[10px] font-bold text-slate-400 dark:text-slate-400">
               {language === 'en' ? 'SQUH & National Health Validated Version' : 'النسخة العمانية المعتمدة بالشراكة مع جامعة السلطان قابوس ٢٠١٦'}
             </span>
           </div>
-          <h3 className="font-display font-extrabold text-lg sm:text-xl md:text-2xl tracking-tight text-slate-900">
+          <h3 className="font-display font-extrabold text-lg sm:text-xl md:text-2xl tracking-tight text-slate-900 dark:text-slate-100">
             {language === 'en' ? 'M-CHAT/R TM - Omani Illustrated Screening Protocol' : 'مقياس M-CHAT/R لكشف التوحد وصعوبات التواصل آلياً'}
           </h3>
-          <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-light">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-light">
             {language === 'en'
               ? 'Calculate child autism coordinates electronically using the validated 20-item Modified Checklist for Autism in Toddlers. Review instant scores outlaid by clinical Low, Medium and High risk pathways of Omani hospitals.'
               : 'افحصي مهارات وليدكِ الاجتماعية والتواصلية آلياً عبر النسخة العُمانية المعززة بالدقة لمقياس M-CHAT/R المعترف به دولياً. يتيح لكِ البرنامج احتساب المجموع إلكترونياً وتفسير النتيجة بدقة مع شرح دقيق للإحالة والمستندات الطبية المطلوبة بالسرية.'}
@@ -350,33 +350,33 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
 
       {/* Info Stats bar */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-slate-50 border border-slate-100 p-4 rounded-2xl flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-purple-50 text-purple-600 shrink-0">
+        <div className="bg-slate-50 dark:bg-[#0f1717] border border-slate-100 dark:border-slate-800 p-4 rounded-2xl flex items-center gap-3">
+          <div className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 shrink-0">
             <Clock className="w-5 h-5" />
           </div>
           <div className="space-y-0.5">
-            <span className="text-[10px] text-slate-400 uppercase font-black block">{language === 'en' ? 'Quick Audit' : 'زمن الاستبيان'}</span>
-            <strong className="text-xs text-slate-800 font-bold block">{language === 'en' ? '5 - 10 Minutes' : '٥ - ١٠ دقائق كافية'}</strong>
+            <span className="text-[10px] text-slate-400 dark:text-slate-400 uppercase font-black block">{language === 'en' ? 'Quick Audit' : 'زمن الاستبيان'}</span>
+            <strong className="text-xs text-slate-800 dark:text-slate-100 font-bold block">{language === 'en' ? '5 - 10 Minutes' : '٥ - ١٠ دقائق كافية'}</strong>
           </div>
         </div>
         
-        <div className="bg-slate-50 border border-slate-100 p-4 rounded-2xl flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-teal-50 text-teal-700 shrink-0">
+        <div className="bg-slate-50 dark:bg-[#0f1717] border border-slate-100 dark:border-slate-800 p-4 rounded-2xl flex items-center gap-3">
+          <div className="p-2 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 shrink-0">
             <Calendar className="w-5 h-5" />
           </div>
           <div className="space-y-0.5">
-            <span className="text-[10px] text-slate-400 uppercase font-black block">{language === 'en' ? 'Target Age Window' : 'الفئة العمرية الدقيقة'}</span>
-            <strong className="text-xs text-slate-800 font-bold block">{language === 'en' ? '16 - 30 Months old' : 'بين عمر ١٦ إلى ٣٠ شهراً'}</strong>
+            <span className="text-[10px] text-slate-400 dark:text-slate-400 uppercase font-black block">{language === 'en' ? 'Target Age Window' : 'الفئة العمرية الدقيقة'}</span>
+            <strong className="text-xs text-slate-800 dark:text-slate-100 font-bold block">{language === 'en' ? '16 - 30 Months old' : 'بين عمر ١٦ إلى ٣٠ شهراً'}</strong>
           </div>
         </div>
 
-        <div className="bg-slate-50 border border-slate-100 p-4 rounded-2xl flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-sky-50 text-sky-700 shrink-0">
+        <div className="bg-slate-50 dark:bg-[#0f1717] border border-slate-100 dark:border-slate-800 p-4 rounded-2xl flex items-center gap-3">
+          <div className="p-2 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 shrink-0">
             <Lock className="w-5 h-5" />
           </div>
           <div className="space-y-0.5">
-            <span className="text-[10px] text-slate-400 uppercase font-black block">{language === 'en' ? 'Privacy Guarantee' : 'سرية الخصوصية والأمان'}</span>
-            <strong className="text-xs text-slate-800 font-bold block">{language === 'en' ? '100% Confidential locally' : 'سري وآمن بالكامل على متصفحكِ'}</strong>
+            <span className="text-[10px] text-slate-400 dark:text-slate-400 uppercase font-black block">{language === 'en' ? 'Privacy Guarantee' : 'سرية الخصوصية والأمان'}</span>
+            <strong className="text-xs text-slate-800 dark:text-slate-100 font-bold block">{language === 'en' ? '100% Confidential locally' : 'سري وآمن بالكامل على متصفحكِ'}</strong>
           </div>
         </div>
       </div>
@@ -388,26 +388,26 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
         <div className="lg:col-span-8 space-y-6">
           
           {/* Child Details Input Card */}
-          <div className="bg-white p-5 rounded-3xl border border-slate-200 space-y-4">
-            <h4 className="font-display font-extrabold text-sm sm:text-base text-slate-800 flex items-center gap-2">
-              <Baby className="w-5 h-5 text-purple-500" />
+          <div className="bg-white dark:bg-[#162222] p-5 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4">
+            <h4 className="font-display font-extrabold text-sm sm:text-base text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <Baby className="w-5 h-5 text-amber-700 dark:text-amber-300" />
               {language === 'en' ? 'Toddler Demographics' : 'بيانات الرضيع المرشح للمسح'}
             </h4>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-slate-600 block">{language === 'en' ? "Child's First Name:" : "اسم الطفل الأول:"}</label>
+                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 block">{language === 'en' ? "Child's First Name:" : "اسم الطفل الأول:"}</label>
                 <input
                   type="text"
                   placeholder={language === 'en' ? "e.g., Mazen" : "مثال: يوسف، فاطمة..."}
                   value={childName}
                   onChange={(e) => setChildName(e.target.value)}
-                  className="w-full text-xs font-medium border border-slate-200 px-3.5 py-2.5 rounded-xl bg-slate-50/50 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-purple-400 text-inherit"
+                  className="w-full text-xs font-medium border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#0f1717] hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-700 text-inherit"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-slate-600 block">{language === 'en' ? "Age in Months (16-30):" : "العمر بالشهور (بين ١٦ إلى ٣٠):"}</label>
+                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 block">{language === 'en' ? "Age in Months (16-30):" : "العمر بالشهور (بين ١٦ إلى ٣٠):"}</label>
                 <div className="flex gap-2 items-center">
                   <input
                     type="number"
@@ -415,16 +415,16 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
                     max={30}
                     value={ageMonths}
                     onChange={(e) => setAgeMonths(Math.max(0, parseInt(e.target.value) || 0))}
-                    className="w-full text-xs font-semibold border border-slate-200 px-3.5 py-2.5 rounded-xl bg-slate-50/50 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-purple-400 text-inherit"
+                    className="w-full text-xs font-semibold border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#0f1717] hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-700 text-inherit"
                   />
-                  <span className="text-xs text-slate-400 whitespace-nowrap">{language === 'en' ? 'Months' : 'شهراً'}</span>
+                  <span className="text-xs text-slate-400 dark:text-slate-400 whitespace-nowrap">{language === 'en' ? 'Months' : 'شهراً'}</span>
                 </div>
               </div>
             </div>
 
-            <div className={`p-3 bg-purple-500/5 rounded-xl border border-purple-100 flex gap-2.5 items-start ${isRtl ? 'text-right' : 'text-left'}`}>
-              <Info className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
-              <p className="text-[10px] sm:text-[11px] text-slate-600 leading-normal font-light">
+            <div className={`p-3 bg-amber-500/5 dark:bg-amber-950/40 rounded-xl border border-amber-100 dark:border-amber-900/60 flex gap-2.5 items-start ${isRtl ? 'text-end' : 'text-start'}`}>
+              <Info className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5" />
+              <p className="text-[10px] sm:text-[11px] text-slate-600 dark:text-slate-300 leading-normal font-light">
                 {language === 'en'
                   ? 'Kindly check the answers realistically. Consider how your toddler usually/typically behaves. If the behavior is rare, answer "NO" for normal tasks.'
                   : 'يرجى الإجابة عن الأسئلة بناءً على سلوك طفلكِ المعتاد في الغالب. إذا كان لا يقوم بالسلوك إلا نادراً، فيفضّل الإجابة بـ «لا» في التقييم لضمان حساسية النتيجة.'}
@@ -434,13 +434,13 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
 
           {/* Questions list */}
           <div className="space-y-4">
-            <div className="flex justify-between items-center bg-slate-50 py-2 px-3 rounded-xl border border-slate-100">
-              <span className="text-[11px] font-extrabold text-slate-500">
+            <div className="flex justify-between items-center bg-slate-50 dark:bg-[#0f1717] py-2 px-3 rounded-xl border border-slate-100 dark:border-slate-800">
+              <span className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400">
                 {language === 'en' ? 'M-CHAT/R Illustrated Items List' : 'بنود استبيان الفرز العشرين المعتمدة'}
               </span>
               <button 
                 onClick={handleFillDemo}
-                className="text-[10px] text-purple-600 hover:text-purple-800 font-bold bg-purple-50 hover:bg-purple-100 px-2 py-0.5 rounded-md cursor-pointer transition-colors"
+                className="text-[10px] text-amber-700 dark:text-amber-300 hover:text-amber-800 font-bold bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 px-2 py-0.5 rounded-md cursor-pointer transition-colors"
               >
                 {language === 'en' ? 'Fill Demo Answers (Low Risk)' : 'تعبئة إجابات تجريبية (طبيعية)'}
               </button>
@@ -453,17 +453,17 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
                   key={q.id} 
                   className={`p-4 sm:p-5 rounded-2xl border transition-all ${
                     selected 
-                      ? 'bg-white border-purple-200 shadow-2xs' 
-                      : 'bg-white/70 border-slate-100'
+                      ? 'bg-white dark:bg-[#162222] border-amber-200 dark:border-amber-900/60 shadow-2xs' 
+                      : 'bg-white/70 dark:bg-[#162222]/90 border-slate-100 dark:border-slate-800'
                   }`}
                 >
                   <div className="flex gap-4 items-start">
-                    <span className="w-6 h-6 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 text-[10px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
                       {idx + 1}
                     </span>
                     
                     <div className="space-y-3 flex-1">
-                      <p className="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed pr-1">
+                      <p className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 leading-relaxed pe-1">
                         {language === 'en' ? q.textEn : q.textAr}
                       </p>
 
@@ -473,8 +473,8 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
                           onClick={() => handleSelectAnswer(q.id, 'YES')}
                           className={`py-2 px-4 rounded-xl text-xs font-black border text-center transition-all cursor-pointer ${
                             selected === 'YES'
-                              ? 'bg-purple-500 border-purple-500 text-white shadow-2xs'
-                              : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-600'
+                              ? 'bg-amber-700 border-amber-700 text-white shadow-2xs'
+                              : 'bg-slate-50 dark:bg-[#0f1717] border-slate-200 dark:border-slate-800 hover:bg-slate-100 text-slate-600 dark:text-slate-300'
                           }`}
                         >
                           {language === 'en' ? 'YES' : 'نعم'}
@@ -485,8 +485,8 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
                           onClick={() => handleSelectAnswer(q.id, 'NO')}
                           className={`py-2 px-4 rounded-xl text-xs font-black border text-center transition-all cursor-pointer ${
                             selected === 'NO'
-                              ? 'bg-purple-500 border-purple-500 text-white shadow-2xs'
-                              : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-600'
+                              ? 'bg-amber-700 border-amber-700 text-white shadow-2xs'
+                              : 'bg-slate-50 dark:bg-[#0f1717] border-slate-200 dark:border-slate-800 hover:bg-slate-100 text-slate-600 dark:text-slate-300'
                           }`}
                         >
                           {language === 'en' ? 'NO' : 'لا'}
@@ -506,8 +506,8 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
               disabled={unansweredCount > 0}
               className={`w-full sm:w-auto px-8 py-3.5 rounded-xl text-white font-extrabold text-xs transition-all shadow-md flex items-center justify-center gap-2 ${
                 unansweredCount > 0
-                  ? 'bg-slate-300 border-slate-300 cursor-not-allowed text-slate-500 shadow-none'
-                  : 'bg-purple-600 hover:bg-purple-700 cursor-pointer shadow-purple-500/10'
+                  ? 'bg-slate-300 border-slate-300 dark:border-slate-800 cursor-not-allowed text-slate-500 dark:text-slate-400 shadow-none'
+                  : 'bg-amber-700 hover:bg-amber-800 cursor-pointer shadow-amber-700/10'
               }`}
             >
               <CheckCircle className="w-4 h-4" />
@@ -522,7 +522,7 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
               <button
                 type="button"
                 onClick={handleReset}
-                className="text-xs font-bold text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="text-xs font-bold text-slate-400 dark:text-slate-400 hover:text-slate-600 cursor-pointer"
               >
                 {language === 'en' ? 'Reset All Answers' : 'إعادة تعيين الاستبيان بالكامل'}
               </button>
@@ -536,14 +536,14 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
                 <span className="text-[10px] font-extrabold uppercase tracking-widest bg-current/5 p-1 px-3 rounded">
                   {language === 'en' ? 'Digital Screening Report' : 'تفسير تقرير المسح الرقمي'}
                 </span>
-                <span className="font-display font-black text-rose-950 font-mono text-sm sm:text-base">
+                <span className="font-display font-black text-rose-950 dark:text-rose-200 font-mono text-sm sm:text-base">
                   {language === 'en' ? 'Toddler Score: ' : 'مجموع نقاط الخطر: '} {currentScore} / 20
                 </span>
               </div>
               
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-current shrink-0 animate-ping" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-current shrink-0" />
                   <h4 className="font-display font-black text-sm sm:text-base leading-snug">
                     {language === 'en' ? getRiskDetails(currentRiskLevel)?.titleEn : getRiskDetails(currentRiskLevel)?.titleAr}
                   </h4>
@@ -556,12 +556,12 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
 
               {/* Official referral pathway note for medium/high risk */}
               {(currentRiskLevel === 'medium' || currentRiskLevel === 'high') && (
-                <div className="bg-white/80 border border-current/10 p-3.5 rounded-2xl space-y-1.5 mt-4 text-slate-800">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
-                    <Compass className="w-4 h-4 text-purple-600" />
+                <div className="bg-white/80 dark:bg-[#162222]/90 border border-current/10 p-3.5 rounded-2xl space-y-1.5 mt-4 text-slate-800 dark:text-slate-100">
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-slate-100">
+                    <Compass className="w-4 h-4 text-amber-700 dark:text-amber-300" />
                     <span>{language === 'en' ? 'Official Referral Pathway' : 'مسار الإحالة المعتمد'}</span>
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-relaxed font-normal">
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                     {language === 'en'
                       ? 'The primary care physician processes an official digital referral to specialized developmental clinics, documenting all required follow-up details securely within the Child Health Record.'
                       : 'يقوم طبيب الرعاية الأولية بالمركز الصحي بتسجيل طلب الإحالة إلكترونياً وتوثيقه بسجل صحة الطفل المعتمد للمتابعة والتقييم المتخصص.'}
@@ -577,29 +577,29 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
         <div className="lg:col-span-4 space-y-6">
           
           {/* Omani Management Algorithm Diagram block */}
-          <div className="p-5 sm:p-6 bg-linear-to-b from-slate-50 to-slate-100/50 rounded-3xl border border-slate-200 space-y-4">
-            <h4 className="font-display font-black text-xs sm:text-sm text-slate-800 flex items-center gap-1.5">
-              <Layers className="w-4.5 h-4.5 text-purple-600" />
+          <div className="p-5 sm:p-6 bg-linear-to-b from-slate-50 dark:from-[#162222] dark:to-[#0f1717] to-slate-100/50 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4">
+            <h4 className="font-display font-black text-xs sm:text-sm text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+              <Layers className="w-4.5 h-4.5 text-amber-700 dark:text-amber-300" />
               {language === 'en' ? 'M-CHAT/R Management Flow' : 'المخطط التنظيمي لإدارة الحالات النمائية'}
             </h4>
             
-            <p className="text-[10px] text-slate-500 leading-relaxed font-light">
+            <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed font-light">
               {language === 'en'
                 ? 'Follow-up Omani algorithm of early pediatric autism screening implemented by primary healthcare and immunization centers:'
                 : 'مسار رصد ومتابعة طيف التوحد للأطفال من الولادة وحتى عمر ٣٠ شهراً بالمؤسسات والمراكز الصحية الوطنية المعتمدة:'}
             </p>
 
             <div className="space-y-3 relative">
-              <div className="absolute top-0 bottom-0 right-3.5 w-0.5 bg-slate-200 pointer-events-none" />
+              <div className="absolute top-0 bottom-0 end-3.5 w-0.5 bg-slate-200 pointer-events-none" />
 
               {/* Step 1 */}
               <div className="flex gap-3 items-start relative z-10">
-                <span className="w-7 h-7 rounded-full bg-purple-100 text-purple-700 text-[10px] font-extrabold flex items-center justify-center shrink-0 border-2 border-white shadow-2xs">
+                <span className="w-7 h-7 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[10px] font-extrabold flex items-center justify-center shrink-0 border-2 border-white shadow-2xs">
                   ١
                 </span>
                 <div className="space-y-0.5">
-                  <h6 className="text-xs font-bold text-slate-800">{language === 'en' ? 'M-CHAT/R Screening' : 'الفرز الأولي بمؤسسة التحصين'}</h6>
-                  <p className="text-[10px] text-slate-500 font-light leading-normal">
+                  <h6 className="text-xs font-bold text-slate-800 dark:text-slate-100">{language === 'en' ? 'M-CHAT/R Screening' : 'الفرز الأولي بمؤسسة التحصين'}</h6>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-light leading-normal">
                     {language === 'en' ? 'Complete 20 questions at 18-month visit.' : 'تعبئة استبيان المسح المبدئي مع استلام لقاح ١٨ شهراً بالعيادة.'}
                   </p>
                 </div>
@@ -607,12 +607,12 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
 
               {/* Step 2 */}
               <div className="flex gap-3 items-start relative z-10">
-                <span className="w-7 h-7 rounded-full bg-amber-100 text-amber-700 text-[10px] font-extrabold flex items-center justify-center shrink-0 border-2 border-white shadow-2xs">
+                <span className="w-7 h-7 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[10px] font-extrabold flex items-center justify-center shrink-0 border-2 border-white shadow-2xs">
                   ٢
                 </span>
                 <div className="space-y-0.5">
-                  <h6 className="text-xs font-bold text-slate-800">{language === 'en' ? 'Follow-Up M-CHAT-R/F' : 'المقابلة التكميلية (درجة ٣-٧)'}</h6>
-                  <p className="text-[10px] text-slate-500 font-light leading-normal">
+                  <h6 className="text-xs font-bold text-slate-800 dark:text-slate-100">{language === 'en' ? 'Follow-Up M-CHAT-R/F' : 'المقابلة التكميلية (درجة ٣-٧)'}</h6>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-light leading-normal">
                     {language === 'en' ? 'Only for Medium risk scores. If score remains >=2, triggers refer.' : 'تجرى بمعرفة طبيب الأطفال للأسئلة المحددة، وإذا بقيت فوق ٢ يحول فوراً.'}
                   </p>
                 </div>
@@ -620,12 +620,12 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
 
               {/* Step 3 */}
               <div className="flex gap-3 items-start relative z-10">
-                <span className="w-7 h-7 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold flex items-center justify-center shrink-0 border-2 border-white shadow-2xs">
+                <span className="w-7 h-7 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-200 text-[10px] font-extrabold flex items-center justify-center shrink-0 border-2 border-white shadow-2xs">
                   ٣
                 </span>
                 <div className="space-y-0.5">
-                  <h6 className="text-xs font-bold text-slate-800">{language === 'en' ? 'Advanced Diagnostics' : 'الفحص والإحالة التخصصية'}</h6>
-                  <p className="text-[10px] text-slate-500 font-light leading-normal">
+                  <h6 className="text-xs font-bold text-slate-800 dark:text-slate-100">{language === 'en' ? 'Advanced Diagnostics' : 'الفحص والإحالة التخصصية'}</h6>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-light leading-normal">
                     {language === 'en' ? 'Direct diagnostic check in specialized developmental clinics.' : 'تقييم شامل (ADOS/ADI-R)، فحص سمع، ومتابعة تأهيلية متكاملة بالعيادات التخصصية المرجعية.'}
                   </p>
                 </div>
@@ -634,49 +634,49 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
           </div>
 
           {/* Stored Screening Histories list */}
-          <div className="p-5 sm:p-6 bg-white border border-slate-200 rounded-3xl space-y-4">
-            <h4 className="font-display font-extrabold text-xs sm:text-sm text-slate-800 flex items-center gap-1.5">
-              <FileText className="w-4.5 h-4.5 text-purple-600" />
+          <div className="p-5 sm:p-6 bg-white dark:bg-[#162222] border border-slate-200 dark:border-slate-800 rounded-3xl space-y-4">
+            <h4 className="font-display font-extrabold text-xs sm:text-sm text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+              <FileText className="w-4.5 h-4.5 text-amber-700 dark:text-amber-300" />
               {language === 'en' ? 'Saved Toddler Screening Records' : 'سجل قراءات طفلكِ المخزنة'}
             </h4>
 
-            <div className="space-y-3 max-h-[290px] overflow-y-auto pr-1">
+            <div className="space-y-3 max-h-[290px] overflow-y-auto pe-1">
               {savedResults.length > 0 ? (
                 savedResults.map((log) => (
                   <div 
                     key={log.id} 
-                    className="p-3 bg-slate-50 hover:bg-slate-100/60 rounded-2xl border border-slate-100/80 flex justify-between items-center transition-all"
+                    className="p-3 bg-slate-50 dark:bg-[#0f1717] hover:bg-slate-100/60 rounded-2xl border border-slate-100/80 flex justify-between items-center transition-all"
                   >
-                    <div className="space-y-0.5 text-right flex-1">
+                    <div className="space-y-0.5 text-end flex-1">
                       <div className="flex items-center gap-1.5 justify-end">
                         <span className={`text-[8px] font-extrabold p-1 px-1.5 rounded uppercase leading-none ${
-                          log.riskLevel === 'low' ? 'bg-emerald-50 text-emerald-700' :
-                          log.riskLevel === 'medium' ? 'bg-amber-50 text-amber-700' :
-                          'bg-rose-50 text-rose-700'
+                          log.riskLevel === 'low' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300' :
+                          log.riskLevel === 'medium' ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300' :
+                          'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-200'
                         }`}>
                           {log.riskLevel === 'low' ? (language === 'en' ? 'Low' : 'سليم') :
                            log.riskLevel === 'medium' ? (language === 'en' ? 'Medium' : 'متوسط') :
                            (language === 'en' ? 'High' : 'مرتفع ⚠️')}
                         </span>
-                        <strong className="text-xs text-slate-800 block font-bold pr-0.5">{log.childName}</strong>
+                        <strong className="text-xs text-slate-800 dark:text-slate-100 block font-bold pe-0.5">{log.childName}</strong>
                       </div>
-                      <p className="text-[10px] text-slate-500 leading-none">
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-none">
                         {language === 'en' ? `Age: ${log.ageMonths} Months` : `العمر: ${log.ageMonths} شهراً`} | {language === 'en' ? `Score: ${log.score}` : `النقاط: ${log.score}`}
                       </p>
-                      <span className="text-[8px] text-slate-400 block font-mono">{log.date}</span>
+                      <span className="text-[8px] text-slate-400 dark:text-slate-400 block font-mono">{log.date}</span>
                     </div>
 
                     <button
                       type="button"
                       onClick={(e) => handleDeleteLog(log.id, e)}
-                      className="p-1 px-1.5 hover:bg-rose-50 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer shrink-0 ml-2"
+                      className="p-1 px-1.5 hover:bg-rose-50 rounded-lg text-slate-400 dark:text-slate-400 hover:text-rose-600 cursor-pointer shrink-0 ms-2"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 ))
               ) : (
-                <div className="text-center py-10 bg-slate-50/50 rounded-2xl text-slate-400 text-xs border border-dashed border-slate-200">
+                <div className="text-center py-10 bg-slate-50/50 dark:bg-[#0f1717] rounded-2xl text-slate-400 dark:text-slate-400 text-xs border border-dashed border-slate-200 dark:border-slate-800">
                   {language === 'en'
                     ? 'No saved screenings yet. Fill and submit the checklist.'
                     : 'لا توجد نتائج محفوظة بعد. تعبئة المقياس على اليسار يوثق قراءتكِ.'}
@@ -690,9 +690,9 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
       </div>
 
       {/* Expanded MOH Autism screening FAQs */}
-      <div className="p-6 sm:p-7 bg-slate-50 border border-slate-100 rounded-3xl space-y-4">
-        <h4 className="font-display font-extrabold text-sm text-slate-800 flex items-center gap-1.5 border-b border-slate-200 pb-2.5">
-          <HelpCircle className="w-5 h-5 text-purple-600" />
+      <div className="p-6 sm:p-7 bg-slate-50 dark:bg-[#0f1717] border border-slate-100 dark:border-slate-800 rounded-3xl space-y-4">
+        <h4 className="font-display font-extrabold text-sm text-slate-800 dark:text-slate-100 flex items-center gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-2.5">
+          <HelpCircle className="w-5 h-5 text-amber-700 dark:text-amber-300" />
           {language === 'en' ? 'Pregnancy & Toddler Developmental FAQs' : 'حقائق طبية ومعلومات هامة تثقف عائلتكِ'}
         </h4>
 
@@ -700,21 +700,21 @@ export default function AutismScreeningSection({ language, isRtl }: Props) {
           {omaniFaqs.map((faq, idx) => {
             const isOpen = showFaqIndex === idx;
             return (
-              <div key={idx} className="bg-white p-4 rounded-2xl border border-slate-100 space-y-2">
+              <div key={idx} className="bg-white dark:bg-[#162222] p-4 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-2">
                 <button
                   type="button"
                   onClick={() => setShowFaqIndex(isOpen ? null : idx)}
-                  className="w-full flex justify-between items-center text-right font-bold text-xs sm:text-sm text-slate-800 cursor-pointer focus:outline-none"
+                  className="w-full flex justify-between items-center text-end font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 cursor-pointer focus:outline-none"
                 >
                   <span className="flex gap-2 items-center leading-relaxed">
-                    <Info className="w-4.5 h-4.5 text-purple-500 shrink-0" />
+                    <Info className="w-4.5 h-4.5 text-amber-700 dark:text-amber-300 shrink-0" />
                     <span>{language === 'en' ? faq.qEn : faq.qAr}</span>
                   </span>
-                  <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 text-slate-400 dark:text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {isOpen && (
-                  <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-light pl-6 pt-1 border-t border-slate-50 transition-all font-light whitespace-pre-line transition-opacity text-slate-600">
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-light ps-6 pt-1 border-t border-slate-50 transition-all whitespace-pre-line transition-opacity text-slate-600">
                     {language === 'en' ? faq.aEn : faq.aAr}
                   </p>
                 )}

@@ -175,14 +175,14 @@ export default function PremaritalSection() {
     <div className="space-y-10 py-6" id="premarital-section-container" dir={isRtl ? 'rtl' : 'ltr'}>
       
       {/* Intro Header */}
-      <section className={`${isRtl ? 'text-right' : 'text-left'} space-y-2`}>
-        <h2 id="premarital-section-main-heading" className="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 flex items-center gap-2">
-          <span className="p-2 bg-indigo-50 text-indigo-700 rounded-xl">
+      <section className={`${isRtl ? 'text-end' : 'text-start'} space-y-2`}>
+        <h2 id="premarital-section-main-heading" className="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 dark:text-slate-100 flex items-center gap-2">
+          <span className="p-2 bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 rounded-xl">
             <FileText className="w-6 h-6" />
           </span>
           {language === 'en' ? 'Premarital Screening: Protection for Generations' : 'الفحص الطبي قبل الزواج وقاية للأجيال'}
         </h2>
-        <p className="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
+        <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
           {language === 'en' 
             ? 'A protective health initiative limiting the transmission of genetic blood disorders (Thalassemia & Sickle Cell) alongside acute infectious diseases (Hepatitis B, C, HIV) for a strong, healthy family legacy.' 
             : 'خطوة وقائية تهدف إلى الحد من انتشار بعض أمراض الدم الوراثية (الثلاسيميا والمنجلية) وبعض الأمراض المعدية الحادة (التهاب الكبد ب/ج، نقص المناعة) لبناء أسرة سليمة ومستقبل يملأه الأمان للأطفال.'}
@@ -192,16 +192,16 @@ export default function PremaritalSection() {
       <div className="space-y-8">
 
         {/* PREMARITAL HEALTH AWARENESS ACADEMY (NATIONAL CLINICAL GUIDE) */}
-        <section className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xs space-y-6">
+        <section className="bg-white dark:bg-[#162222] rounded-3xl p-6 border border-slate-100 dark:border-slate-800 shadow-xs space-y-6">
 
           {/* Academy tabs switches */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 bg-slate-50 p-1.5 rounded-2xl border border-slate-100 select-none">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 bg-slate-50 dark:bg-[#0f1717] p-1.5 rounded-2xl border border-slate-100 dark:border-slate-800 select-none">
             <button
               onClick={() => setActiveEduTab('concept')}
               className={`py-2.5 px-2 text-center text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 activeEduTab === 'concept' 
-                  ? 'bg-indigo-500 text-white shadow-md font-extrabold' 
-                  : 'text-slate-600 hover:text-slate-800 hover:bg-slate-100/50'
+                  ? 'bg-teal-700 text-white shadow-md font-extrabold' 
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 hover:bg-slate-100/50'
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
@@ -211,8 +211,8 @@ export default function PremaritalSection() {
               onClick={() => setActiveEduTab('diseases')}
               className={`py-2.5 px-2 text-center text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 activeEduTab === 'diseases' 
-                  ? 'bg-indigo-500 text-white shadow-md font-extrabold' 
-                  : 'text-slate-600 hover:text-slate-800 hover:bg-slate-100/50'
+                  ? 'bg-teal-700 text-white shadow-md font-extrabold' 
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 hover:bg-slate-100/50'
               }`}
             >
               <AlertCircle className="w-3.5 h-3.5" />
@@ -222,8 +222,8 @@ export default function PremaritalSection() {
               onClick={() => setActiveEduTab('compatibility')}
               className={`py-2.5 px-2 text-center text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 activeEduTab === 'compatibility' 
-                  ? 'bg-indigo-500 text-white shadow-md font-extrabold' 
-                  : 'text-slate-600 hover:text-slate-800 hover:bg-slate-100/50'
+                  ? 'bg-teal-700 text-white shadow-md font-extrabold' 
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 hover:bg-slate-100/50'
               }`}
             >
               <Users className="w-3.5 h-3.5" />
@@ -233,8 +233,8 @@ export default function PremaritalSection() {
               onClick={() => setActiveEduTab('journey')}
               className={`py-2.5 px-2 text-center text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 activeEduTab === 'journey' 
-                  ? 'bg-indigo-500 text-white shadow-md font-extrabold' 
-                  : 'text-slate-600 hover:text-slate-800 hover:bg-slate-100/50'
+                  ? 'bg-teal-700 text-white shadow-md font-extrabold' 
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-800 hover:bg-slate-100/50'
               }`}
             >
               <Award className="w-3.5 h-3.5" />
@@ -246,12 +246,12 @@ export default function PremaritalSection() {
           <div className="mt-4 transition-all duration-300">
             {/* TAB 1: Concept & Importance */}
             {activeEduTab === 'concept' && (
-              <div className="space-y-4 transition-opacity text-slate-700">
-                <div className={`p-4 rounded-2xl bg-linear-to-bl from-indigo-50/40 via-white to-transparent border border-indigo-100/55 ${isRtl ? 'text-right' : 'text-left'} space-y-2`}>
-                  <h4 className="font-display font-extrabold text-xs sm:text-sm text-indigo-900">
+              <div className="space-y-4 transition-opacity text-slate-700 dark:text-slate-200">
+                <div className={`p-4 rounded-2xl bg-linear-to-bl from-teal-50/40 dark:from-teal-950/40 dark:to-[#162222] via-white to-transparent border border-teal-100/55 dark:border-teal-900 ${isRtl ? 'text-end' : 'text-start'} space-y-2`}>
+                  <h4 className="font-display font-extrabold text-xs sm:text-sm text-teal-900 dark:text-teal-300">
                     {language === 'en' ? 'What is the Premarital Medical Examination?' : 'ما هو الفحص الطبي قبل الزواج؟'}
                   </h4>
-                  <p className="text-xs sm:text-sm leading-relaxed text-slate-600">
+                  <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {language === 'en' 
                       ? 'It is a state-guided initiative requiring a simple blood draw and lab screening for couples before marriage. It aims to identify if either partner carries genetic blood disorders or high-risk infections, ensuring they receive the necessary premarital clinical blueprint and guidelines to protect future generations.'
                       : 'هو ممارسة طبية وقائية تهدف لإجراء تحاليل مخبرية دقيقة لدم المقبلين على الزواج، للتحقق من سلامتهما أو كشف حالات حمل/إصابة ببعض أمراض الدم الوراثية أو الأمراض المعدية الحادة، وتوفير الاستشارة اللازمة للتخطيط لأسرة مستقرة وصحية.'}
@@ -260,11 +260,11 @@ export default function PremaritalSection() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Oman official statistics */}
-                  <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-200 space-y-2">
-                    <span className="text-xs text-indigo-700 font-bold block">{language === 'en' ? 'Genomic Statistics in Oman' : 'حقائق وإحصائيات انتشار أمراض الدم بالسلطنة'}</span>
-                    <ul className="space-y-1.5 text-xs text-slate-600">
+                  <div className="bg-slate-50/50 dark:bg-[#0f1717] p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
+                    <span className="text-xs text-teal-700 dark:text-teal-300 font-bold block">{language === 'en' ? 'Genomic Statistics in Oman' : 'حقائق وإحصائيات انتشار أمراض الدم بالسلطنة'}</span>
+                    <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                       <li className="flex items-start gap-1.5">
-                        <span className="text-indigo-600 font-bold flex-none">•</span>
+                        <span className="text-teal-600 dark:text-teal-300 font-bold flex-none">•</span>
                         <span>
                           {language === 'en' 
                             ? 'Sickle Cell Anemia trait (Carrier profile) is high, reaching about 6% of the population.' 
@@ -272,7 +272,7 @@ export default function PremaritalSection() {
                         </span>
                       </li>
                       <li className="flex items-start gap-1.5">
-                        <span className="text-indigo-600 font-bold flex-none">•</span>
+                        <span className="text-teal-600 dark:text-teal-300 font-bold flex-none">•</span>
                         <span>
                           {language === 'en' 
                             ? 'Beta Thalassemia trait reaches about 2% among children under 5 years old.' 
@@ -280,7 +280,7 @@ export default function PremaritalSection() {
                         </span>
                       </li>
                       <li className="flex items-start gap-1.5">
-                        <span className="text-indigo-600 font-bold flex-none">•</span>
+                        <span className="text-teal-600 dark:text-teal-300 font-bold flex-none">•</span>
                         <span>
                           {language === 'en' 
                             ? 'These percentages cannot be reduced without screening and taking qualified advice before marriage.' 
@@ -291,9 +291,9 @@ export default function PremaritalSection() {
                   </div>
 
                   {/* Consanguinity and genetics */}
-                  <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-200 space-y-2">
-                    <span className="text-xs text-indigo-700 font-bold block">{language === 'en' ? 'Consanguinity (Relatives Marriage)' : 'صلة القرابة وبناء الخلية الجينية'}</span>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                  <div className="bg-slate-50/50 dark:bg-[#0f1717] p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
+                    <span className="text-xs text-teal-700 dark:text-teal-300 font-bold block">{language === 'en' ? 'Consanguinity (Relatives Marriage)' : 'صلة القرابة وبناء الخلية الجينية'}</span>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                       {language === 'en'
                         ? 'Consanguinity increases the statistical likelihood of genetic traits matching and transmitting active hereditary diseases. However, it is NOT an exclusive requirement—meaning diseases are very common among non-relatives too. Therefore, health guidelines strongly advise ALL couples to perform screens regardless of biological relationship.'
                         : 'وجود صلة القرابة بين الخطيبين يزيد من فرصة التقاء المورثات المتماثلة لظهور الأمراض الوراثية، ولكنه ليس شرطاً أساسياً لظهورها. فالأخطار قائمة لغير الأقارب أيضاً؛ لذا ينصح بإجراء الفحص لجميع المقبلين دون استثناء لحفظ نسل العائلات.'}
@@ -301,9 +301,9 @@ export default function PremaritalSection() {
                   </div>
                 </div>
 
-                <div className="bg-indigo-50/30 p-4 rounded-xl border border-indigo-200 flex items-center gap-2">
-                  <Info className="w-5 h-5 text-indigo-600 flex-none" />
-                  <span className="text-[11px] text-indigo-800 font-medium leading-relaxed">
+                <div className="bg-teal-50/30 dark:bg-teal-950/50 p-4 rounded-xl border border-teal-200 dark:border-teal-900 flex items-center gap-2">
+                  <Info className="w-5 h-5 text-teal-600 dark:text-teal-300 flex-none" />
+                  <span className="text-[11px] text-teal-800 dark:text-teal-300 font-medium leading-relaxed">
                     {language === 'en'
                       ? 'Did you know? The "carrier" status of a genetic trait is strictly silent and asymptomatic. Carriers are outwardly 100% healthy unless screened.'
                       : 'معلومة مهمة: الشخص الحامل للمرض هو شخص سليم كلياً وظاهرياً بصفة طبيعية ولا يشكو من أي أعراض، ولا يمكن معرفة حمله للمرض إلا بالتحليل المخبري.'}
@@ -314,11 +314,11 @@ export default function PremaritalSection() {
 
             {/* TAB 2: Covered Diseases & Risks of Neglect */}
             {activeEduTab === 'diseases' && (
-              <div className="space-y-4 transition-opacity text-slate-700">
+              <div className="space-y-4 transition-opacity text-slate-700 dark:text-slate-200">
                 {/* Intro message */}
-                <div className={`p-3.5 rounded-xl bg-rose-50/40 border border-rose-100 ${isRtl ? 'text-right' : 'text-left'} space-y-1`}>
+                <div className={`p-3.5 rounded-xl bg-rose-50/40 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 ${isRtl ? 'text-end' : 'text-start'} space-y-1`}>
                   <span className="text-xs text-rose-600 font-bold block">{language === 'en' ? 'Clinical Targets & Severe Risks' : 'الأهداف الإكلينيكية وخطورة إهمال الفحص قبل الزواج'}</span>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     {language === 'en' 
                       ? 'Skipping this test may lead to the birth of affected children who live in pain, persistent medical struggles, and constant dependency on hospital facilities.' 
                       : 'يؤدي إهمال الفحص وإقامة زواج غير متوافق جينياً لتعريض حياة الأبناء لأمراض تسبب معاناة شديدة وعمليات نقل دم، وحرمان الأسرة من التدابير الوقائية.'}
@@ -327,33 +327,33 @@ export default function PremaritalSection() {
 
                 {/* Switchable dictionary list inside diseases */}
                 <div className="space-y-2">
-                  <span className="text-xs text-slate-700 font-bold block">{language === 'en' ? 'Screened Pathologies Details:' : 'الأمراض الستة التي يتضمنها الفحص:'}</span>
+                  <span className="text-xs text-slate-700 dark:text-slate-200 font-bold block">{language === 'en' ? 'Screened Pathologies Details:' : 'الأمراض الستة التي يتضمنها الفحص:'}</span>
                   {medicalTests.map((t) => {
                     const isOpen = activeTestDict === t.id;
                     return (
                       <div 
                         key={t.id}
-                        className="border border-slate-200 rounded-xl overflow-hidden transition-all duration-300 bg-white"
+                        className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden transition-all duration-300 bg-white dark:bg-[#162222]"
                       >
                         <button
                           onClick={() => setActiveTestDict(isOpen ? null : t.id)}
-                          className={`w-full flex items-center justify-between p-3 hover:bg-slate-50 transition-all cursor-pointer ${isRtl ? 'text-right' : 'text-left'} ${
-                            isOpen ? 'bg-indigo-50/20' : 'bg-white'
+                          className={`w-full flex items-center justify-between p-3 hover:bg-slate-50 transition-all cursor-pointer ${isRtl ? 'text-end' : 'text-start'} ${
+                            isOpen ? 'bg-teal-50/20 dark:bg-teal-950/50' : 'bg-white dark:bg-[#162222]'
                           }`}
                         >
-                          <div className={`space-y-0.5 ${isRtl ? 'text-right' : 'text-left'} flex-1`}>
-                            <span className="font-display font-bold text-xs text-slate-800 block">
+                          <div className={`space-y-0.5 ${isRtl ? 'text-end' : 'text-start'} flex-1`}>
+                            <span className="font-display font-bold text-xs text-slate-800 dark:text-slate-100 block">
                               {language === 'en' ? t.nameEn : t.nameAr}
                             </span>
                           </div>
-                          {isOpen ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                          {isOpen ? <ChevronUp className="w-4 h-4 text-slate-400 dark:text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400 dark:text-slate-400" />}
                         </button>
 
                         {isOpen && (
-                          <div className={`p-3 bg-slate-50/60 border-t border-slate-100 text-xs text-slate-600 space-y-1 leading-relaxed ${isRtl ? 'text-right' : 'text-left'}`}>
-                            <p className="font-bold text-slate-700">{language === 'en' ? 'Clinical Purpose:' : 'الغرض من الفحص الكشفي:'}</p>
+                          <div className={`p-3 bg-slate-50/60 dark:bg-[#0f1717] border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 space-y-1 leading-relaxed ${isRtl ? 'text-end' : 'text-start'}`}>
+                            <p className="font-bold text-slate-700 dark:text-slate-200">{language === 'en' ? 'Clinical Purpose:' : 'الغرض من الفحص الكشفي:'}</p>
                             <p>{language === 'en' ? t.purposeEn : t.purposeAr}</p>
-                            <p className="font-bold text-slate-700 mt-2">{language === 'en' ? 'Detailed Medical Context:' : 'تفاصيل سياقية طبية:'}</p>
+                            <p className="font-bold text-slate-700 dark:text-slate-200 mt-2">{language === 'en' ? 'Detailed Medical Context:' : 'تفاصيل سياقية طبية:'}</p>
                             <p>{language === 'en' ? t.detailEn : t.detailAr}</p>
                           </div>
                         )}
@@ -363,25 +363,25 @@ export default function PremaritalSection() {
                 </div>
 
                 {/* Risk of neglect summary list */}
-                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
+                <div className="bg-slate-50 dark:bg-[#0f1717] p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5">
                   <span className="text-xs text-rose-600 font-bold block">
                     {language === 'en' ? 'Severe Consequences on Your Child & Family:' : 'الآثار المترتبة على إصابة طفلي بأحد هذه الأمراض:'}
                   </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 leading-relaxed">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     <div className="flex items-start gap-2">
-                      <span className="w-4 h-4 rounded bg-rose-100 text-rose-700 font-bold flex items-center justify-center flex-none mt-0.5 text-[9px]">1</span>
+                      <span className="w-4 h-4 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-200 font-bold flex items-center justify-center flex-none mt-0.5 text-[9px]">1</span>
                       <span>{language === 'en' ? 'Severe chronic bodily pain.' : 'آلام جسدية شديدة ومزمنة ترهق جسد الطفل.'}</span>
                     </div>
                     <div className="flex items-start gap-2">
-                      <span className="w-4 h-4 rounded bg-rose-100 text-rose-700 font-bold flex items-center justify-center flex-none mt-0.5 text-[9px]">2</span>
+                      <span className="w-4 h-4 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-200 font-bold flex items-center justify-center flex-none mt-0.5 text-[9px]">2</span>
                       <span>{language === 'en' ? 'Persistent lifetime blood transfusions.' : 'الحاجة لعمليات نقل الدم بشكل مستمر مدى الحياة.'}</span>
                     </div>
                     <div className="flex items-start gap-2">
-                      <span className="w-4 h-4 rounded bg-rose-100 text-rose-700 font-bold flex items-center justify-center flex-none mt-0.5 text-[9px]">3</span>
+                      <span className="w-4 h-4 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-200 font-bold flex items-center justify-center flex-none mt-0.5 text-[9px]">3</span>
                       <span>{language === 'en' ? 'Complications leading to early mortality.' : 'مضاعفات بالغة قد تؤدي إلى الوفاة المبكرة للأبناء.'}</span>
                     </div>
                     <div className="flex items-start gap-2">
-                      <span className="w-4 h-4 rounded bg-rose-100 text-rose-700 font-bold flex items-center justify-center flex-none mt-0.5 text-[9px]">4</span>
+                      <span className="w-4 h-4 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-200 font-bold flex items-center justify-center flex-none mt-0.5 text-[9px]">4</span>
                       <span>{language === 'en' ? 'Psychological distress & desire for isolation.' : 'معاناة نفسية مستمرة وشعور بالذنب ورغبة بالانطواء.'}</span>
                     </div>
                   </div>
@@ -391,10 +391,10 @@ export default function PremaritalSection() {
 
             {/* TAB 3: Compatibility Simulator */}
             {activeEduTab === 'compatibility' && (
-              <div className="space-y-4 transition-opacity text-slate-700">
-                <div className={`p-4 rounded-xl bg-indigo-50/20 border border-indigo-100 ${isRtl ? 'text-right' : 'text-left'} space-y-1`}>
-                  <span className="text-xs text-indigo-700 font-bold block">{language === 'en' ? 'Understanding Genetic Pairing (Genomic Simulator)' : 'فهم وراثة الصفة ومحاكاة التوافق الجيني'}</span>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+              <div className="space-y-4 transition-opacity text-slate-700 dark:text-slate-200">
+                <div className={`p-4 rounded-xl bg-teal-50/20 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900 ${isRtl ? 'text-end' : 'text-start'} space-y-1`}>
+                  <span className="text-xs text-teal-700 dark:text-teal-300 font-bold block">{language === 'en' ? 'Understanding Genetic Pairing (Genomic Simulator)' : 'فهم وراثة الصفة ومحاكاة التوافق الجيني'}</span>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     {language === 'en' 
                       ? 'Choose the carrier status for each spouse to check if the marriage is safe and see the mathematical probability of genetic traits inheritance.' 
                       : 'قومي بتعديل الحالة الصحية للطرفين (الخاطب والمخطوبة) لرؤية نتائج التوافق جينياً والنسب التقريبية للأبناء في كل حمل.'}
@@ -402,11 +402,11 @@ export default function PremaritalSection() {
                 </div>
 
                 {/* INPUT CONTROL DIVISION */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-[#0f1717] p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
                   {/* Partner 1 - Husband */}
-                  <div className={`space-y-1.5 ${isRtl ? 'text-right' : 'text-left'}`}>
-                    <label className="text-xs text-slate-700 font-bold block flex items-center gap-1">
-                      <Users className="w-3.5 h-3.5 text-indigo-500" />
+                  <div className={`space-y-1.5 ${isRtl ? 'text-end' : 'text-start'}`}>
+                    <label className="text-xs text-slate-700 dark:text-slate-200 font-bold block flex items-center gap-1">
+                      <Users className="w-3.5 h-3.5 text-teal-600 dark:text-teal-300" />
                       {language === 'en' ? 'Husband (Fiance):' : 'حالة الشريك الأول (الخاطب):'}
                     </label>
                     <div className="grid grid-cols-3 gap-1.5 text-center text-[11px] font-bold">
@@ -416,8 +416,8 @@ export default function PremaritalSection() {
                           onClick={() => setPartner1State(mode)}
                           className={`py-2 px-1 rounded-lg border cursor-pointer select-none transition-all ${
                             partner1State === mode
-                              ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                              : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+                              ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
+                              : 'bg-white dark:bg-[#162222] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100'
                           }`}
                         >
                           {mode === 'healthy' 
@@ -431,9 +431,9 @@ export default function PremaritalSection() {
                   </div>
 
                   {/* Partner 2 - Wife */}
-                  <div className={`space-y-1.5 ${isRtl ? 'text-right' : 'text-left'}`}>
-                    <label className="text-xs text-slate-700 font-bold block flex items-center gap-1">
-                      <Users className="w-3.5 h-3.5 text-pink-500" />
+                  <div className={`space-y-1.5 ${isRtl ? 'text-end' : 'text-start'}`}>
+                    <label className="text-xs text-slate-700 dark:text-slate-200 font-bold block flex items-center gap-1">
+                      <Users className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
                       {language === 'en' ? 'Wife (Fiancee):' : 'حالة الشريك الثاني (المخطوبة):'}
                     </label>
                     <div className="grid grid-cols-3 gap-1.5 text-center text-[11px] font-bold">
@@ -443,8 +443,8 @@ export default function PremaritalSection() {
                           onClick={() => setPartner2State(mode)}
                           className={`py-2 px-1 rounded-lg border cursor-pointer select-none transition-all ${
                             partner2State === mode
-                              ? 'bg-pink-600 text-white border-pink-600 shadow-sm'
-                              : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+                              ? 'bg-amber-700 text-white border-amber-700 shadow-sm'
+                              : 'bg-white dark:bg-[#162222] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100'
                           }`}
                         >
                           {mode === 'healthy' 
@@ -462,14 +462,14 @@ export default function PremaritalSection() {
                 {getCompatibilityResult() && (
                   <div className={`p-4 sm:p-5 rounded-2xl border transition-all duration-300 ${
                     getCompatibilityResult()?.status === 'safe'
-                      ? 'bg-emerald-50/45 border-emerald-200 text-slate-800'
-                      : 'bg-rose-50/45 border-rose-200 text-slate-800'
-                  } ${isRtl ? 'text-right' : 'text-left'} space-y-4`}>
+                      ? 'bg-emerald-50/45 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/60 text-slate-800 dark:text-slate-100'
+                      : 'bg-rose-50/45 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/60 text-slate-800 dark:text-slate-100'
+                  } ${isRtl ? 'text-end' : 'text-start'} space-y-4`}>
                     
                     {/* Verdict label */}
                     <div className="flex items-center gap-2">
                       <span className={`p-1.5 rounded-lg flex-none ${
-                        getCompatibilityResult()?.status === 'safe' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                        getCompatibilityResult()?.status === 'safe' ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300' : 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200'
                       }`}>
                         <Activity className="w-4 h-4" />
                       </span>
@@ -485,7 +485,7 @@ export default function PremaritalSection() {
 
                     {/* Children Genotype Probability Bar */}
                     <div className="space-y-1.5 pt-1">
-                      <span className="text-[10px] text-slate-400 font-bold block uppercase tracking-wide">
+                      <span className="text-[10px] text-slate-400 dark:text-slate-400 font-bold block uppercase tracking-wide">
                         {language === 'en' ? 'STATISTICAL PROBABILITY PER PREGNANCY:' : 'مستوى نسب احتمالات الأجنة لكل حمل بالوراثة:'}
                       </span>
                       
@@ -493,7 +493,7 @@ export default function PremaritalSection() {
                         {getCompatibilityResult()!.percentHealthy > 0 && (
                           <div 
                             style={{ width: `${getCompatibilityResult()!.percentHealthy}%` }} 
-                            className="bg-emerald-500 flex items-center justify-center transition-all duration-300"
+                            className="bg-emerald-500 dark:bg-emerald-950/40 flex items-center justify-center transition-all duration-300"
                             title="Healthy / سليم"
                           >
                             {getCompatibilityResult()!.percentHealthy}% {language === 'en' ? 'Healthy' : 'سليم'}
@@ -511,7 +511,7 @@ export default function PremaritalSection() {
                         {getCompatibilityResult()!.percentAffected > 0 && (
                           <div 
                             style={{ width: `${getCompatibilityResult()!.percentAffected}%` }} 
-                            className="bg-rose-500 flex items-center justify-center transition-all duration-300 animate-pulse"
+                            className="bg-rose-500 dark:bg-rose-950/40 flex items-center justify-center transition-all duration-300 animate-pulse"
                             title="Affected / مصاب"
                           >
                             {getCompatibilityResult()!.percentAffected}% {language === 'en' ? 'Affected' : 'مصاب'}
@@ -523,8 +523,8 @@ export default function PremaritalSection() {
                     {/* Guidance detail advice */}
                     <div className={`p-3 rounded-xl border text-[11px] leading-relaxed ${
                       getCompatibilityResult()?.status === 'safe'
-                        ? 'bg-emerald-50 border-emerald-100 text-emerald-800'
-                        : 'bg-rose-100/40 border-rose-200 text-rose-800'
+                        ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-100 dark:border-emerald-900/60 text-emerald-800 dark:text-emerald-300'
+                        : 'bg-rose-100/40 dark:bg-rose-950/60 border-rose-200 dark:border-rose-900/60 text-rose-800 dark:text-rose-200'
                     }`}>
                       {language === 'en' ? getCompatibilityResult()?.adviceEn : getCompatibilityResult()?.adviceAr}
                     </div>
@@ -535,10 +535,10 @@ export default function PremaritalSection() {
 
             {/* TAB 4: Journey steps */}
             {activeEduTab === 'journey' && (
-              <div className="space-y-4 transition-opacity text-slate-700">
-                <div className={`p-4 rounded-xl bg-slate-50 border border-slate-100 ${isRtl ? 'text-right' : 'text-left'} space-y-1`}>
-                  <span className="text-xs text-indigo-700 font-bold block">{language === 'en' ? 'Official National Screening Steps' : 'الوثيقة الإرشادية لخطوات الفحص في سلطنة عمان'}</span>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+              <div className="space-y-4 transition-opacity text-slate-700 dark:text-slate-200">
+                <div className={`p-4 rounded-xl bg-slate-50 dark:bg-[#0f1717] border border-slate-100 dark:border-slate-800 ${isRtl ? 'text-end' : 'text-start'} space-y-1`}>
+                  <span className="text-xs text-teal-700 dark:text-teal-300 font-bold block">{language === 'en' ? 'Official National Screening Steps' : 'الوثيقة الإرشادية لخطوات الفحص في سلطنة عمان'}</span>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     {language === 'en' 
                       ? 'The verified clinical pipeline recommended for genetic screening.' 
                       : 'دليل الخطوات الست المتكامل الموصى به لإجراء الفحص الطبي واستخراج شهادة فحص الزواج العمانية:'}
@@ -546,7 +546,7 @@ export default function PremaritalSection() {
                 </div>
 
                 {/* Steps tracker UI */}
-                <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+                <div className="space-y-2 max-h-80 overflow-y-auto pe-1">
                   {[
                     {
                       step: 1,
@@ -593,17 +593,17 @@ export default function PremaritalSection() {
                   ].map((s) => (
                     <div 
                       key={s.step} 
-                      className={`flex items-start gap-3 p-3 bg-white border border-slate-200 rounded-xl hover:border-indigo-200 transition-all ${isRtl ? 'text-right' : 'text-left'}`}
+                      className={`flex items-start gap-3 p-3 bg-white dark:bg-[#162222] border border-slate-200 dark:border-slate-800 rounded-xl hover:border-teal-200 transition-all ${isRtl ? 'text-end' : 'text-start'}`}
                     >
-                      <div className="w-6 h-6 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-200 flex items-center justify-center flex-none text-xs">
+                      <div className="w-6 h-6 rounded-full bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 font-bold border border-teal-200 dark:border-teal-900 flex items-center justify-center flex-none text-xs">
                         {s.step}
                       </div>
 
                       <div className="space-y-0.5">
-                        <h5 className="font-bold text-xs text-slate-800">
+                        <h5 className="font-bold text-xs text-slate-800 dark:text-slate-100">
                           {language === 'en' ? s.enT : s.arT}
                         </h5>
-                        <p className="text-[11px] text-slate-500 leading-normal font-normal">
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal font-normal">
                           {language === 'en' ? s.enD : s.arD}
                         </p>
                       </div>

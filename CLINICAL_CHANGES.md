@@ -32,3 +32,11 @@ All changes touching medical numbers, clinical rules, growth charts, dosing form
      - BMI-for-age (`24–60m`)
    - **LMS Calculation:** Exact Box-Cox LMS Z-score formula with WHO `|Z| > 3` tail adjustment and linear LMS interpolation on `ageDays / 30.4375`.
    - **Preterm Corrected Age:** For children born `< 37w0d`, evaluates WHO curves using corrected age until `24` months chronological age while displaying both chronological and corrected ages.
+
+## [Phase 2] — 2026-12-11 — Design System, Global Search & Offline Ask Bushra
+1. **Approved Emergency & Support Contacts (`src/content/support-contacts.json`):**
+   - `status: "approved"`, `reviewedBy: "Dr Idris Aal Jumaa"`, `reviewDate: "2026-12-11"`.
+   - Lists Oman Emergency Services (`9999`) and Oman Ministry of Health Contact Center (`24441999`) for offline display in **Ask Bushra** (`/ask`) even in production builds.
+2. **Offline Guided Assessment Trees (`src/content/ask-flows.json`):**
+   - `status: "draft"`, `reviewedBy: null`, `reviewDate: null`.
+   - Five offline tap-through question trees (`flow-child-fever`, `flow-pregnancy-signs`, `flow-breastfeeding`, `flow-weaning-allergy`, `flow-postpartum-mood`) quarantined behind the clinical approval gate (`hidden` in production builds `dist/`; shown with a `DRAFT` badge in dev mode and `/dev/clinical-review` until reviewed and approved by Dr Idris).
