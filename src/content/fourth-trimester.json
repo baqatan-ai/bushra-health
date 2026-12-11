@@ -1,0 +1,44 @@
+{
+  "id": "fourth-trimester",
+  "source": "TODO-CLINICAL: Draft postpartum 6-week recovery & warning signs awaiting Dr Idris Aal Jumaa review (WHO Postnatal Care 2022)",
+  "sourceVersion": "draft-phase3",
+  "reviewedBy": null,
+  "reviewDate": null,
+  "status": "draft",
+  "items": [
+    {
+      "id": "pnc-check-2w",
+      "weekWindow": "1-2",
+      "title": {
+        "ar": "الراحة والتعافي الجسدي في الأسبوعين الأولين",
+        "en": "Rest & Physical Recovery (Weeks 1–2)"
+      },
+      "summary": {
+        "ar": "احرصي على الراحة والنوم عند نوم الرضيع، وتناولي سوائل وأطعمة غنية بالحديد، ولا تحملي أوزاناً ثقيلة.",
+        "en": "Rest whenever baby sleeps, hydrate well, eat iron-rich foods, and avoid heavy lifting."
+      },
+      "urgentSigns": {
+        "ar": "توجهي للطوارئ فوراً عند نزيف غزير يبلل فوطة في أقل من ساعة، حمى، صداع شديد، ضيق نفس، أو ألم وتورم بساق واحدة.",
+        "en": "Seek urgent care immediately for heavy bleeding soaking a pad in <1 hour, fever, severe headache, shortness of breath, or one-sided leg swelling/pain."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "pnc-check-6w",
+      "weekWindow": "6",
+      "title": {
+        "ar": "زيارة ما بعد الولادة (الأسبوع السادس)",
+        "en": "6-Week Postnatal Clinic Visit"
+      },
+      "summary": {
+        "ar": "راجعي عيادة الأمومة بالمركز الصحي للاطمئنان على التئام الجرح، الهيموجلوبين، الصحة النفسية، ومناقشة المباعدة بين الولادات.",
+        "en": "Visit your health centre clinic to check healing, hemoglobin, mood wellbeing, and birth spacing options."
+      },
+      "urgentSigns": {
+        "ar": "إذا استمر الحزن أو القلق الشديد أكثر من أسبوعين، تحدثي مع طبيبة الأسرة — الدعم الآمن متوفر.",
+        "en": "If sadness or severe anxiety lasts >2 weeks, speak with your family doctor — safe support is available."
+      },
+      "status": "draft"
+    }
+  ]
+}

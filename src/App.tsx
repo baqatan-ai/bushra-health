@@ -6,9 +6,11 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import Navigation from './components/Navigation';
+import PageBackBar from './components/PageBackBar';
 import BottomNav from './components/BottomNav';
 import SettingsSheet from './components/SettingsSheet';
 import GlobalSearchModal from './components/GlobalSearchModal';
+import AboutPage from './components/AboutPage';
 import Logo from './components/Logo';
 import TodayPage from './components/TodayPage';
 import HomeSection from './components/HomeSection';
@@ -22,6 +24,8 @@ import WomensHealthSection from './components/WomensHealthSection';
 import AutismScreeningSection from './components/AutismScreeningSection';
 import FeverDoseCalculatorPage from './components/tools/FeverDoseCalculatorPage';
 import GrowthChartPage from './components/tools/GrowthChartPage';
+import KickCounterPage from './components/tools/KickCounterPage';
+import ContractionTimerPage from './components/tools/ContractionTimerPage';
 import AskBushraPage from './components/AskBushraPage';
 import SettingsPage from './components/SettingsPage';
 import DevClinicalReviewPage from './components/DevClinicalReviewPage';
@@ -128,6 +132,7 @@ function AppShell() {
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenSettings={() => setIsSettingsSheetOpen(true)}
       />
+      <PageBackBar />
 
       <main
         className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8 pb-24 lg:pb-10"
@@ -144,6 +149,8 @@ function AppShell() {
           <Route path="/child/:id/vaccines" element={<ChildHealthSection />} />
           <Route path="/tools/fever-dose" element={<FeverDoseCalculatorPage />} />
           <Route path="/tools/growth" element={<GrowthChartPage />} />
+          <Route path="/tools/kick-counter" element={<KickCounterPage />} />
+          <Route path="/tools/contractions" element={<ContractionTimerPage />} />
           <Route path="/tools/cycle" element={<FamilyPlanningSection />} />
           <Route
             path="/tools/autism-screening"
@@ -154,6 +161,7 @@ function AppShell() {
           <Route path="/weaning" element={<WeaningSection />} />
           <Route path="/womens-health" element={<WomensHealthSection />} />
           <Route path="/ask" element={<AskBushraPage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/book/:id" element={<BookPlaceholderPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           {import.meta.env.DEV && (

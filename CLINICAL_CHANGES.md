@@ -40,3 +40,12 @@ All changes touching medical numbers, clinical rules, growth charts, dosing form
 2. **Offline Guided Assessment Trees (`src/content/ask-flows.json`):**
    - `status: "draft"`, `reviewedBy: null`, `reviewDate: null`.
    - Five offline tap-through question trees (`flow-child-fever`, `flow-pregnancy-signs`, `flow-breastfeeding`, `flow-weaning-allergy`, `flow-postpartum-mood`) quarantined behind the clinical approval gate (`hidden` in production builds `dist/`; shown with a `DRAFT` badge in dev mode and `/dev/clinical-review` until reviewed and approved by Dr Idris).
+
+## [Phase 3] — 2026-12-11 — The Companion (Transitions, Kick/Contraction Tools & Draft Companion Datasets)
+1. **New Draft Companion Datasets (`status: "draft"`, hidden in production `dist/` until Dr Idris approves in `/dev/clinical-review`):**
+   - `src/content/daily-tips.json`: Short stage-matched daily wellness tips (`cycle`, `pregnancy`, `child`).
+   - `src/content/fourth-trimester.json`: Postpartum 6-week recovery guidance and urgent maternal warning signs.
+   - `src/content/letters.json`: Warm bilingual stage milestone letters.
+2. **Offline Companion Tools:**
+   - **Kick Counter (`/tools/kick-counter`):** Local Dexie-backed fetal movement counter (available from week `28+`) with urgent warning to seek maternity evaluation if movements are noticeably reduced.
+   - **Contraction Timer (`/tools/contractions`):** Local Dexie-backed contraction start/stop timer (available from week `36+`) measuring duration and interval.

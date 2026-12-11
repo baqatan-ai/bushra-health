@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import type { FontScalePercent, PregnancyDatingMethod } from '../db/database';
-import { createProfile, deleteProfile } from '../db/profiles';
+import { archivePregnancyLossOrPause, createProfile, deleteProfile } from '../db/profiles';
 import { formatCivilDate } from '../lib/dates';
 
 export default function SettingsPage() {
@@ -146,10 +146,28 @@ export default function SettingsPage() {
                       {p.type === 'child'
                         ? `${p.birthDate} • ${p.gestationalAgeAtBirthWeeks}w+${p.gestationalAgeAtBirthDays}d`
                         : p.type === 'pregnancy'
-                          ? `${p.datingMethod.toUpperCase()} • ${p.lmpDate || p.eddDate || p.ivfTransferDate}`
+                          ? `${p.datingMethod.toUpperCase()} • ${p.lmpDate || p.eddDate || p.ivfTransferDate}${
+                              p.status !== 'active'
+                                ? language === 'ar'
+                                  ? ' • مؤرشف'
+                                  : ' • Archived'
+                                : ''
+                            }`
                           : p.lastPeriodDate}
                     </span>
                   </button>
+                  {p.type === 'pregnancy' && p.status === 'active' && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await archivePregnancyLossOrPause(p.id, 'loss_archived');
+                        await refreshProfiles();
+                      }}
+                      className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-100 dark:hover:bg-amber-950/60 cursor-pointer shrink-0"
+                    >
+                      {language === 'ar' ? 'إيقاف / أرشفة' : 'Pause / Archive'}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleDelete(p.id)}

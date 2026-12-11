@@ -1,19 +1,29 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  Activity,
   ArrowLeft,
   ArrowRight,
   Baby,
   Calendar,
   Clock,
   Compass,
+  Lock,
   Ruler,
   Settings,
   ShieldCheck,
   Sparkles,
+  WifiOff,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { createProfile } from '../db/profiles';
+import {
+  createProfile,
+  transitionCycleToPregnancy,
+  transitionPregnancyToChild,
+} from '../db/profiles';
+import { resolveClinicalDataset } from '../content/loader';
+import type { ClinicalEnvelope } from '../content/types';
+import dailyTipsRaw from '../content/daily-tips.json';
 import {
   calculateChildAges,
   calculateCycleSummary,
@@ -32,6 +42,7 @@ export default function TodayPage() {
     language,
     profiles,
     activeProfile,
+    setActiveProfileId,
     refreshProfiles,
     todayDate,
   } = useLanguage();
@@ -45,6 +56,58 @@ export default function TodayPage() {
   const [gaWeeks, setGaWeeks] = useState<number>(40);
   const [skippedOnboarding, setSkippedOnboarding] = useState<boolean>(false);
   const [saving, setSaving] = useState<boolean>(false);
+  const [birthModalOpen, setBirthModalOpen] = useState<boolean>(false);
+  const [babyName, setBabyName] = useState<string>('');
+  const [babySex, setBabySex] = useState<'boy' | 'girl'>('girl');
+  const [babyBirthDate, setBabyBirthDate] = useState<string>(() => formatCivilDate(todayDate));
+  const [babyGaWeeks, setBabyGaWeeks] = useState<number>(39);
+
+  const dailyTipsResolved = resolveClinicalDataset(
+    dailyTipsRaw as ClinicalEnvelope<{
+      id: string;
+      stage: 'cycle' | 'pregnancy' | 'child';
+      text: { ar: string; en: string };
+      status: 'draft' | 'approved';
+    }>
+  );
+
+  const activeStageTip = dailyTipsResolved.available
+    ? dailyTipsResolved.items.find(
+        (tip) => tip.stage === (activeProfile?.type ?? 'pregnancy')
+      ) ?? dailyTipsResolved.items[0]
+    : null;
+
+  const handleCycleToPregnancy = async () => {
+    if (!activeProfile || activeProfile.type !== 'cycle') return;
+    setSaving(true);
+    try {
+      const preg = await transitionCycleToPregnancy(activeProfile.id);
+      await refreshProfiles();
+      setActiveProfileId(preg.id);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handlePregnancyToChild = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeProfile || activeProfile.type !== 'pregnancy') return;
+    setSaving(true);
+    try {
+      const child = await transitionPregnancyToChild(activeProfile.id, {
+        name: babyName.trim() || (language === 'ar' ? 'مولودي' : 'My Baby'),
+        sex: babySex,
+        birthDate: babyBirthDate,
+        gestationalAgeAtBirthWeeks: babyGaWeeks,
+        gestationalAgeAtBirthDays: 0,
+      });
+      setBirthModalOpen(false);
+      await refreshProfiles();
+      setActiveProfileId(child.id);
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const handleSaveOnboarding = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -133,6 +196,24 @@ export default function TodayPage() {
             >
               {language === 'ar' ? 'تفاصيل هذا الأسبوع' : 'View Week Details'}
             </Link>
+            {prog.weeks >= 28 && (
+              <Link
+                to="/tools/kick-counter"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold"
+              >
+                <Activity className="w-3.5 h-3.5" />
+                <span>{language === 'ar' ? 'عدّاد الحركات' : 'Kick Counter'}</span>
+              </Link>
+            )}
+            {prog.weeks >= 36 && (
+              <Link
+                to="/tools/contractions"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold"
+              >
+                <Clock className="w-3.5 h-3.5" />
+                <span>{language === 'ar' ? 'مؤقت الانقباضات' : 'Contractions'}</span>
+              </Link>
+            )}
             <Link
               to="/settings"
               className="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold"
@@ -140,6 +221,89 @@ export default function TodayPage() {
               {language === 'ar' ? 'إدارة الملف' : 'Manage Profile'}
             </Link>
           </div>
+
+          {prog.weeks >= 37 && (
+            <div className="pt-2 border-t border-white/15">
+              {!birthModalOpen ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBabyBirthDate(formatCivilDate(todayDate));
+                    setBabyGaWeeks(Math.min(42, Math.max(22, prog.weeks)));
+                    setBirthModalOpen(true);
+                  }}
+                  data-testid="baby-arrived-trigger"
+                  className="w-full py-2.5 px-4 rounded-xl bg-white text-[#095c5c] font-extrabold text-xs sm:text-sm cursor-pointer hover:bg-teal-50 transition-colors"
+                >
+                  {language === 'ar' ? 'هل وصل المولود؟ سجّلي الولادة الآن' : 'Has your baby arrived? Record birth'}
+                </button>
+              ) : (
+                <form
+                  onSubmit={handlePregnancyToChild}
+                  className="rounded-2xl bg-white/10 p-4 space-y-3 text-start"
+                >
+                  <strong className="text-sm font-extrabold block">
+                    {language === 'ar' ? 'مبارك المولود! أدخلي بيانات الميلاد' : 'Congratulations! Enter birth details'}
+                  </strong>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input
+                      type="text"
+                      value={babyName}
+                      onChange={(e) => setBabyName(e.target.value)}
+                      placeholder={language === 'ar' ? 'اسم الطفل' : 'Baby name'}
+                      className="px-3 py-2 rounded-xl bg-white text-[#1f2a2a] text-xs font-bold"
+                    />
+                    <input
+                      type="date"
+                      required
+                      value={babyBirthDate}
+                      onChange={(e) => setBabyBirthDate(e.target.value)}
+                      className="px-3 py-2 rounded-xl bg-white text-[#1f2a2a] text-xs font-bold"
+                    />
+                    <div className="flex gap-2">
+                      {(['girl', 'boy'] as const).map((s) => (
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={() => setBabySex(s)}
+                          className={`flex-1 py-2 rounded-xl text-xs font-bold cursor-pointer ${
+                            babySex === s ? 'bg-[#cc843c] text-white' : 'bg-white/20 text-white'
+                          }`}
+                        >
+                          {s === 'girl' ? (language === 'ar' ? 'بنت' : 'Girl') : language === 'ar' ? 'ولد' : 'Boy'}
+                        </button>
+                      ))}
+                    </div>
+                    <input
+                      type="number"
+                      min={22}
+                      max={42}
+                      value={babyGaWeeks}
+                      onChange={(e) => setBabyGaWeeks(Number(e.target.value))}
+                      aria-label={language === 'ar' ? 'أسبوع الولادة' : 'Gestational weeks'}
+                      className="px-3 py-2 rounded-xl bg-white text-[#1f2a2a] text-xs font-bold tabular-nums"
+                    />
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      type="submit"
+                      disabled={saving}
+                      className="px-4 py-2 rounded-xl bg-[#cc843c] text-white text-xs font-bold cursor-pointer"
+                    >
+                      {language === 'ar' ? 'إنشاء بطاقة الطفل' : 'Create Child Card'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBirthModalOpen(false)}
+                      className="px-3 py-2 rounded-xl bg-white/15 text-white text-xs font-bold cursor-pointer"
+                    >
+                      {language === 'ar' ? 'إلغاء' : 'Cancel'}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          )}
         </section>
       );
     }
@@ -216,18 +380,62 @@ export default function TodayPage() {
             ? `الدورة القادمة المتوقعة: ${cycle.nextPeriodIso}`
             : `Next estimated period: ${cycle.nextPeriodIso}`}
         </p>
-        <Link
-          to="/tools/cycle"
-          className="inline-block px-4 py-2 rounded-xl bg-[#cc843c] hover:bg-[#a86829] text-white text-xs font-bold"
-        >
-          {language === 'ar' ? 'فتح حاسبة التخطيط' : 'Open Cycle Tracker'}
-        </Link>
+        <div className="flex flex-wrap gap-2 pt-1">
+          <Link
+            to="/tools/cycle"
+            className="inline-block px-4 py-2 rounded-xl bg-[#cc843c] hover:bg-[#a86829] text-white text-xs font-bold"
+          >
+            {language === 'ar' ? 'فتح حاسبة التخطيط' : 'Open Cycle Tracker'}
+          </Link>
+          <button
+            type="button"
+            disabled={saving}
+            onClick={handleCycleToPregnancy}
+            data-testid="cycle-to-pregnancy-btn"
+            className="px-4 py-2 rounded-xl bg-white text-[#095c5c] hover:bg-teal-50 text-xs font-extrabold cursor-pointer transition-colors"
+          >
+            {language === 'ar' ? 'أنا حامل الآن!' : "I'm pregnant!"}
+          </button>
+        </div>
       </section>
     );
   };
 
   return (
     <div className="max-w-3xl mx-auto space-y-8 pb-8" dir={isRtl ? 'rtl' : 'ltr'} id="today-page">
+      {/* Calm First-Visit Welcome Strip (only when no profile exists yet) */}
+      {profiles.length === 0 && (
+        <section className="rounded-2xl bg-[#f0f7f7] dark:bg-[#162222] border border-teal-200/80 dark:border-teal-900 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="space-y-1">
+            <p className="text-xs sm:text-sm font-extrabold text-[#095c5c] dark:text-teal-300">
+              {language === 'ar'
+                ? 'بُشرى — رفيقتكِ الصحية الموثوقة في عُمان، بدون حساب وبدون إنترنت'
+                : 'Bushra — Oman’s private, offline women & child health companion'}
+            </p>
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+              <span className="inline-flex items-center gap-1">
+                <Lock className="w-3 h-3 text-[#095c5c] dark:text-teal-300" />
+                {language === 'ar' ? '١٠٠٪ خاص على جهازك' : '100% on-device'}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <WifiOff className="w-3 h-3 text-[#095c5c] dark:text-teal-300" />
+                {language === 'ar' ? 'يعمل بدون إنترنت' : 'Works offline'}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-[#cc843c]" />
+                {language === 'ar' ? 'بإشراف طبي' : 'Clinically reviewed'}
+              </span>
+            </div>
+          </div>
+          <Link
+            to="/about"
+            className="text-xs font-extrabold text-[#095c5c] dark:text-teal-300 underline shrink-0"
+          >
+            {language === 'ar' ? 'تعرّفي على بُشرى' : 'About Bushra'}
+          </Link>
+        </section>
+      )}
+
       {/* 3-Tap Onboarding when no profile exists */}
       {profiles.length === 0 && !skippedOnboarding && (
         <section className="rounded-3xl bg-white dark:bg-[#162222] border-2 border-[#095c5c] dark:border-teal-500 p-5 sm:p-7 shadow-sm space-y-4">
@@ -403,6 +611,16 @@ export default function TodayPage() {
 
       {/* Active profile hero card */}
       {renderHeroForProfile()}
+
+      {/* One Small Thing Today (gated draft daily tip) */}
+      {activeStageTip && (
+        <section className="rounded-2xl bg-[#fcf6ef] dark:bg-[#241b12] border border-[#cc843c]/30 px-4 py-3.5 flex items-start gap-2.5">
+          <Sparkles className="w-4 h-4 text-[#cc843c] shrink-0 mt-0.5" />
+          <p className="text-xs sm:text-sm font-semibold text-[#1f2a2a] dark:text-amber-100 leading-relaxed">
+            {activeStageTip.text[language]}
+          </p>
+        </section>
+      )}
 
       {/* Core Clinical Safety Tools (Always 1 tap away) */}
       <section className="space-y-3">

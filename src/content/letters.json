@@ -1,0 +1,52 @@
+{
+  "id": "letters",
+  "source": "TODO-CLINICAL: Draft warm bilingual stage milestone letters awaiting Dr Idris Aal Jumaa review",
+  "sourceVersion": "draft-phase3",
+  "reviewedBy": null,
+  "reviewDate": null,
+  "status": "draft",
+  "items": [
+    {
+      "id": "letter-preg-start",
+      "stage": "pregnancy",
+      "minWeek": 4,
+      "title": {
+        "ar": "رسالة بداية رحلة الحمل",
+        "en": "Welcome to Your Pregnancy Journey"
+      },
+      "body": {
+        "ar": "مبارك لكِ هذه البداية الجميلة. لا تحتاجين لمعرفة كل شيء اليوم — خطوة واحدة هادئة كل أسبوع تكفي، وسنرافقكِ فيها بهدوء.",
+        "en": "Congratulations on this new chapter. You do not need to know everything today — one calm step each week is enough."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "letter-preg-third",
+      "stage": "pregnancy",
+      "minWeek": 28,
+      "title": {
+        "ar": "أهلاً بالثلث الثالث",
+        "en": "Entering the Third Trimester"
+      },
+      "body": {
+        "ar": "اقترب اللقاء! احرصي على متابعة حركات جنينكِ اليومية وتجهيز حقيبة الولادة بهدوء خلال الأسابيع القادمة.",
+        "en": "You are in the home stretch! Keep track of daily baby movements and prepare your hospital bag calmly over the coming weeks."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "letter-child-newborn",
+      "stage": "child",
+      "minMonth": 0,
+      "title": {
+        "ar": "أهلاً بمولودكِ الجديد",
+        "en": "Welcome, Little One"
+      },
+      "body": {
+        "ar": "الأيام الأولى مليئة بالمشاعر والتعب معاً — وهذا طبيعي تماماً. اعتني بنفسكِ كما تعتنين بطفلكِ، ولا تترددي في طلب المساعدة.",
+        "en": "The first weeks bring joy and exhaustion together — that is completely normal. Care for yourself too, and accept help."
+      },
+      "status": "draft"
+    }
+  ]
+}

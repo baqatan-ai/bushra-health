@@ -1,0 +1,55 @@
+{
+  "id": "daily-tips",
+  "source": "TODO-CLINICAL: Draft short stage-matched daily wellness tips awaiting Dr Idris Aal Jumaa review",
+  "sourceVersion": "draft-phase3",
+  "reviewedBy": null,
+  "reviewDate": null,
+  "status": "draft",
+  "items": [
+    {
+      "id": "tip-cycle-folate",
+      "stage": "cycle",
+      "text": {
+        "ar": "إذا كنتِ تخططين للحمل، ابدئي حمض الفوليك يومياً بعد استشارة طبيب الأسرة.",
+        "en": "If planning pregnancy, start daily folic acid after consulting your family doctor."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "tip-preg-hydration",
+      "stage": "pregnancy",
+      "text": {
+        "ar": "اشربي الماء بانتظام على دفعات صغيرة طوال اليوم، ولا تفوّتي مواعيد متابعة الحمل في المركز الصحي.",
+        "en": "Sip water regularly throughout the day and keep your scheduled antenatal clinic visits."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "tip-preg-kicks",
+      "stage": "pregnancy",
+      "text": {
+        "ar": "من الأسبوع ٢٨، راقبي نمط حركة جنينكِ اليومي وتواصلي مع الطوارئ إذا لاحظتِ قلة واضحة في الحركة.",
+        "en": "From week 28, notice your baby's daily movement pattern and seek care promptly if movements drop."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "tip-child-sleep",
+      "stage": "child",
+      "text": {
+        "ar": "النوم الآمن للرضيع يكون دائماً على الظهر فوق فراش مستوٍ وثابت وخالٍ من الوسائد والبطانيات السائبة.",
+        "en": "Safe infant sleep is always on the back on a firm, flat mattress free of loose blankets or pillows."
+      },
+      "status": "draft"
+    },
+    {
+      "id": "tip-child-talk",
+      "stage": "child",
+      "text": {
+        "ar": "التحدث والغناء لطفلكِ يومياً — حتى قبل أن ينطق — يبني لغته وتواصله المبكر.",
+        "en": "Talking and singing to your child every day builds early language and bonding."
+      },
+      "status": "draft"
+    }
+  ]
+}

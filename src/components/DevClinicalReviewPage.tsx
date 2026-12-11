@@ -6,6 +6,9 @@ import omanEpiStub from '../content/oman-epi-schedule.json';
 import ancStub from '../content/anc-schedule.json';
 import supportContacts from '../content/support-contacts.json';
 import askFlowsStub from '../content/ask-flows.json';
+import dailyTipsStub from '../content/daily-tips.json';
+import fourthTrimesterStub from '../content/fourth-trimester.json';
+import lettersStub from '../content/letters.json';
 import type { ClinicalEnvelope } from '../content/types';
 
 export default function DevClinicalReviewPage() {
@@ -14,6 +17,9 @@ export default function DevClinicalReviewPage() {
     growthGuidance as ClinicalEnvelope<unknown>,
     supportContacts as ClinicalEnvelope<unknown>,
     askFlowsStub as ClinicalEnvelope<unknown>,
+    dailyTipsStub as ClinicalEnvelope<unknown>,
+    fourthTrimesterStub as ClinicalEnvelope<unknown>,
+    lettersStub as ClinicalEnvelope<unknown>,
     fetalSizeStub as ClinicalEnvelope<unknown>,
     omanEpiStub as ClinicalEnvelope<unknown>,
     ancStub as ClinicalEnvelope<unknown>,
