@@ -3,37 +3,39 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import PageBackBar from './components/PageBackBar';
 import BottomNav from './components/BottomNav';
 import SettingsSheet from './components/SettingsSheet';
 import GlobalSearchModal from './components/GlobalSearchModal';
-import AboutPage from './components/AboutPage';
 import Logo from './components/Logo';
 import TodayPage from './components/TodayPage';
-import HomeSection from './components/HomeSection';
-import PremaritalSection from './components/PremaritalSection';
-import FamilyPlanningSection from './components/FamilyPlanningSection';
-import PregnancySection from './components/PregnancySection';
-import WeaningSection from './components/WeaningSection';
-import ChildHealthSection from './components/ChildHealthSection';
-import BreastfeedingSection from './components/BreastfeedingSection';
-import WomensHealthSection from './components/WomensHealthSection';
-import AutismScreeningSection from './components/AutismScreeningSection';
-import FeverDoseCalculatorPage from './components/tools/FeverDoseCalculatorPage';
-import GrowthChartPage from './components/tools/GrowthChartPage';
-import KickCounterPage from './components/tools/KickCounterPage';
-import ContractionTimerPage from './components/tools/ContractionTimerPage';
-import AskBushraPage from './components/AskBushraPage';
-import KeepsakeBookPage from './components/KeepsakeBookPage';
-import SettingsPage from './components/SettingsPage';
-import DevClinicalReviewPage from './components/DevClinicalReviewPage';
 import DevTimeMachineBar from './components/DevTimeMachineBar';
 import OfflineIndicator from './components/OfflineIndicator';
 import AppSplashScreen from './components/AppSplashScreen';
 import { useLanguage } from './context/LanguageContext';
+
+const HomeSection = lazy(() => import('./components/HomeSection'));
+const PremaritalSection = lazy(() => import('./components/PremaritalSection'));
+const FamilyPlanningSection = lazy(() => import('./components/FamilyPlanningSection'));
+const PregnancySection = lazy(() => import('./components/PregnancySection'));
+const WeaningSection = lazy(() => import('./components/WeaningSection'));
+const ChildHealthSection = lazy(() => import('./components/ChildHealthSection'));
+const BreastfeedingSection = lazy(() => import('./components/BreastfeedingSection'));
+const WomensHealthSection = lazy(() => import('./components/WomensHealthSection'));
+const AutismScreeningSection = lazy(() => import('./components/AutismScreeningSection'));
+const FeverDoseCalculatorPage = lazy(() => import('./components/tools/FeverDoseCalculatorPage'));
+const GrowthChartPage = lazy(() => import('./components/tools/GrowthChartPage'));
+const KickCounterPage = lazy(() => import('./components/tools/KickCounterPage'));
+const ContractionTimerPage = lazy(() => import('./components/tools/ContractionTimerPage'));
+const AskBushraPage = lazy(() => import('./components/AskBushraPage'));
+const AboutPage = lazy(() => import('./components/AboutPage'));
+const LegalPage = lazy(() => import('./components/LegalPage'));
+const KeepsakeBookPage = lazy(() => import('./components/KeepsakeBookPage'));
+const SettingsPage = lazy(() => import('./components/SettingsPage'));
+const DevClinicalReviewPage = lazy(() => import('./components/DevClinicalReviewPage'));
 
 const SECTION_ROUTE_MAP: Record<string, string> = {
   home: '/today',
@@ -54,18 +56,10 @@ function JourneyPortalWrapper() {
   return <HomeSection setActiveSection={handleSelectSection} searchQuery="" />;
 }
 
-function BookPlaceholderPage() {
-  const { language } = useLanguage();
+function RouteFallback() {
   return (
-    <div className="max-w-2xl mx-auto rounded-3xl bg-white dark:bg-[#162222] border border-teal-200 dark:border-teal-800 p-6 space-y-2">
-      <h1 className="font-display font-extrabold text-xl text-[#095c5c] dark:text-teal-300">
-        {language === 'ar' ? 'كتاب ذكريات الطفل' : 'Child Keepsake Book'}
-      </h1>
-      <p className="text-sm text-slate-700 dark:text-slate-300">
-        {language === 'ar'
-          ? 'سيتم تفعيل كتاب الذكريات والصور القابل للطباعة في المرحلة الرابعة.'
-          : 'The printable keepsake timeline and photo frames unlock in Phase 4.'}
-      </p>
+    <div className="max-w-3xl mx-auto py-12 text-center text-xs font-bold text-slate-500 dark:text-slate-400">
+      ...
     </div>
   );
 }
@@ -139,6 +133,7 @@ function AppShell() {
         className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-8 pb-24 lg:pb-10"
         id="main-content-flow"
       >
+        <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={<Navigate to="/today" replace />} />
           <Route path="/today" element={<TodayPage />} />
@@ -163,6 +158,7 @@ function AppShell() {
           <Route path="/womens-health" element={<WomensHealthSection />} />
           <Route path="/ask" element={<AskBushraPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/legal" element={<LegalPage />} />
           <Route path="/book/:id" element={<KeepsakeBookPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           {import.meta.env.DEV && (
@@ -170,6 +166,7 @@ function AppShell() {
           )}
           <Route path="*" element={<Navigate to="/today" replace />} />
         </Routes>
+        </Suspense>
       </main>
 
       <footer
@@ -195,6 +192,9 @@ function AppShell() {
             </Link>
             <Link to="/settings" className="hover:underline">
               {t('settings')}
+            </Link>
+            <Link to="/legal" className="hover:underline">
+              {language === 'ar' ? 'الخصوصية وإخلاء المسؤولية' : 'Privacy & Legal'}
             </Link>
             {import.meta.env.DEV && (
               <Link to="/dev/clinical-review" className="text-amber-700 dark:text-amber-300 hover:underline">

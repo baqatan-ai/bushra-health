@@ -27,6 +27,7 @@ const ROUTE_LABELS: RouteLabel[] = [
   { match: (p) => p.startsWith('/ask'), ar: 'اسألي بُشرى', en: 'Ask Bushra', fallback: '/today' },
   { match: (p) => p.startsWith('/settings'), ar: 'الملفات والإعدادات', en: 'Profiles & Settings', fallback: '/today' },
   { match: (p) => p.startsWith('/about'), ar: 'عن منصة بُشرى', en: 'About Bushra', fallback: '/today' },
+  { match: (p) => p.startsWith('/legal'), ar: 'الخصوصية وإخلاء المسؤولية', en: 'Privacy & Legal', fallback: '/today' },
   { match: (p) => p.startsWith('/book'), ar: 'كتاب ذكريات الطفل', en: 'Child Keepsake Book', fallback: '/today' },
   { match: (p) => p.startsWith('/dev/clinical-review'), ar: 'مراجعة المحتوى السريري', en: 'Clinical Review', fallback: '/today' },
 ];
