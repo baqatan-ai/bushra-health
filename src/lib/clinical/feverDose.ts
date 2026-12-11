@@ -53,12 +53,15 @@ export type FeverDoseResult =
       status: 'ready';
       drug: FeverDrugRule;
       product: FeverProductRule;
+      isRange: boolean;
       calculatedMg: number;
       cappedMg: number;
       isCapped: boolean;
       rawMl: number;
       roundedMl: number;
       deliveredMg: number;
+      minRoundedMl: number;
+      minDeliveredMg: number;
       max24hMg: number;
       dosesInLast24h: number;
       earlyDoseWarning: EarlyDoseWarning | null;
@@ -83,6 +86,23 @@ export function getFeverDosingPolicy(options?: { isProd?: boolean }): {
     policy: resolved.items[0] ?? null,
     source: resolved.metadata.source,
   };
+}
+
+function roundDownVolume(
+  weightKg: number,
+  mgPerKg: number,
+  maxSingleDoseMg: number,
+  mgPerMl: number,
+  step: number
+) {
+  const calculatedMg = Number((weightKg * mgPerKg).toFixed(2));
+  const isCapped = calculatedMg > maxSingleDoseMg;
+  const cappedMg = Math.min(calculatedMg, maxSingleDoseMg);
+  const rawMl = cappedMg / mgPerMl;
+  const stepsCount = Math.floor((rawMl + 1e-9) / step);
+  const roundedMl = Number((stepsCount * step).toFixed(1));
+  const deliveredMg = Number((roundedMl * mgPerMl).toFixed(1));
+  return { calculatedMg, cappedMg, isCapped, rawMl, roundedMl, deliveredMg };
 }
 
 export function computeFeverDose(
@@ -139,16 +159,27 @@ export function computeFeverDose(
     };
   }
 
-  const calculatedMg = Number((input.weightKg * drug.mgPerKg).toFixed(2));
-  const isCapped = calculatedMg > drug.maxSingleDoseMg;
-  const cappedMg = Math.min(calculatedMg, drug.maxSingleDoseMg);
-  const rawMl = cappedMg / product.mgPerMl;
+  const upper = roundDownVolume(
+    input.weightKg,
+    drug.mgPerKg,
+    drug.maxSingleDoseMg,
+    product.mgPerMl,
+    product.roundingStepMl
+  );
 
-  // Always round DOWN to the nearest measurable syringe increment (0.5 ml syrup, 0.1 ml drops)
-  const step = product.roundingStepMl;
-  const stepsCount = Math.floor((rawMl + 1e-9) / step);
-  const roundedMl = Number((stepsCount * step).toFixed(1));
-  const deliveredMg = Number((roundedMl * product.mgPerMl).toFixed(1));
+  const hasRangeRule = typeof drug.minMgPerKg === 'number' && drug.minMgPerKg < drug.mgPerKg;
+  const lower = hasRangeRule
+    ? roundDownVolume(
+        input.weightKg,
+        drug.minMgPerKg!,
+        drug.maxSingleDoseMg,
+        product.mgPerMl,
+        product.roundingStepMl
+      )
+    : upper;
+
+  const isRange = lower.roundedMl < upper.roundedMl;
+
   const max24hMg = Math.min(
     Number((input.weightKg * drug.maxDailyMgPerKg).toFixed(1)),
     drug.maxSingleDoseMg * drug.maxDosesPer24h
@@ -181,12 +212,15 @@ export function computeFeverDose(
     status: 'ready',
     drug,
     product,
-    calculatedMg,
-    cappedMg,
-    isCapped,
-    rawMl: Number(rawMl.toFixed(2)),
-    roundedMl,
-    deliveredMg,
+    isRange,
+    calculatedMg: upper.calculatedMg,
+    cappedMg: upper.cappedMg,
+    isCapped: upper.isCapped,
+    rawMl: Number(upper.rawMl.toFixed(2)),
+    roundedMl: upper.roundedMl,
+    deliveredMg: upper.deliveredMg,
+    minRoundedMl: lower.roundedMl,
+    minDeliveredMg: lower.deliveredMg,
     max24hMg,
     dosesInLast24h: sameDrugLast24h.length,
     earlyDoseWarning,

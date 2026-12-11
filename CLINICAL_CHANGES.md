@@ -18,7 +18,7 @@ All changes touching medical numbers, clinical rules, growth charts, dosing form
      - **Hard block `< 4.0 kg`:** Advises direct physician evaluation before OTC dosing.
      - **Hard block Ibuprofen `< 6 months`:** Blocked with plain explanation.
      - **Paracetamol:** `15 mg/kg/dose`, min interval `4 h` (`4–6 h` guidance), max `4 doses` or `60 mg/kg` per `24 h`, max single dose `1000 mg`.
-     - **Ibuprofen (Option A confirmed):** `10 mg/kg/dose`, min interval `6 h` (`6–8 h` guidance), max `3 doses` or `30 mg/kg` per `24 h`, max single dose `400 mg`, with cautions for dehydration/vomiting, suspected chickenpox, and NSAID-sensitive asthma.
+     - **Ibuprofen (Option B confirmed):** `5–10 mg/kg/dose` range (`minMgPerKg: 5`, `mgPerKg: 10`), showing both `ml` marks on the oral syringe (each bound rounded down to `0.5 ml`), min interval `6 h` (`6–8 h` guidance), max `3 doses` or `30 mg/kg` per `24 h`, max single dose `400 mg`, with cautions for dehydration/vomiting, suspected chickenpox, and NSAID-sensitive asthma.
      - **4 Product Formulations + Mandatory Bottle Confirmation:** Paracetamol `120 mg/5 ml` syrup (`0.5 ml` step), Paracetamol `250 mg/5 ml` syrup (`0.5 ml` step), Paracetamol `100 mg/ml` drops (`0.1 ml` step), Ibuprofen `100 mg/5 ml` syrup (`0.5 ml` step).
      - **Strict Round-Down:** Volumes always round down to the measurable syringe increment (`0.5 ml` syrup, `0.1 ml` drops).
      - **Local Dose Log Guard:** Saves timestamps in IndexedDB (`doseLogs`) and warns if a dose of the same drug was logged less than `minIntervalHours` ago or `>= maxDosesPer24h` in 24 h.

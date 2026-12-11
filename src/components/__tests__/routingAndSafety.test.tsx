@@ -37,6 +37,13 @@ describe('Clinical Safety UI Integration', () => {
 
     const output = screen.getByTestId('dose-ml-output');
     expect(output.textContent).toContain('6');
+
+    // Switch to Ibuprofen 100 mg/5 ml -> requires re-confirmation -> 2.5 – 5 ml range
+    fireEvent.click(screen.getByTestId('product-ibuprofen-100-5'));
+    fireEvent.click(screen.getByTestId('bottle-confirm-checkbox'));
+    const ibuOutput = screen.getByTestId('dose-ml-output');
+    expect(ibuOutput.textContent).toContain('2.5');
+    expect(ibuOutput.textContent).toContain('5');
   });
 
   it('plots a 24-month boy at 87.8 cm recumbent length near 50% on WHO growth standards', async () => {

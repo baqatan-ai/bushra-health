@@ -85,18 +85,24 @@ function BottleIllustration({
 
 function OralSyringeVisual({
   volumeMl,
+  minVolumeMl,
   maxMl,
   language,
 }: {
   volumeMl: number;
+  minVolumeMl?: number;
   maxMl: number;
   language: 'ar' | 'en';
 }) {
   const safeMax = Math.max(maxMl, volumeMl, 1);
   const ratio = Math.min(1, Math.max(0, volumeMl / safeMax));
+  const minRatio =
+    typeof minVolumeMl === 'number' ? Math.min(ratio, Math.max(0, minVolumeMl / safeMax)) : ratio;
+  const hasRange = typeof minVolumeMl === 'number' && minVolumeMl < volumeMl;
   const barrelStartX = 48;
   const barrelWidth = 170;
   const fillWidth = Math.round(barrelWidth * ratio);
+  const minFillWidth = Math.round(barrelWidth * minRatio);
   const ticks = safeMax <= 3 ? [0, 0.5, 1, 1.5, 2, 2.5, 3] : [0, 2, 4, 6, 8, 10];
 
   return (
@@ -104,18 +110,27 @@ function OralSyringeVisual({
       <div className="flex items-center justify-between text-xs font-bold text-[#095c5c] dark:text-teal-300">
         <span>
           {language === 'ar'
-            ? 'المستوى المطلوب على السرنجة الفموية'
-            : 'Target mark on oral syringe'}
+            ? hasRange
+              ? 'نطاق العلامتين على السرنجة الفموية'
+              : 'المستوى المطلوب على السرنجة الفموية'
+            : hasRange
+              ? 'Target marks on oral syringe (5–10 mg/kg)'
+              : 'Target mark on oral syringe'}
         </span>
         <span className="tabular-nums font-extrabold">
-          {volumeMl} {language === 'ar' ? 'مل' : 'ml'}
+          {hasRange ? `${minVolumeMl} – ${volumeMl}` : volumeMl}{' '}
+          {language === 'ar' ? 'مل' : 'ml'}
         </span>
       </div>
       <svg
         viewBox="0 0 260 66"
         className="w-full h-16"
         role="img"
-        aria-label={`Oral syringe showing ${volumeMl} ml`}
+        aria-label={
+          hasRange
+            ? `Oral syringe showing ${minVolumeMl} to ${volumeMl} ml`
+            : `Oral syringe showing ${volumeMl} ml`
+        }
       >
         {/* Syringe tip */}
         <rect x="18" y="28" width="30" height="10" rx="2" fill="#94a3b8" />
@@ -130,16 +145,48 @@ function OralSyringeVisual({
           stroke="#095c5c"
           strokeWidth="2"
         />
-        {/* Measured medicine fill */}
+        {/* Solid base fill up to minVolumeMl (or volumeMl when single dose) */}
         <rect
           x={barrelStartX + 1}
           y="20"
-          width={Math.max(0, fillWidth - 2)}
+          width={Math.max(0, minFillWidth - 1)}
           height="26"
           rx="2"
           fill="#cc843c"
-          fillOpacity="0.85"
+          fillOpacity="0.88"
         />
+        {/* Lighter range band between minVolumeMl (5 mg/kg) and volumeMl (10 mg/kg) */}
+        {hasRange && fillWidth > minFillWidth && (
+          <>
+            <rect
+              x={barrelStartX + minFillWidth}
+              y="20"
+              width={fillWidth - minFillWidth}
+              height="26"
+              fill="#cc843c"
+              fillOpacity="0.38"
+            />
+            <line
+              x1={barrelStartX + minFillWidth}
+              y1="15"
+              x2={barrelStartX + minFillWidth}
+              y2="51"
+              stroke="#095c5c"
+              strokeWidth="2"
+            />
+          </>
+        )}
+        {/* Upper mark guide line when showing range */}
+        {hasRange && (
+          <line
+            x1={barrelStartX + fillWidth}
+            y1="15"
+            x2={barrelStartX + fillWidth}
+            y2="51"
+            stroke="#a86829"
+            strokeWidth="2"
+          />
+        )}
         {/* Plunger */}
         <rect
           x={barrelStartX + fillWidth}
@@ -200,6 +247,7 @@ export default function FeverDoseCalculatorPage() {
   const [weightKgInput, setWeightKgInput] = useState<string>('10');
   const [productId, setProductId] = useState<FeverProductRule['id']>('paracetamol-120-5');
   const [bottleConfirmed, setBottleConfirmed] = useState<boolean>(false);
+  const [selectedRangeBound, setSelectedRangeBound] = useState<'min' | 'max'>('min');
   const [recentLogs, setRecentLogs] = useState<DoseLogRecord[]>([]);
   const [doseSavedBanner, setDoseSavedBanner] = useState<boolean>(false);
 
@@ -247,14 +295,18 @@ export default function FeverDoseCalculatorPage() {
 
   const handleLogDose = async () => {
     if (result.status !== 'ready') return;
+    const chosenMl =
+      result.isRange && selectedRangeBound === 'min' ? result.minRoundedMl : result.roundedMl;
+    const chosenMg =
+      result.isRange && selectedRangeBound === 'min' ? result.minDeliveredMg : result.deliveredMg;
     const record: DoseLogRecord = {
       id: `dose-${Date.now()}`,
       profileId: profileScopeId,
       drugId: result.drug.id,
       productId: result.product.id,
       weightKg: parsedWeight,
-      doseMg: result.deliveredMg,
-      doseMl: result.roundedMl,
+      doseMg: chosenMg,
+      doseMl: chosenMl,
       loggedAt: new Date().toISOString(),
     };
     await db.doseLogs.put(record);
@@ -536,19 +588,61 @@ export default function FeverDoseCalculatorPage() {
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div>
               <span className="text-xs font-bold text-slate-600 dark:text-slate-300 block">
-                {language === 'ar' ? 'الجرعة المفردة الآمنة' : 'Safe Single Dose'}
+                {language === 'ar'
+                  ? result.isRange
+                    ? 'الجرعة الآمنة (٥ – ١٠ ملغ/كغم)'
+                    : 'الجرعة المفردة الآمنة'
+                  : result.isRange
+                    ? 'Safe Single Dose Range (5–10 mg/kg)'
+                    : 'Safe Single Dose'}
               </span>
-              <div className="flex items-baseline gap-2">
+              <div className="flex items-baseline gap-2 flex-wrap">
                 <strong
                   data-testid="dose-ml-output"
                   className="font-display font-black text-3xl sm:text-4xl text-[#095c5c] dark:text-teal-300 tabular-nums"
                 >
-                  {result.roundedMl} {language === 'ar' ? 'مل' : 'ml'}
+                  {result.isRange
+                    ? `${result.minRoundedMl} – ${result.roundedMl}`
+                    : result.roundedMl}{' '}
+                  {language === 'ar' ? 'مل' : 'ml'}
                 </strong>
                 <span className="text-sm font-bold text-slate-600 dark:text-slate-300 tabular-nums">
-                  ({result.deliveredMg} mg)
+                  (
+                  {result.isRange
+                    ? `${result.minDeliveredMg} – ${result.deliveredMg}`
+                    : result.deliveredMg}{' '}
+                  mg)
                 </span>
               </div>
+              {result.isRange && (
+                <div className="flex flex-wrap items-center gap-1.5 mt-2">
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                    {language === 'ar' ? 'اختاري الجرعة عند الحفظ:' : 'Volume to log:'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedRangeBound('min')}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer tabular-nums ${
+                      selectedRangeBound === 'min'
+                        ? 'bg-[#095c5c] text-white border-[#095c5c]'
+                        : 'bg-[#faf9f5] dark:bg-[#0f1717] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-teal-800'
+                    }`}
+                  >
+                    {result.minRoundedMl} {language === 'ar' ? 'مل' : 'ml'} (5 mg/kg)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedRangeBound('max')}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold border cursor-pointer tabular-nums ${
+                      selectedRangeBound === 'max'
+                        ? 'bg-[#095c5c] text-white border-[#095c5c]'
+                        : 'bg-[#faf9f5] dark:bg-[#0f1717] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-teal-800'
+                    }`}
+                  >
+                    {result.roundedMl} {language === 'ar' ? 'مل' : 'ml'} (10 mg/kg)
+                  </button>
+                </div>
+              )}
               {result.isCapped && (
                 <span className="text-xs font-bold text-[#a86829] dark:text-amber-300 block mt-1">
                   {language === 'ar'
@@ -581,6 +675,7 @@ export default function FeverDoseCalculatorPage() {
 
           <OralSyringeVisual
             volumeMl={result.roundedMl}
+            minVolumeMl={result.isRange ? result.minRoundedMl : undefined}
             maxMl={result.product.syringeMaxMl}
             language={language}
           />

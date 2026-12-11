@@ -792,7 +792,7 @@ export default function ChildHealthSection() {
                 <div className="relative group rounded-3xl overflow-hidden border border-rose-200/80 shadow-md bg-white">
                   <div className="w-full overflow-hidden bg-rose-50/40 p-2 sm:p-3 relative">
                     <img
-                      src="/assets/aistudio/IMG_0743_b2200a13.jpeg"
+                      src="/assets/images/pink_card_cover.jpeg"
                       alt={
                         language === 'en'
                           ? 'Official Child Health Record Card (Pink Card) - Sultanate of Oman'
@@ -2025,7 +2025,7 @@ export default function ChildHealthSection() {
             
             <div className="p-4 sm:p-6 flex items-center justify-center bg-slate-100/50">
               <img
-                src="/assets/aistudio/IMG_0743_b2200a13.jpeg"
+                src="/assets/images/pink_card_cover.jpeg"
                 alt="Child Health Record Official Card"
                 referrerPolicy="no-referrer"
                 className="max-h-[75vh] w-full object-contain rounded-2xl shadow-lg border border-slate-200"

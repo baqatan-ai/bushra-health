@@ -22,6 +22,7 @@ export interface ClinicalEnvelope<
 export interface FeverDrugRule {
   id: 'paracetamol' | 'ibuprofen';
   name: BilingualText;
+  minMgPerKg?: number;
   mgPerKg: number;
   minIntervalHours: number;
   recommendedIntervalText: BilingualText;

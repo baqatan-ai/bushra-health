@@ -73,6 +73,40 @@ describe('Fever Dose Calculator Safety Engine (Part F1)', () => {
     }
   });
 
+  it('computes ibuprofen 5-10 mg/kg range with both bounds rounded down to 0.5 ml', () => {
+    // 10 kg -> 50..100 mg -> 2.5..5.0 ml
+    const res10 = computeFeverDose({
+      ageMonths: 12,
+      weightKg: 10,
+      productId: 'ibuprofen-100-5',
+      bottleConfirmed: true,
+    });
+    expect(res10.status).toBe('ready');
+    if (res10.status === 'ready') {
+      expect(res10.isRange).toBe(true);
+      expect(res10.minRoundedMl).toBe(2.5);
+      expect(res10.minDeliveredMg).toBe(50);
+      expect(res10.roundedMl).toBe(5.0);
+      expect(res10.deliveredMg).toBe(100);
+    }
+
+    // 9 kg -> 45 mg (2.25 ml -> 2.0 ml) to 90 mg (4.5 ml)
+    const res9 = computeFeverDose({
+      ageMonths: 12,
+      weightKg: 9,
+      productId: 'ibuprofen-100-5',
+      bottleConfirmed: true,
+    });
+    expect(res9.status).toBe('ready');
+    if (res9.status === 'ready') {
+      expect(res9.isRange).toBe(true);
+      expect(res9.minRoundedMl).toBe(2.0);
+      expect(res9.minDeliveredMg).toBe(40);
+      expect(res9.roundedMl).toBe(4.5);
+      expect(res9.deliveredMg).toBe(90);
+    }
+  });
+
   it('caps a 70 kg patient at maximum single dose (1000 mg paracetamol, 400 mg ibuprofen)', () => {
     const para = computeFeverDose({
       ageMonths: 144,
@@ -87,16 +121,19 @@ describe('Fever Dose Calculator Safety Engine (Part F1)', () => {
       expect(para.roundedMl).toBe(20.0);
     }
 
+    // 80 kg -> 5 mg/kg (400 mg) and 10 mg/kg (800 -> capped 400 mg) both equal 20.0 ml (isRange=false)
     const ibu = computeFeverDose({
       ageMonths: 144,
-      weightKg: 70,
+      weightKg: 80,
       productId: 'ibuprofen-100-5',
       bottleConfirmed: true,
     });
     expect(ibu.status).toBe('ready');
     if (ibu.status === 'ready') {
       expect(ibu.isCapped).toBe(true);
+      expect(ibu.isRange).toBe(false);
       expect(ibu.cappedMg).toBe(400);
+      expect(ibu.minRoundedMl).toBe(20.0);
       expect(ibu.roundedMl).toBe(20.0);
     }
   });

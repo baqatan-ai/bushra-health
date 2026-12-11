@@ -1,6 +1,6 @@
 {
   "id": "fever-dosing",
-  "source": "WHO Pocket Book of Hospital Care for Children, BNF for Children & Oman MoH Primary Care Formulary (Ibuprofen 10 mg/kg Option A confirmed by Dr Idris Aal Jumaa)",
+  "source": "WHO Pocket Book of Hospital Care for Children, BNF for Children & Oman MoH Primary Care Formulary (Ibuprofen 5–10 mg/kg Option B confirmed by Dr Idris Aal Jumaa)",
   "sourceVersion": "2026-Phase1",
   "reviewedBy": "Dr Idris Aal Jumaa",
   "reviewDate": "2026-12-11",
@@ -85,6 +85,7 @@
             "ar": "إيبوبروفين (Ibuprofen)",
             "en": "Ibuprofen"
           },
+          "minMgPerKg": 5,
           "mgPerKg": 10,
           "minIntervalHours": 6,
           "recommendedIntervalText": {
