@@ -409,8 +409,8 @@ export default function TodayPage() {
           <div className="space-y-1">
             <p className="text-xs sm:text-sm font-extrabold text-[#095c5c] dark:text-teal-300">
               {language === 'ar'
-                ? 'بُشرى — رفيقتكِ الصحية الموثوقة في عُمان، بدون حساب وبدون إنترنت'
-                : 'Bushra — Oman’s private, offline women & child health companion'}
+                ? 'بُشرى — رفيقتكِ الصحية الموثوقة'
+                : 'Bushra — Your trusted women & child health companion'}
             </p>
             <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold text-slate-600 dark:text-slate-300">
               <span className="inline-flex items-center gap-1">

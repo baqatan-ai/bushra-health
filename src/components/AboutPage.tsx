@@ -17,7 +17,7 @@ export default function AboutPage() {
     },
     {
       icon: Lock,
-      arTitle: 'خصوصية تامة بدون حساب',
+      arTitle: 'خصوصية تامة',
       enTitle: 'Private — No Account Needed',
       arDesc: 'لا نطلب تسجيلاً ولا نرسل أي بيانات شخصية أو طبية إلى أي خادم خارجي.',
       enDesc: 'No login required. Zero personal or clinical data ever leaves your phone.',

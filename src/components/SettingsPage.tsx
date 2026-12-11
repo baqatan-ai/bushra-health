@@ -2,17 +2,23 @@ import React, { useState } from 'react';
 import {
   Baby,
   CheckCircle2,
+  Download,
   HardDrive,
+  Lock,
   Moon,
   Plus,
   Sun,
   Trash2,
+  Upload,
   UserPlus,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import type { FontScalePercent, PregnancyDatingMethod } from '../db/database';
 import { archivePregnancyLossOrPause, createProfile, deleteProfile } from '../db/profiles';
 import { formatCivilDate } from '../lib/dates';
+import { exportBushraBackup, restoreBushraBackup } from '../lib/backup';
+import { downloadTextFile } from '../lib/calendarIcs';
+import PWAInstallButton from './PWAInstallButton';
 
 export default function SettingsPage() {
   const {
@@ -49,6 +55,56 @@ export default function SettingsPage() {
   const [dateVal, setDateVal] = useState(() => formatCivilDate(todayDate));
   const [gaWeeks, setGaWeeks] = useState(40);
   const [gaDays, setGaDays] = useState(0);
+  const [backupPassphrase, setBackupPassphrase] = useState('');
+  const [backupStatus, setBackupStatus] = useState<string | null>(null);
+
+  const handleExportBackup = async () => {
+    try {
+      const json = await exportBushraBackup(backupPassphrase);
+      downloadTextFile(
+        `bushra-backup-${formatCivilDate(todayDate)}.bushra`,
+        json,
+        'application/json;charset=utf-8'
+      );
+      setBackupStatus(
+        language === 'ar'
+          ? 'تم تنزيل ملف النسخة الاحتياطية (.bushra) بنجاح.'
+          : 'Backup file (.bushra) downloaded successfully.'
+      );
+    } catch {
+      setBackupStatus(
+        language === 'ar' ? 'تعذّر إنشاء النسخة الاحتياطية.' : 'Could not export backup.'
+      );
+    }
+  };
+
+  const handleRestoreBackup = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const summary = await restoreBushraBackup(text, backupPassphrase);
+      await refreshProfiles();
+      setBackupStatus(
+        language === 'ar'
+          ? `تمت الاستعادة بنجاح (${summary.profilesCount} ملفات، ${summary.photosCount} صور).`
+          : `Restored ${summary.profilesCount} profiles and ${summary.photosCount} photos.`
+      );
+    } catch (err) {
+      const code = err instanceof Error ? err.message : '';
+      setBackupStatus(
+        code === 'PASSPHRASE_REQUIRED' || code === 'WRONG_PASSPHRASE'
+          ? language === 'ar'
+            ? 'كلمة المرور مطلوبة أو غير صحيحة لفك تشفير النسخة.'
+            : 'Passphrase required or incorrect to decrypt backup.'
+          : language === 'ar'
+            ? 'ملف النسخة الاحتياطية غير صالح.'
+            : 'Invalid backup file.'
+      );
+    } finally {
+      e.target.value = '';
+    }
+  };
   const [datingMethod, setDatingMethod] = useState<PregnancyDatingMethod>('lmp');
   const [embryoDay, setEmbryoDay] = useState<3 | 5>(5);
   const [numberOfBabies, setNumberOfBabies] = useState<1 | 2 | 3>(1);
@@ -501,22 +557,74 @@ export default function SettingsPage() {
         </div>
       </section>
 
+      {/* Encrypted .bushra Backup & Restore (Phase 4 Launch Gate) */}
+      <section className="rounded-3xl bg-white dark:bg-[#162222] border border-teal-200 dark:border-teal-900 p-5 sm:p-6 space-y-4 shadow-xs">
+        <div className="flex items-center gap-2.5">
+          <Lock className="w-5 h-5 text-[#095c5c] dark:text-teal-300 shrink-0" />
+          <div>
+            <h2 className="font-display font-extrabold text-base text-[#1f2a2a] dark:text-slate-100">
+              {language === 'ar' ? 'النسخ الاحتياطي المشفّر والاستعادة (.bushra)' : 'Encrypted Backup & Restore (.bushra)'}
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-300">
+              {language === 'ar'
+                ? 'احفظي ملفاتكِ وصوركِ في ملف مشفّر بكلمة مرور اختيارية واستعيديها على أي جهاز.'
+                : 'Export profiles and photos to an optional passphrase-encrypted file and restore anytime.'}
+            </p>
+          </div>
+        </div>
+
+        <input
+          type="password"
+          value={backupPassphrase}
+          onChange={(e) => setBackupPassphrase(e.target.value)}
+          placeholder={
+            language === 'ar'
+              ? 'كلمة مرور للتشفير (اختيارية — يفضّل إدخالها)'
+              : 'Encryption passphrase (optional, recommended)'
+          }
+          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-teal-800 bg-[#faf9f5] dark:bg-[#0f1717] text-sm text-[#1f2a2a] dark:text-slate-100"
+        />
+
+        <div className="flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            onClick={handleExportBackup}
+            data-testid="export-bushra-btn"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#095c5c] hover:bg-[#063f3f] text-white text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            <Download className="w-4 h-4" />
+            <span>{language === 'ar' ? 'تصدير نسخة (.bushra)' : 'Export Backup (.bushra)'}</span>
+          </button>
+          <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#fcf6ef] dark:bg-[#241b12] text-[#8c5319] dark:text-[#e5a463] border border-[#cc843c]/40 text-xs sm:text-sm font-bold cursor-pointer">
+            <Upload className="w-4 h-4" />
+            <span>{language === 'ar' ? 'استعادة نسخة' : 'Restore Backup'}</span>
+            <input type="file" accept=".bushra,.json" onChange={handleRestoreBackup} className="hidden" />
+          </label>
+        </div>
+
+        {backupStatus && (
+          <p className="text-xs font-bold text-[#095c5c] dark:text-teal-300">{backupStatus}</p>
+        )}
+      </section>
+
+      <PWAInstallButton variant="card" />
+
       {/* Storage Durability Status */}
       <section className="rounded-3xl bg-white dark:bg-[#162222] border border-slate-200 dark:border-teal-900 p-5 flex items-center gap-3">
         <HardDrive className="w-5 h-5 text-[#095c5c] dark:text-teal-300 shrink-0" />
         <div className="text-xs space-y-0.5">
           <strong className="text-[#1f2a2a] dark:text-slate-100 block">
-            {language === 'ar' ? 'حماية التخزين المحلي على الجهاز' : 'On-Device Storage Persistence'}
+            {language === 'ar' ? 'حالة التخزين على الجهاز' : 'On-Device Storage Persistence'}
           </strong>
           <span className="text-slate-600 dark:text-slate-300 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
             {storagePersisted
               ? language === 'ar'
-                ? 'تم طلب حماية البيانات الدائمة من المتصفح (Persistent Storage Active)'
+                ? 'تم تفعيل التخزين الدائم من المتصفح (Persistent Storage)'
                 : 'Persistent storage granted by browser'
               : language === 'ar'
-                ? 'محفوظ في IndexedDB — سيتم إضافة النسخ الاحتياطي المشفر (.bushra) في المرحلة الرابعة'
-                : 'Saved in IndexedDB — encrypted .bushra backup arrives in Phase 4'}
+                ? 'محفوظ في IndexedDB — استخدمي النسخ الاحتياطي (.bushra) أعلاه لحفظ نسخة إضافية'
+                : 'Saved in IndexedDB — use .bushra backup above for an extra copy'}
           </span>
         </div>
       </section>

@@ -27,6 +27,7 @@ import GrowthChartPage from './components/tools/GrowthChartPage';
 import KickCounterPage from './components/tools/KickCounterPage';
 import ContractionTimerPage from './components/tools/ContractionTimerPage';
 import AskBushraPage from './components/AskBushraPage';
+import KeepsakeBookPage from './components/KeepsakeBookPage';
 import SettingsPage from './components/SettingsPage';
 import DevClinicalReviewPage from './components/DevClinicalReviewPage';
 import DevTimeMachineBar from './components/DevTimeMachineBar';
@@ -162,7 +163,7 @@ function AppShell() {
           <Route path="/womens-health" element={<WomensHealthSection />} />
           <Route path="/ask" element={<AskBushraPage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/book/:id" element={<BookPlaceholderPage />} />
+          <Route path="/book/:id" element={<KeepsakeBookPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           {import.meta.env.DEV && (
             <Route path="/dev/clinical-review" element={<DevClinicalReviewPage />} />
