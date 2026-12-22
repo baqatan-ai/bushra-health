@@ -244,7 +244,7 @@ export default function BreastfeedingSection() {
           </div>
           
           <h2 className="font-display font-black text-2xl sm:text-4xl leading-tight">
-            {language === 'ar' ? 'منصة التثقيف بالرضاعة الطبيعية المعتمدة' : 'National Breastfeeding Education Portal'}
+            {language === 'ar' ? 'منصة التثقيف بالرضاعة الطبيعية' : 'National Breastfeeding Education Portal'}
           </h2>
           
           <p className="text-sm sm:text-base text-teal-50/90 leading-relaxed font-light">
