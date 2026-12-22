@@ -26,12 +26,12 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 
 // Breastfeeding Position Illustrated Medical Guides (User provided high-res illustrated guides)
-const cradleImg = '/assets/images/positions/cradle.jpeg';
-const crossCradleImg = '/assets/images/positions/cross_cradle.jpeg';
-const laidBackImg = '/assets/images/positions/laid_back.jpeg';
-const sideLyingImg = '/assets/images/positions/side_lying.jpeg';
-const footballImg = '/assets/images/positions/football.jpeg';
-const semiReclinedImg = '/assets/images/positions/semi_reclined.jpeg';
+const cradleImg = `${import.meta.env.BASE_URL}assets/images/positions/cradle.jpeg`;
+const crossCradleImg = `${import.meta.env.BASE_URL}assets/images/positions/cross_cradle.jpeg`;
+const laidBackImg = `${import.meta.env.BASE_URL}assets/images/positions/laid_back.jpeg`;
+const sideLyingImg = `${import.meta.env.BASE_URL}assets/images/positions/side_lying.jpeg`;
+const footballImg = `${import.meta.env.BASE_URL}assets/images/positions/football.jpeg`;
+const semiReclinedImg = `${import.meta.env.BASE_URL}assets/images/positions/semi_reclined.jpeg`;
 
 
 export default function BreastfeedingSection() {
